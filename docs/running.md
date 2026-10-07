@@ -54,6 +54,17 @@ The build took two minutes and 1.1 GB of memory, and wrote 700 MB:
 
 `--train-limit N` caps training events per sample, for a quick run.
 
+`--signal` or `--background` may be left out to build from one sample; that
+sample's files go to the same splits as in a build with both, and there is
+nothing to balance. `scripts/extract_mc20261006.sh` extracts the fully matched
+events of all TTtoLNu2Q files for such a build:
+
+```bash
+micromamba run -n spanet-reco python -m spanet_reco.build_dataset \
+  --background data/extracted/mc20261006/background/part*.h5 \
+  --output-dir data/datasets/mc20261006-v1
+```
+
 ## 3. Copy to the GPU cluster
 
 Only the built dataset directory is needed; MC and extracted parts stay on BRUX.

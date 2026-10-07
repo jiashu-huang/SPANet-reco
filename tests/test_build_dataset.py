@@ -139,6 +139,35 @@ def test_splits_rows_and_features(parts, tmp_path):
     assert record["counts"]["test"]["signal"]["input_events"] == 2 * 21
 
 
+def test_single_sample(parts, tmp_path):
+    with h5py.File(parts["background"][0], "a") as hdf5_file:
+        hdf5_file.attrs["event_selection"] = "fully matched"
+    both = build(parts, tmp_path / "both", seed=7)
+    record = build({"background": parts["background"]}, tmp_path / "background", seed=7)
+    assert [part["event_selection"] for part in record["parts"]] == ["fully matched"]
+    for split in ("train", "validation", "test"):
+        data, attrs = read_split(tmp_path / "background" / f"{split}.h5")
+        assert set(record["counts"][split]) == {"background"}
+        assert attrs["num_events"] == record["counts"][split]["background"]["events"]
+        assert (data["META/sample_id"] == SAMPLE_IDS["background"]).all()
+        # Background files go to the same split as in a build with both samples.
+        assert record["split_files"][split] == [
+            name for name in both["split_files"][split] if "/background/" in name
+        ]
+        if split != "test":
+            # With nothing to balance against, every fully matched event is kept.
+            counts = record["counts"][split]["background"]
+            assert counts["events"] == counts["available"] == counts["fully_matched"]
+
+
+def test_no_sample_is_rejected(tmp_path):
+    with pytest.raises(ValueError, match="need extracted parts"):
+        build({}, tmp_path / "out")
+    command = [sys.executable, "-m", "spanet_reco.build_dataset", "--output-dir", str(tmp_path)]
+    result = subprocess.run(command, capture_output=True, text=True)
+    assert result.returncode == 2 and "give --signal, --background, or both" in result.stderr
+
+
 def test_same_seed_same_output(parts, tmp_path):
     build(parts, tmp_path / "a", seed=3)
     build(parts, tmp_path / "b", seed=3)
@@ -189,6 +218,10 @@ def test_cli(parts, tmp_path):
     result = subprocess.run(command, capture_output=True, text=True, check=True)
     counts = json.loads(result.stdout)["counts"]
     assert set(counts) == {"train", "validation", "test"}
+    command = [sys.executable, "-m", "spanet_reco.build_dataset", "--output-dir"]
+    command += [str(tmp_path / "background"), "--background", *map(str, parts["background"])]
+    result = subprocess.run(command, capture_output=True, text=True, check=True)
+    assert set(json.loads(result.stdout)["counts"]["train"]) == {"background"}
     assert sorted(path.name for path in output.iterdir()) == [
         "summary.json",
         "test.h5",

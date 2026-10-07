@@ -4,7 +4,8 @@ Inputs are nano-spanet-extract outputs for the signal (TTtoLNuCB) and
 background (TTtoLNu2Q) samples, possibly in several parts each. Each source
 ROOT file goes entirely to one split. Training and validation keep fully
 matched events only, with equal numbers from both samples; the test split keeps
-every event of its files. Every output adds sin_phi and cos_phi to each input
+every event of its files. Either sample may be left out, for example to build a
+TTtoLNu2Q-only dataset; each sample's files go to the same splits either way. Every output adds sin_phi and cos_phi to each input
 with phi, and META/sample_id (0 background, 1 signal). Rows are shuffled with a
 fixed seed, so the two samples are interleaved.
 """
@@ -45,6 +46,7 @@ class Part:
     source_file: np.ndarray
     fully_matched: np.ndarray
     versions: str
+    event_selection: str | None
 
 
 def _text(dataset: h5py.Dataset) -> str:
@@ -90,6 +92,8 @@ def _load_part(sample: str, path: Path) -> tuple[Part, dict, dict]:
             source_file=source_file,
             fully_matched=fully_matched,
             versions=_text(hdf5_file["PROVENANCE/versions"]),
+            # Set by scripts/keep_fully_matched.py when the part keeps only some events.
+            event_selection=hdf5_file.attrs.get("event_selection"),
         )
         return part, shared, _layout(hdf5_file)
 
@@ -108,6 +112,8 @@ def _assign_files(
     """Assign every source file of each sample to one split, reproducibly."""
     assignment = {}
     for sample, sample_id in SAMPLE_IDS.items():
+        if not any(part.sample == sample for part in parts):
+            continue
         files = sorted({name for part in parts if part.sample == sample for name in part.files})
         order = np.random.default_rng([seed, sample_id]).permutation(len(files))
         counts = _split_counts(len(files), fractions)
@@ -131,7 +137,7 @@ def _select_rows(
     selected, counts = {}, {}
     for split in SPLITS:
         per_sample = {}
-        for sample in SAMPLE_IDS:
+        for sample in assignment:
             part_index, rows = [], []
             for index, part in enumerate(parts):
                 if part.sample != sample:
@@ -169,7 +175,7 @@ def _select_rows(
                 "events": len(per_sample[sample][1]),
                 "fully_matched": int(np.count_nonzero(_gather(matched, *per_sample[sample]))),
             }
-            for sample in SAMPLE_IDS
+            for sample in assignment
         }
     return selected, counts
 
@@ -202,13 +208,13 @@ def build(
 ) -> dict:
     """Write train.h5, validation.h5, test.h5, and summary.json into a new directory.
 
-    samples maps "signal" and "background" to their extracted parts. The output
+    samples maps "signal", "background", or both to their extracted parts. The output
     directory must not exist; it appears only after every file is written.
     Returns the summary also saved as summary.json.
     """
     output_dir = Path(output_dir)
-    if set(samples) != set(SAMPLE_IDS) or not all(samples.values()):
-        raise ValueError(f"need extracted parts for each of {', '.join(SAMPLE_IDS)}")
+    if not samples or not set(samples) <= set(SAMPLE_IDS) or not all(samples.values()):
+        raise ValueError(f"need extracted parts for one or more of {', '.join(SAMPLE_IDS)}")
     if len(fractions) != 3 or min(fractions) <= 0 or abs(sum(fractions) - 1) > 1e-9:
         raise ValueError("fractions must be three positive numbers summing to 1")
     if train_limit is not None and train_limit < 1:
@@ -241,7 +247,7 @@ def build(
     selected, counts = _select_rows(parts, assignment, seed, train_limit)
 
     for split in SPLITS:
-        for sample in SAMPLE_IDS:
+        for sample in assignment:
             split_files = [name for name, where in assignment[sample].items() if where == split]
             counts[split][sample]["files"] = len(split_files)
             counts[split][sample]["input_events"] = int(
@@ -262,13 +268,18 @@ def build(
         },
         "extractor_version": shared["extractor_version"],
         "parts": [
-            {"sample": part.sample, "path": str(part.path), "versions": part.versions}
+            {
+                "sample": part.sample,
+                "path": str(part.path),
+                "versions": part.versions,
+                "event_selection": part.event_selection,
+            }
             for part in parts
         ],
         "split_files": {
             split: sorted(
                 name
-                for sample in SAMPLE_IDS
+                for sample in assignment
                 for name, where in assignment[sample].items()
                 if where == split
             )
@@ -349,8 +360,8 @@ def build(
 def main() -> None:
     """Build the datasets and print the event counts."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--signal", nargs="+", type=Path, required=True, help="TTtoLNuCB parts")
-    parser.add_argument("--background", nargs="+", type=Path, required=True, help="TTtoLNu2Q parts")
+    parser.add_argument("--signal", nargs="+", type=Path, default=[], help="TTtoLNuCB parts")
+    parser.add_argument("--background", nargs="+", type=Path, default=[], help="TTtoLNu2Q parts")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument(
         "--fractions",
@@ -365,8 +376,11 @@ def main() -> None:
         "--train-limit", type=int, help="maximum training events per sample, after balancing"
     )
     args = parser.parse_args()
+    samples = {name: getattr(args, name) for name in SAMPLE_IDS if getattr(args, name)}
+    if not samples:
+        parser.error("give --signal, --background, or both")
     record = build(
-        {"signal": args.signal, "background": args.background},
+        samples,
         args.output_dir,
         fractions=tuple(args.fractions),
         seed=args.seed,
