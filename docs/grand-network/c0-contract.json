@@ -1,6 +1,6 @@
 {
-  "schema_version": 2,
-  "contract_id": "grand-network-v2",
+  "schema_version": 3,
+  "contract_id": "grand-network-v3",
   "stage": "C0",
   "specification_only": true,
   "work_location": {
@@ -16,40 +16,13 @@
       "nominal"
     ],
     "domain": "resolved semileptonic ttbar with at least four selected jets",
-    "classes": [
-      "S",
-      "B_b",
-      "B_0"
-    ],
-    "other_backgrounds": "outside initial three-class domain"
+    "other_backgrounds": "outside initial semileptonic TT2Q/TTCB domain",
+    "truth_axes": [
+      "w_decay",
+      "n_extra_b_quarks"
+    ]
   },
   "labels": {
-    "w_cb": {
-      "encoding": {
-        "unknown": -1,
-        "non_b": 0,
-        "cb": 1
-      },
-      "signal_abs_flavours": [
-        4,
-        5
-      ],
-      "charge_conjugates": true
-    },
-    "additional_b": {
-      "encoding": {
-        "unknown": -1,
-        "none": 0,
-        "at_least_one": 1
-      },
-      "supervision_requires": "known non-b W",
-      "gen_jet_pt_min_GeV": 25,
-      "gen_jet_abs_eta_max": 2.4,
-      "strict_cuts": true,
-      "reference": "CMS GenHFHadronMatcher/GenTtbarCategorizer semantics",
-      "implementation_audit_gate": "C1",
-      "unknown_is_not_zero": true
-    },
     "assignment": {
       "order": [
         "had_top/b",
@@ -70,6 +43,58 @@
       "positive": "known fully matched within retained jets",
       "negative": "known failure of full matching",
       "unknown": "mask loss"
+    },
+    "w_decay": {
+      "encoding": {
+        "unknown": -1,
+        "TT2Q": 0,
+        "TTCB": 1
+      },
+      "signal_abs_flavours": [
+        4,
+        5
+      ],
+      "charge_conjugates": true,
+      "definition": "hadronic W daughters: non-b quarks versus absolute flavours {4,5}; charge conjugates included"
+    },
+    "n_extra_b_quarks": {
+      "type": "exact integer count",
+      "encoding": {
+        "unknown": -1,
+        "valid": "0,1,2,..."
+      },
+      "display": "+0B,+1B,+2B,...",
+      "particles": "b and anti-b, counted equally",
+      "counting_stage": "distinct outgoing quark lines after parton shower and before hadronization",
+      "copy_policy": "one representative per physical b-copy chain; do not double count hard-process/shower copies or incoming documentation entries",
+      "exclude": [
+        "primary direct top-decay b lines and same-line copies",
+        "primary W-decay b lines and same-line copies"
+      ],
+      "new_gluon_splitting_counts": true,
+      "blanket_top_ancestor_veto": false,
+      "jet_acceptance_cuts_applied": false,
+      "reco_matching_required": false,
+      "supervision_domains": [
+        "TT2Q",
+        "TTCB"
+      ],
+      "requires_known_w_label": false,
+      "unknown_is_not_zero": true,
+      "implementation_audit_gate": "C1",
+      "exact_count_preserved_before_training_binning": true
+    },
+    "n_extra_bjets_fiducial": {
+      "role": "auxiliary truth diagnostic and physics evaluation grouping; not label 2",
+      "type": "exact integer count or unknown",
+      "gen_jet_pt_min_GeV": 25,
+      "gen_jet_abs_eta_max": 2.4,
+      "strict_cuts": true,
+      "reference": "CMS GenHFHadronMatcher/GenTtbarCategorizer semantics",
+      "exclusions": "direct top/W decay b jets",
+      "unknown_is_not_zero": true,
+      "implementation_audit_gate": "C1",
+      "quark_count_may_differ_from_jet_count": true
     }
   },
   "input": {
@@ -102,7 +127,10 @@
       "systematic_weights",
       "truth_labels",
       "truth_masks",
-      "source_to_retained_jet_indices"
+      "source_to_retained_jet_indices",
+      "n_extra_b_quarks",
+      "n_extra_bjets_fiducial",
+      "b_origin_and_copy_diagnostics"
     ],
     "jet_features": [
       "log1p_pt",
@@ -158,7 +186,6 @@
       256,
       128
     ],
-    "classifier_logits": 2,
     "quality_hidden": [
       64,
       32
@@ -180,14 +207,10 @@
     ],
     "classification_gradients_through_assignment": true,
     "quality_input_detached": true,
-    "class_scores": {
-      "S": "sigmoid(W_logit)",
-      "B_b": "(1-S)*sigmoid(HF_logit)",
-      "B_0": "(1-S)*(1-sigmoid(HF_logit))"
-    },
     "scores_are_calibrated_physics_posteriors": false,
     "outputs": [
-      "class_scores",
+      "w_decay_probabilities",
+      "extra_b_quark_count_probabilities",
       "hard_assignment",
       "role_marginals",
       "assignment_entropy",
@@ -198,11 +221,38 @@
     ],
     "neutrino_pz_output": false,
     "initialization": "random weights for fresh mixed-background reconstruction pretraining",
-    "input_projection": "trainable embedding of the full common feature schema"
+    "input_projection": "trainable embedding of the full common feature schema",
+    "classification_heads": {
+      "w_decay": {
+        "logits": 1,
+        "activation": "sigmoid",
+        "outputs": [
+          "P(TT2Q)",
+          "P(TTCB)"
+        ]
+      },
+      "n_extra_b_quarks": {
+        "logits": 5,
+        "activation": "softmax",
+        "initial_bins": [
+          "0",
+          "1",
+          "2",
+          "3",
+          ">=4"
+        ],
+        "initial_bins_status": "proposed; C1 occupancy audit, C2 frozen mapping",
+        "supervision_domains": [
+          "TT2Q",
+          "TTCB"
+        ],
+        "exact_input_truth_count_preserved": true
+      }
+    },
+    "prediction_semantics": "two marginal distributions; no independence assumption and no product presented as a joint probability"
   },
   "losses": {
     "W": 1,
-    "HF": 1,
     "assignment": 0.3,
     "quality": 0.1,
     "mass_chi2": 0,
@@ -212,7 +262,16 @@
     "reduction": "sum(weight * per-event loss) / sum(weight), separately per task over effective global batch",
     "empty_task": "differentiable zero",
     "learning_weights": "absolute nominal signed event weight, normalized within training strata; constituents pinned at C2",
-    "physics_weights": "original signed weights; sumw and sumw2 retained"
+    "physics_weights": "original signed weights; sumw and sumw2 retained",
+    "Nb": 1,
+    "definitions": {
+      "W": "binary cross entropy on known w_decay",
+      "Nb": "multiclass cross entropy on valid extra-quark count bins in either W category",
+      "assignment": "joint-assignment negative log likelihood on fully matched events",
+      "quality": "binary cross entropy on known reconstructability"
+    },
+    "Nb_requires_TT2Q": false,
+    "two_truth_axes_have_separate_validity_masks": true
   },
   "splits": {
     "new_group_fractions": {
@@ -271,7 +330,7 @@
     "effective_batch": 512,
     "microbatch": 64,
     "accumulation_steps": 8,
-    "empty_unknown_stratum_policy": "distribute its quota evenly across known classes; rotate rounding and record it",
+    "empty_unknown_stratum_policy": "redistribute its quota across the other three sampling strata; rotate rounding and record it",
     "optimizer": "AdamW",
     "pretrained_learning_rate": 3e-05,
     "new_learning_rate": 0.0003,
@@ -319,11 +378,12 @@
     "pretrained_learning_rate_scope": "backbone and assignment decoders from the new mixed-background pretraining",
     "new_learning_rate_scope": "classification/quality heads and summary modules",
     "joint_per_effective_batch": {
-      "S": 128,
-      "B_b": 128,
-      "B_0": 128,
-      "non_b_W_unknown_HF": 128
-    }
+      "TTCB_all_multiplicities": 128,
+      "TT2Q_n_extra_b_quarks_0": 128,
+      "TT2Q_n_extra_b_quarks_ge1": 128,
+      "TT2Q_unknown_quark_count": 128
+    },
+    "count_sampling_diagnostics": "record exact-count and training-bin distributions separately for TT2Q and TTCB"
   },
   "comparisons": {
     "required": [
@@ -335,11 +395,11 @@
       "joint_without_reconstruction_summary_inputs"
     ],
     "same_inputs_events_splits_and_budgets": true,
-    "primary_score": "S",
+    "primary_score": "P(TTCB)",
     "signal_efficiency_target": 0.5,
     "threshold_selection_split": "validation",
-    "primary_background_source": "dedicated TTBB, truth B_b",
-    "required_secondary_background": "inclusive ttbar, truth B_b and B_0",
+    "primary_background_source": "dedicated TTBB, derived jet-based B_b evaluation group",
+    "required_secondary_background": "inclusive ttbar, derived jet-based B_b and B_0 evaluation groups",
     "efficiency_weight": "absolute nominal signed weight",
     "additional_reports": [
       "unweighted",
@@ -347,7 +407,10 @@
       "per source",
       "matched/unmatched",
       "jet multiplicity",
-      "electron/muon"
+      "electron/muon",
+      "w_decay",
+      "exact extra-b-quark count",
+      "accepted extra-b-jet count"
     ],
     "rejection_definition": "1 / background_efficiency",
     "relative_gain_definition": "R_joint / R_classifier_only - 1",
@@ -360,11 +423,6 @@
     "median_gain_lower_bound_must_exceed": 0,
     "reconstruction_metric": "full assignment accuracy on fully matched events; W pair unordered",
     "reconstruction_control": "common-input reconstruction-only",
-    "reconstruction_classes": [
-      "S",
-      "B_b",
-      "B_0"
-    ],
     "min_reconstruction_difference_lower_confidence_bound": -0.02,
     "fixed_test_thresholds": true,
     "retune_on_test": false,
@@ -380,7 +438,26 @@
       "parity_scope": "legacy-mode branch probabilities and legacy decoder; new joint normalization tested separately"
     },
     "new_checkpoint_probability_atol": 1e-06,
-    "new_checkpoint_probability_rtol": 1e-05
+    "new_checkpoint_probability_rtol": 1e-05,
+    "derived_evaluation_groups": {
+      "S": "TTCB at any extra-quark count",
+      "B_b": "TT2Q and n_extra_bjets_fiducial >= 1",
+      "B_0": "TT2Q and n_extra_bjets_fiducial == 0",
+      "unknown_jet_count": "excluded from B_b/B_0 split; still eligible for other valid tasks"
+    },
+    "count_head_checks": [
+      "separate valid mask",
+      "TTCB and TT2Q supervision coverage",
+      "exact count preserved; overflow mapping tested",
+      "confusion matrices by W category and visible extra-jet count",
+      "per-bin support and precision assessed at C1/C5"
+    ],
+    "count_head_performance_threshold": "set after C1/C5 support and feasibility assessment; no accuracy promise in C0",
+    "reconstruction_evaluation_groups": [
+      "S",
+      "B_b",
+      "B_0"
+    ]
   },
   "environment": {
     "upstream_source_pinned": true,
@@ -429,6 +506,7 @@
     "C0": "specification, source/environment inventory and fresh-pretraining plan; no existing weights required",
     "C3": "baseline implementations and model save/load smoke checks",
     "C5": "small fresh-pretraining through joint-training pilot and resource estimates",
-    "C6": "full fresh pretraining, adaptation, joint training and paired comparisons"
+    "C6": "full fresh pretraining, adaptation, joint training and paired comparisons",
+    "C1": "audit W-decay label, distinct outgoing extra-quark lines, separate accepted extra-b-jet counts, common selection and full matching; quantify unknown truth and count-bin occupancy"
   }
 }

@@ -1,6 +1,6 @@
 # 2024 joint reconstruction and classification: C0
 
-Version: `grand-network-v2`, 2026-10-27. This is the implementation contract,
+Version: `grand-network-v3`, 2026-10-27. This is the implementation contract,
 not an implemented model or a training result. The training initialization and
 verified inputs are recorded in [c0-evidence.json](c0-evidence.json). Numerical
 defaults and acceptance criteria are in [c0-contract.json](c0-contract.json).
@@ -23,29 +23,48 @@ classifies their hadronic W decay and additional b activity. Use nominal 2024
 TTtoLNuCB, inclusive TTtoLNu2Q, and the completed dedicated TTBB production.
 Include charge-conjugate decays. Dataset names identify sources, never labels.
 
-| Class | Required generator truth |
+| Truth label | Values and definition |
 | --- | --- |
-| `S` | Hadronic W daughters have absolute flavours `{4,5}`. Additional radiation does not change this label. |
-| `B_b` | Both W daughters are non-b quarks, and at least one accepted additional b jet is present. |
-| `B_0` | Both W daughters are non-b quarks, and no accepted additional b jet is present. |
+| `w_decay` | `TT2Q`: both hadronic W daughters are non-b quarks. `TTCB`: their absolute flavours are `{4,5}`. Include charge conjugates. |
+| `n_extra_b_quarks` | Exact generator-level count `0,1,2,...` of additional outgoing b and anti-b quark lines under R01; displayed as `+0B,+1B,+2B,...`. |
 
-Non-b includes charm: W -> cs belongs to a background class. Unknown additional
-heavy flavour is an unknown label, not `B_0`. Other W modes or topologies are
-outside the initial three-class domain; retain their provenance and report their
-coverage. Dileptonic ttbar, single top, W+jets, and other analysis backgrounds
-require a later explicit background class and validation before analysis use.
+Non-b includes charm: W -> cs is `TT2Q`. The two labels are separate attributes,
+not assumed statistically independent. Both TT2Q and TTCB events receive the
+multiplicity label when it can be determined. A TTCB event with extra b radiation
+remains TTCB. Unknown truth uses a separate validity mask and an unknown value;
+it is never zero extra b. Other W modes and topologies are outside this initial
+domain. Dileptonic ttbar, single top, W+jets, and other analysis backgrounds need
+an explicit later treatment before analysis use. Keep MC source, including the
+dedicated TTBB sample, as provenance rather than either truth label.
 
-**R01 — Additional-b definition.** Use AK4 generator jets with pT > 25 GeV and
-abs(eta) < 2.4, hadron-based b identification, and explicit exclusion of direct
-top-decay and W-decay b jets. The intended reference is CMS
-[GenHFHadronMatcher categorization](https://twiki.cern.ch/twiki/bin/view/CMSPublic/GenHFHadronMatcher).
-The production's custom ancestry categories and the older geometric proxy are
-not yet certified equivalent to that reference. C1 must compare definitions,
-record ambiguities and coverage, and pin the implemented label producer. If
-stored truth cannot support the definition, C1 fails that requirement and records
-the missing information; do not silently substitute a proxy. Keep one-extra-b,
-two-b-in-one-jet, and multiple-extra-b diagnostics even though the binary head
-merges them.
+**R01 — Extra-quark count and separate jet diagnostics.** Count distinct outgoing
+b and anti-b quark lines in the generator record after the parton shower and
+before hadronization. Use one representative per b-copy chain; do not count
+multiple hard-process/shower documentation copies of the same line or incoming
+entries as additional outgoing quarks. Exclude the primary b lines from direct
+top decays and the b line from W -> cb, together with their same-line copies.
+A new g -> bb splitting contributes two additional quark lines, including when
+the gluon was radiated during a top decay. Merely having a top ancestor does not
+exclude an extra line. Ambiguous or incomplete origin/copy information makes
+the count unknown. C1 must pin and validate this convention against the native
+generator record; a raw count of all abs(pdgId)==5 entries is insufficient.
+
+The default count has no reconstructed-jet matching requirement and no jet
+acceptance cuts. Preserve the exact integer in the dataset. Store kinematics and
+origin diagnostics so any later fiducial quark count is separately defined and
+versioned. In this label, `B` denotes a b or anti-b quark, not a B-hadron count.
+
+Separately retain `n_extra_bjets_fiducial`: AK4 generator jets with pT > 25 GeV
+and abs(eta) < 2.4, hadron-based b identification, and exclusion of direct top/W
+decay jets, with CMS
+[GenHFHadronMatcher categorization](https://twiki.cern.ch/twiki/bin/view/CMSPublic/GenHFHadronMatcher)
+as the jet reference. Two additional quarks can enter one jet or fall outside
+acceptance, so this field cannot replace the quark label. Preserve B-hadron
+content per jet and unknown flags. C1 audits the current custom ancestry/jet
+categories separately; neither those categories nor a geometric proxy establish
+the exact quark count. If stored truth is insufficient, record the missing
+information instead of inventing a label. Audit the effect of unobserved soft
+or forward quarks on count prediction as part of the model validation.
 
 ## 2. Reconstruction and supervision
 
@@ -67,12 +86,12 @@ Malformed indices and duplicates are validation failures, not values to clip.
 | Loss | Valid supervision |
 | --- | --- |
 | W-decay classification | Known W -> cb or known non-b W decay |
-| Conditional additional-b classification | Known non-b W decay and known additional-b category |
+| Extra-b-quark multiplicity | Known `n_extra_b_quarks`, in either TT2Q or TTCB; W-label validity is not an additional requirement |
 | Assignment | Full matching under R03 |
 | Reconstructability | Truth sufficient to determine whether R03 is satisfied |
 
 **R04 — Independent masks.** Keep unmatched events for the classification losses
-whose truth is known. Missing heavy-flavour truth masks only that head. Unknown
+whose truth is known. Missing quark-count truth masks only the count head. Unknown
 matching truth masks the quality loss; a known failure of full matching has
 quality target zero. Full matching has quality target one. No truth or mask is
 an inference input. This use of independent losses is supported by the pinned
@@ -149,25 +168,31 @@ Pass probability-weighted means and variances through a candidate-summary MLP
 (output width 32). Derive each jet's unused probability from the role marginals
 and use it to pool extra-jet features. An unused jet is not automatically an
 additional b jet. Combine these summaries, global embeddings, assignment
-entropy/max probability and predicted quality in the classification head
-(256 -> 128 -> two logits). Gradients from classification flow through the
+entropy/max probability and predicted quality in a classification trunk
+(256 -> 128), followed by a binary W-decay head and a multiclass extra-quark-count
+head. Gradients from both heads flow through the
 soft assignment distribution. Detach the quality prediction on its path into
 the classifier; its own quality loss still trains the quality head and encoder.
 The quality head has widths 64 -> 32 -> 1. Default dropout is 0.1.
 
-Let `s` be the W -> cb sigmoid score and `b` the extra-b sigmoid conditional on
-non-b W decay. Report `pS=s`, `pBb=(1-s)*b`, and `pB0=(1-s)*(1-b)`. These sum to
-one but are scores under the training distribution, not calibrated physical
-event probabilities. Output the three scores, hard indices, role marginals,
+The W head reports `P(TTCB)` and its complement `P(TT2Q)`. The count head reports
+a normalized distribution over `+0B,+1B,+2B,...`, trained on both W categories.
+The initial head bins are `0,1,2,3,>=4`; C1 reviews their occupancy before C2
+freezes the head mapping. Preserve exact counts even if rare bins are grouped
+for training. These are two marginal predictions; do not multiply them and
+claim a joint probability without an explicit joint/conditional model. Sampling
+and learning weights also prevent treating raw scores as calibrated physical
+probabilities. Output both distributions, hard indices, role marginals,
 assignment entropy/max probability, quality, schema version, and model hash.
 Production inference requires no generator branches.
 
 **R10 — Loss and weights.** Initial joint-training loss is
 
-`L = L_W + L_HF + 0.3 L_assignment + 0.1 L_quality`.
+`L = L_W + L_Nb + 0.3 L_assignment + 0.1 L_quality`.
 
-Use binary cross entropy for the two classification logits and quality;
-assignment uses `-log P(a_truth)` with W symmetry. Each task reduces over its own
+Use binary cross entropy for W decay and quality, and multiclass cross entropy
+for the extra-quark-count bins. Count supervision includes TTCB as well as TT2Q.
+Assignment uses `-log P(a_truth)` with W symmetry. Each task reduces over its own
 valid weighted events. Empty tasks return a differentiable zero. Aggregate
 numerators and denominators over the effective batch, including accumulation
 and any distributed workers; a mean of differently sized microbatch means is
@@ -207,14 +232,16 @@ TTBB and TTtoLNu2Q from the new training split. Start with a proposed 50:50
 source-balanced exposure, cycling over each source; source names control sampling,
 not truth class labels. This ratio is an initial learning choice, to be checked
 in the pilot. TTBB has the same top-decay assignment task and extra jets that
-must not displace correct decay jets. Unknown additional-HF class labels do not
+must not displace correct decay jets. Unknown extra-quark counts do not
 prevent valid reconstruction supervision.
 
 Then adapt reconstruction using fully matched signal plus both background sources.
-During joint training, stratify by truth class, logging source composition. Proposed
-effective batch: 128 S + 128 B_b + 128 B_0 + 128 non-b-W/unknown-HF events. Cycle
-through the full background pool. If an unknown stratum is empty, redistribute
-that allocation evenly over the three known classes and record the change.
+During joint training, stratify by the two truth attributes and log source
+composition. Proposed effective batch: 128 TTCB (all multiplicities) + 128 TT2Q
+with zero extra quarks + 128 TT2Q with at least one extra quark + 128 TT2Q with
+unknown count. Log the TTCB count distribution too; its known counts train the
+same count head. Cycle through the full background pool. If the unknown stratum
+is empty, redistribute its allocation over the other three strata and record it.
 Sampling proportions are learning choices, not expected event rates.
 
 Inclusive and dedicated samples can overlap in physical phase space even when
@@ -266,12 +293,20 @@ accumulation if needed. No GPU-hour estimate is claimed before that measurement.
 
 These are engineering targets, not promised results. Version them before C6.
 
+Keep the previous physics benchmark groups as derived evaluation strata only:
+`S` is TTCB at any quark multiplicity; `B_b` is TT2Q with at least one accepted
+additional generator b jet; `B_0` is TT2Q with none. These jet-based strata are
+not the two training labels. Mask unknown jet counts in this particular grouping.
+This retains the rejection test for visible background b jets while the new
+second head predicts the generator quark count.
+
 | Gate | Required evidence |
 | --- | --- |
 | Correctness | Valid probability sums, no collisions, W symmetry, jet-permutation equivariance, padding invariance, finite gradients, independent masks, empty-task behavior, consistent accumulated loss, checkpoint resume, truth-free inference |
 | New checkpoint integrity | Each new stage artifact binds weights, normalization, options, source/split hashes, seed and optimizer state; save/load prediction parity and resume checks pass. Old-checkpoint parity is required only if that optional comparison is undertaken. |
 | Classification benefit | At 50% signal efficiency, at least 10% relative improvement in B_b rejection over classifier-only; also report B_0 rejection and source dependence |
 | Reconstruction | No more than 0.02 absolute reduction in full-assignment accuracy in any of S, B_b, B_0 versus the common-input reconstruction-only control |
+| Quark-count supervision | Independent masks, correct overflow-bin mapping, and TTCB as well as TT2Q coverage; report count confusion matrices and per-bin performance by W decay and visible extra-jet count. C1/C5 establish support and achievable precision before fixing a performance threshold. |
 | Reproducibility | Three paired seeds, identical evaluation events and weights, recorded budgets and all failed/completed runs |
 | Physics validity | Signed-yield closure, statistical uncertainty, source/selection checks, detector and generator variations, defined overlap treatment, and an honest test-exposure record |
 
@@ -303,6 +338,9 @@ and inference in separate modules with explicit versioned interfaces. Changes
 to CMSSW conversion belong in that project's own review. Reuse the existing
 uncommitted supervision prototype only after a separate review and integration;
 it is not silently part of this baseline.
+Its current additional-b mask requires a known non-b W decay. Replace that mask
+for the new count head and verify count supervision on TTCB events; the old
+prototype tests do not establish compliance with this revised contract.
 
 Pin SPANet to `46c68051fbc6178b932b8eec562c792886769511`, record local patches,
 and carry each newly trained checkpoint's configs and normalization. Record resolved package
@@ -330,7 +368,7 @@ flowchart LR
 | Checkpoint | Deliverable and exit condition |
 | --- | --- |
 | C0 | Versioned specification, source/environment inventory, fresh mixed-background pretraining plan, fixed comparison definitions and explicit later-stage open items. No historical checkpoint is required. |
-| C1 | Per-source feature and truth audit; approved matching/HF implementation; common selection proposal; counts of usable, unknown and fully matched events. Conversion event totals alone do not pass this gate. |
+| C1 | Per-source feature and truth audit; approved W-decay, extra-quark-count and separate extra-jet definitions; matching audit; common selection proposal; usable/unknown/full-match counts and multiplicity-bin support. Conversion event totals alone do not pass this gate. |
 | C2 | Common datasets, branch mapping/schema, normalization, weight definitions, immutable lineage/split manifest; no train/evaluation leakage. |
 | C3 | Baseline implementations, reproducibility and model save/load smoke checks, validated resolved environment, initial resource measurements. |
 | C4 | Integrated model and meaningful contract/gradient/resume tests. |

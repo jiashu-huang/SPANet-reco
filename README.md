@@ -54,7 +54,7 @@ W mass chi-square: `alpha * L_SPANet + (1 - alpha) * <chi2>`.
 | [docs/input-contract.md](docs/input-contract.md) | Input branches, jet selection, tag scores, and event rejection |
 | [docs/target-contract.md](docs/target-contract.md) | Assignment targets, symmetry, fully matched baseline, and evaluation |
 | [docs/development-fixture.md](docs/development-fixture.md) | The 200-event development fixture and early checks |
-| [Grand network: C0](docs/grand-network/c0-specification.md) | 2024 joint-model contract, fresh TTBB/TTtoLNu2Q pretraining, acceptance criteria, and verified production inventory |
+| [Grand network: C0](docs/grand-network/c0-specification.md) | 2024 joint-model contract with W-decay and extra-b-quark truth labels, fresh TTBB/TTtoLNu2Q pretraining, acceptance criteria, and verified production inventory |
 
 ## Repository layout
 

@@ -1,6 +1,6 @@
 {
-  "schema_version": 2,
-  "contract_id": "grand-network-v2",
+  "schema_version": 3,
+  "contract_id": "grand-network-v3",
   "recorded_utc": "2026-10-27T15:00:45.232283+00:00",
   "c0_status": "COMPLETE_SPECIFICATION_ONLY",
   "worktree": {
@@ -430,7 +430,7 @@
     {
       "id": "C1-01",
       "stage": "C1",
-      "item": "Audit common 2024 selections, branch/sentinel coverage, full matching and CMS-reference additional-HF labels.",
+      "item": "Audit common 2024 selections and matching, W-decay truth, outgoing b-copy chains and primary-decay exclusions, exact extra-quark counts, separate CMS-reference accepted extra-b-jet counts, and per-bin support. Preserve unknowns.",
       "blocks": "Common supervised dataset release."
     },
     {
@@ -447,7 +447,7 @@
     }
   ],
   "next_checkpoint": "C1 input/truth audit is ready to start; not launched in this revision",
-  "updated_utc": "2026-10-27T20:06:58.736117+00:00",
+  "updated_utc": "2026-10-27T22:16:53.719638+00:00",
   "initialization_plan": {
     "mode": "fresh random initialization",
     "pretraining_sources": [
@@ -486,14 +486,42 @@
     }
   ],
   "revision": {
-    "supersedes_contract": "grand-network-v1",
-    "reason": "User clarified that the old checkpoint is optional and new pretraining uses TTBB plus TTtoLNu2Q.",
+    "supersedes_contract": "grand-network-v2",
+    "reason": "User specified two truth labels, with label 2 counting extra generator b quarks rather than accepted extra b jets.",
     "changes": [
-      "fresh initialization and mixed-background pretraining",
-      "full feature schema from the start without legacy compatibility requirements",
-      "new protected splits before pretraining",
-      "required comparisons share the new pretrained backbone",
-      "historical-checkpoint requirement removed from C0"
+      "TT2Q/TTCB W-decay truth plus exact extra-b/anti-b quark multiplicity",
+      "count supervision for both W categories with independent masks",
+      "binary W head plus multiclass count head",
+      "generator quark count kept distinct from accepted extra-b-jet diagnostics",
+      "old three-way categories retained only for physics evaluation",
+      "no C1 label production or model training executed"
     ]
-  }
+  },
+  "truth_label_plan": {
+    "user_direction": "Two truth labels: TT2Q/TTCB and +0B/+1B/+2B/etc from extra generator-level b quarks.",
+    "axes": [
+      "w_decay",
+      "n_extra_b_quarks"
+    ],
+    "count_applies_to_TTCB_and_TT2Q": true,
+    "exact_count_is_not_a_jet_count": true,
+    "default_count_acceptance": "no jet acceptance cuts; distinct outgoing b/anti-b lines after shower, excluding primary top/W decay lines",
+    "copy_and_origin_convention_requires_C1_validation": true,
+    "auxiliary_count": "n_extra_bjets_fiducial",
+    "existing_three_way_groups": "S, B_b and B_0 retained only as derived physics evaluation groups, with extra jets defining B_b/B_0",
+    "production_or_labels_recomputed": false
+  },
+  "revision_history": [
+    {
+      "supersedes_contract": "grand-network-v1",
+      "reason": "User clarified that the old checkpoint is optional and new pretraining uses TTBB plus TTtoLNu2Q.",
+      "changes": [
+        "fresh initialization and mixed-background pretraining",
+        "full feature schema from the start without legacy compatibility requirements",
+        "new protected splits before pretraining",
+        "required comparisons share the new pretrained backbone",
+        "historical-checkpoint requirement removed from C0"
+      ]
+    }
+  ]
 }

@@ -1,48 +1,47 @@
 {
-  "schema_version": 2,
-  "contract_id": "grand-network-v2",
-  "verified_utc": "2026-10-27T20:07:57.463719+00:00",
-  "result": "passed specification consistency checks; C0 complete with fresh mixed-background pretraining and no required historical checkpoint",
+  "schema_version": 3,
+  "contract_id": "grand-network-v3",
+  "verified_utc": "2026-10-27T22:19:25.929501+00:00",
+  "result": "passed specification consistency checks; two truth axes recorded, generator-count implementation remains C1 work",
   "checks": [
-    "JSON contract/evidence versions agree",
-    "fresh random initialization and TTBB/TTtoLNu2Q pretraining are explicit",
-    "old checkpoint optional in initialization, comparisons and evidence",
-    "no open C0 prerequisite remains",
-    "four stages and pretraining/joint batch allocations agree",
-    "full-matching restriction remains on every assignment loss",
-    "common splits precede all new pretraining; historical exposure retained separately",
-    "required baselines share the new pretrained backbone",
-    "candidate-count formula, seed counts and split fractions agree",
-    "all 14 requirement IDs present; local documentation links resolve",
-    "old prerequisite language removed from active specification",
-    "all 23 recorded source hashes unchanged; production evidence retained",
-    "original checkout unchanged",
-    "BRUX development / Oscar training constraint recorded",
-    "no model execution, C1 processing or training launched"
+    "contract/evidence version agreement",
+    "two event truth axes with exact-count storage",
+    "count supervision includes TT2Q and TTCB",
+    "quark count separate from accepted jet count",
+    "primary top/W b lines excluded; newly radiated b lines retained",
+    "unknown truth masks independent; full-match assignment rule preserved",
+    "binary W head and normalized count-bin head specified without an independence claim",
+    "old conditional HF classifier removed",
+    "old three-way groups restricted to physics evaluation",
+    "fresh mixed-background pretraining and optional old checkpoint preserved",
+    "batch allocations, seeds, split fractions and candidate enumeration consistent",
+    "14 requirement IDs and local documentation links verified",
+    "23 source hashes and original checkout unchanged",
+    "no C1 production or training launched"
   ],
   "artifacts": [
     {
       "path": "README.md",
-      "sha256": "cbebe7efaa30db7d131e2409a9bd7587c57f40bb5d81b3b45b58b7881bdef588"
+      "sha256": "98ddd58e9f0dd4e5d839c294637f3edaf89e9db18d06603d43c5c2bdefde6712"
     },
     {
       "path": "docs/grand-network/c0-specification.md",
-      "sha256": "1c3916d90bfeff4e644ac5dfa8398d998b4526c7f0df7eeb4c2c299ebb0a52d8"
+      "sha256": "27b43248771ab3b95dc3e0795141edb88eb2819ad82956c58de8fc7d32347afb"
     },
     {
       "path": "docs/grand-network/c0-contract.json",
-      "sha256": "fa14da9bfe0c49c915ed0e94d830055557321ca714c7e56e6b30b99e3c115381"
+      "sha256": "ef0db0a6f36344290a2e81ab5fff3009a7e691ea678a655c1e4c9ef02bdac30d"
     },
     {
       "path": "docs/grand-network/c0-evidence.json",
-      "sha256": "9a62a6c9d6b4dfb642837b0164a8c65a3a86adf1a51a458f4ee9be1ae1639d33"
+      "sha256": "ed0e5c7eedb7b76702149f58414ef31fb7fb933e3bfbf4cc20f9366121498f3d"
     },
     {
       "path": "docs/grand-network/c0-checkpoint-search.json",
       "sha256": "ae020bdfd593ebeca3c78235569e38e92d2f31b7dbb87516b4ae4fb4886a59a3"
     }
   ],
-  "production_record_checks_from_prior_audit": "2026-10-27T15:00:45.232283+00:00",
   "model_execution_tested": false,
+  "truth_label_generation_tested": false,
   "training_submitted": false
 }
