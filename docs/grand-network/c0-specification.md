@@ -1,17 +1,17 @@
 # 2024 joint reconstruction and classification: C0
 
-Version: `grand-network-v1`, 2026-10-27. This is the implementation contract,
-not an implemented model or a training result. The checkpoint disposition and
+Version: `grand-network-v2`, 2026-10-27. This is the implementation contract,
+not an implemented model or a training result. The training initialization and
 verified inputs are recorded in [c0-evidence.json](c0-evidence.json). Numerical
 defaults and acceptance criteria are in [c0-contract.json](c0-contract.json).
 Changes to either require a versioned decision and an updated checkpoint record.
 
-**Status: specification ready; baseline verification pending.** The completed
-TTBB catalog and all 452 batch readback records pass the recorded checks. A BRUX
-search hashed 37 local checkpoints; none matches the historical pretraining hash.
-The original checkpoint and its associated training metadata must be located on
-BRUX before declaring the baseline frozen. See the
-[search record](c0-checkpoint-search.json) for the exact scope and hashes.
+**Status: C0 complete; C1 is next.** The baseline plan is fresh reconstruction
+pretraining on a mixture of 2024 TTBB and TTtoLNu2Q, using fully matched events.
+The original Oscar-trained checkpoint is an optional historical comparison and
+is not a prerequisite. Its search record remains historical evidence only.
+The completed TTBB catalog and all 452 batch readback records pass the recorded
+checks. No later data-production or training checkpoint has been executed.
 
 Work is performed on BRUX; Oscar is reserved for training. C0 does not authorize
 launching subsequent data-production or training stages.
@@ -95,28 +95,25 @@ has an explicit real-jet mask. C2 must read the NanoAOD jet collection: existing
 ten-slot skims cannot recover a twelfth jet. Record selected multiplicity and
 HT before the cap, plus overflow count, summed pT, and maximum valid B score.
 
-**R06 — Features.** The legacy input path retains the actual checkpoint's
-kinematics, PNet B, ParTPosvsNeg, tag-exposure indicator, lepton, and MET
-preprocessing. A separate adapter supplies the new features:
+**R06 — Features.** Fresh pretraining uses the planned common feature schema
+from the start, with normalization fitted on the new training split:
 
-- Per jet: UParT B, CvL, CvB; ParT positive/negative/zero scores; Qk(0.5) and
-  Qk(1.0); lepton-charge times Qk and times (Ppositive - Pnegative).
+- Per jet: PNet B, ParTPosvsNeg, UParT B, CvL, CvB; ParT positive/negative/zero
+  scores; Qk(0.5) and Qk(1.0); lepton-charge times Qk and times
+  (Ppositive - Pnegative).
 - Event: lepton identity (electron/muon), full selected multiplicity and HT,
   and overflow summaries. Lepton charge, kinematics, and MET remain available.
-- Kinematics use pT, mass, eta, sin(phi), cos(phi); new positive-valued channels
-  use log1p where declared. Never replace checkpoint normalization in place.
+- Kinematics use pT, mass, eta, sin(phi), cos(phi); positive-valued channels
+  use log1p where declared in the common feature mapping.
 
-Expose new tag/charge features on every retained jet. Every potentially missing
-new measurement has a validity bit. Missing values use a neutral value after
+Expose tag/charge features on every retained jet. Every potentially missing
+measurement has a validity bit. Missing values use a neutral value after
 normalization; they do not cause event rejection. Padding is separate from a
-missing feature. Fit new normalization on training events only. The old parity
-view retains its original seven-jet, top-two-tag and missing-charge policy.
-The top-three repository default is not evidence of the checkpoint's input
-policy. C1 must verify each branch's definition and sentinel; a branch name or
-comment does not establish calibrated validity.
-Outside legacy parity mode, missing legacy tag/charge measurements also use
-declared neutral fillers and validity bits; the old charge-availability veto
-does not become a selection requirement for the grand network.
+missing feature. C1 must verify each branch's definition and sentinel; a branch
+name or comment does not establish calibrated validity. The old model's
+seven-jet cap, restricted tag exposure, normalization, and charge-availability
+veto impose no requirements on the fresh model. If the old model is later used
+as a comparison, reproduce its own input policy in a separate evaluation path.
 
 **R07 — No leakage.** Generator flavour, class/assignment truth, matching flags,
 source IDs, split IDs, weights, and normalization factors are metadata or
@@ -126,12 +123,15 @@ event identity, production/schema hashes, and group/split membership outside it.
 
 ## 4. Model and loss contract
 
-**R08 — Shared model.** Initialize the 64-dimensional SPANet encoder (three
-shared layers, four heads) and assignment decoders from the verified inclusive
-checkpoint. Add a residual new-feature adapter with zero-initialized final
-projection, and two residual context blocks (width 64, four heads, feed-forward
-width 128). Provide an explicit legacy mode for the C3 parity check. New context
-blocks must start with a zero residual contribution or be bypassed in that mode.
+**R08 — Shared model.** Initialize the input embedding, 64-dimensional SPANet
+encoder (three shared layers, four heads), two residual context blocks (width 64,
+four heads, feed-forward width 128), and assignment decoders from random weights.
+Train this reconstruction backbone on the fully matched TTBB/TTtoLNu2Q mixture.
+The common full-feature embedding is trainable from the start; a compatibility
+adapter for the old checkpoint is unnecessary. Subsequent signal adaptation and
+joint training initialize from the newly produced mixed-background checkpoint.
+Save its configuration, normalization, code/data hashes, split lineage, seed,
+optimizer state and weights as a new versioned artifact.
 
 For a candidate `a = (b_h, {w1,w2}, b_l)`, define
 
@@ -162,7 +162,7 @@ event probabilities. Output the three scores, hard indices, role marginals,
 assignment entropy/max probability, quality, schema version, and model hash.
 Production inference requires no generator branches.
 
-**R10 — Loss and weights.** Initial loss is
+**R10 — Loss and weights.** Initial joint-training loss is
 
 `L = L_W + L_HF + 0.3 L_assignment + 0.1 L_quality`.
 
@@ -182,25 +182,36 @@ directly as coefficients of an ordinary cross-entropy minimization.
 
 ## 5. Data separation, baselines, and training defaults
 
-**R11 — Splits.** Preserve the old train/validation memberships for all inherited
-events and reserve old test membership from training. The October study explicitly
-records previous examination of the old CB and 2Q test samples: call these
-exploratory held-out samples, not an untouched final test. C2 must establish an
-independent final-validation strategy (for example, new independent MC or a
-clearly disclosed validation protocol) before C7 can claim an independent test.
-Re-splitting old training events does not make them independent of pretraining.
+**R11 — Splits.** C2 freezes one common train/validation/test assignment for all
+three sources before any new pretraining. Only the training groups may contribute
+gradients in any stage; validation selects checkpoints and operating thresholds;
+test remains reserved through all pretraining, adaptation and model selection.
+An event's membership in the unused old model's training set does not itself
+exclude that event from the fresh model's evaluation. Inheriting the old model's
+weights would require a separate audit against that model's training history.
 
-Assign previously unused input groups 80/10/10 deterministically. Group by
-original MiniAOD lineage, unioning old processing batches, repeated processings,
-and correlated systematic replicas. Where old grouping and new lineage conflict,
-quarantine the group and resolve it explicitly. Check event identities within
-source lineage; `(run,lumi,event)` alone is not a globally unique MC key across
-independent datasets. C2 must retain all excluded/unknown counts.
+The October study records previous examination of the old CB and 2Q test samples.
+Keep that exposure history: a new split name does not make those observations
+untouched. C2 must document the final-validation strategy and which groups have
+been inspected; C7 must accurately describe the independence it can establish.
 
-**R12 — Source mixing.** Mix signal, inclusive non-b-W, and dedicated TTBB during
-reconstruction adaptation. TTBB has the same top-decay assignment task and extra
-jets that must not displace correct decay jets. During joint training, stratify
-by truth class, keeping source composition controlled and logged. Proposed
+Assign lineage groups 80/10/10 deterministically. Group by original MiniAOD
+lineage, unioning repeated processings, historical aggregate batches where event
+lineage cannot be separated, and correlated systematic replicas. Quarantine
+unresolved lineage conflicts. Check identities within source lineage;
+`(run,lumi,event)` alone is not a globally unique MC key across independent
+datasets. C2 must retain all excluded/unknown counts.
+
+**R12 — Source mixing.** Fresh reconstruction pretraining uses fully matched
+TTBB and TTtoLNu2Q from the new training split. Start with a proposed 50:50
+source-balanced exposure, cycling over each source; source names control sampling,
+not truth class labels. This ratio is an initial learning choice, to be checked
+in the pilot. TTBB has the same top-decay assignment task and extra jets that
+must not displace correct decay jets. Unknown additional-HF class labels do not
+prevent valid reconstruction supervision.
+
+Then adapt reconstruction using fully matched signal plus both background sources.
+During joint training, stratify by truth class, logging source composition. Proposed
 effective batch: 128 S + 128 B_b + 128 B_0 + 128 non-b-W/unknown-HF events. Cycle
 through the full background pool. If an unknown stratum is empty, redistribute
 that allocation evenly over the three known classes and record the change.
@@ -211,25 +222,45 @@ events are distinct. Keep predictions per source until C7 has an explicit
 normalization/stitching prescription. Generator/tune variations are held out
 for robustness checks, not counted as new independent nominal signal events.
 
-**R13 — Comparisons.** C3 must provide the unchanged legacy reconstruction model,
-a classifier-only model, and a classifier using frozen reconstruction. The
-classifier-only and joint models use the same observable inputs, selected events,
-splits, and matched optimization budgets. Also train a reconstruction-only control
-on the new common inputs for the reconstruction non-inferiority comparison;
-the seven-jet legacy result is a separate reference. Include a joint model with
-the reconstruction-summary inputs removed as an ablation. Record parameter counts
-and training/inference costs. Feature gains must not be attributed to joint learning.
+**R13 — Comparisons.** Required controls are reconstruction-only on the common
+inputs, classifier-only, and a classifier using frozen reconstruction. For each
+paired seed, initialize the joint and classifier controls from the same newly
+pretrained, signal-adapted backbone. The classifier-only control omits the
+assignment-summary inputs and assignment loss during classification training;
+it receives the same pretraining benefit. Keep inputs, events, splits, and
+optimization budgets comparable, and report the cost of shared pretraining.
+Continue a reconstruction-only control with comparable update exposure for the
+non-inferiority test. Include a joint model with reconstruction-summary inputs
+removed as an ablation. The old Oscar-trained model is an optional historical
+comparison, contingent on its own provenance and evaluation-overlap checks;
+its absence never blocks the new model or its required controls.
 
-**R14 — Training defaults, subject to pilot evidence.** Start with mixed fully
-matched reconstruction adaptation (one signal-training-set exposure, old shared
-encoder frozen). Warm up classification/quality heads for 2,000 updates with
-the reconstruction backbone frozen. Jointly fine-tune for at most 50,000 updates,
-using AdamW, learning rates 3e-5 for pretrained parameters and 3e-4 for new ones,
-weight decay 2e-4, gradient clip 1, effective batch 512, initial microbatch 64.
-Use mixed precision with float32 assignment normalization/losses. Validate every
-1,000 updates, with patience eight checks and three recorded seeds. C5 measures
-memory and time before C6; reduce microbatch and increase accumulation if needed.
-No GPU-hour estimate is claimed until this measurement exists.
+C3 provides baseline implementations and reproducibility smoke checks; C5 runs
+the small end-to-end pilot and C6 performs full pretraining and comparisons.
+Record parameter counts and training/inference costs. Feature gains must not be
+attributed to joint learning.
+
+**R14 — Training defaults, subject to pilot evidence.**
+
+| Stage | Training data and initialization | Initial schedule |
+| --- | --- | --- |
+| 0: fresh reconstruction pretraining | Random initialization; fully matched TTBB + TTtoLNu2Q, initially 50:50 source exposure | Reconstruction loss only; AdamW learning rate 3e-4; provisional cap 100,000 updates |
+| 1: signal adaptation | New stage-0 checkpoint; fully matched TTtoLNuCB plus both backgrounds, approximately equal source exposure | One signal-training-set exposure; update backbone and assignment decoders at 3e-5 |
+| 2: head warmup | Stage-1 backbone frozen; independently masked classification/quality supervision, including unmatched events | Train classification/quality heads and their summary modules for 2,000 updates at 3e-4 |
+| 3: joint fine-tuning | Warmed model; all eligible supervision with independent masks | At most 50,000 updates; 3e-5 for the pretrained backbone and decoders, 3e-4 for classification/quality modules |
+
+Use weight decay 2e-4, gradient clip 1, effective batch 512, initial microbatch
+64, and mixed precision with float32 assignment normalization/losses. Validate
+every 1,000 updates, with patience eight checks and three recorded seeds. For
+stage 0, select by the equally source-weighted full-assignment validation
+accuracy and also report each source separately. Reproduce stage 0 for each
+paired seed. Later stages and comparisons share that seed's saved backbone.
+The loss in R10 applies to stage 3; stage 0/1 use assignment loss alone, and
+stage 2 uses classification plus quality losses.
+
+C5 measures memory and time and reviews the proposed pretraining ratio and update
+cap before the C6 production budget is fixed. Reduce microbatch and increase
+accumulation if needed. No GPU-hour estimate is claimed before that measurement.
 
 ## 6. Acceptance criteria
 
@@ -238,7 +269,7 @@ These are engineering targets, not promised results. Version them before C6.
 | Gate | Required evidence |
 | --- | --- |
 | Correctness | Valid probability sums, no collisions, W symmetry, jet-permutation equivariance, padding invariance, finite gradients, independent masks, empty-task behavior, consistent accumulated loss, checkpoint resume, truth-free inference |
-| Legacy parity | Same archived inputs/normalization and checkpoint; legacy-mode branch probabilities within declared float32 tolerance, plus matching non-tied legacy-decoder assignments. The new joint-candidate normalization is tested separately. |
+| New checkpoint integrity | Each new stage artifact binds weights, normalization, options, source/split hashes, seed and optimizer state; save/load prediction parity and resume checks pass. Old-checkpoint parity is required only if that optional comparison is undertaken. |
 | Classification benefit | At 50% signal efficiency, at least 10% relative improvement in B_b rejection over classifier-only; also report B_0 rejection and source dependence |
 | Reconstruction | No more than 0.02 absolute reduction in full-assignment accuracy in any of S, B_b, B_0 versus the common-input reconstruction-only control |
 | Reproducibility | Three paired seeds, identical evaluation events and weights, recorded budgets and all failed/completed runs |
@@ -274,35 +305,37 @@ uncommitted supervision prototype only after a separate review and integration;
 it is not silently part of this baseline.
 
 Pin SPANet to `46c68051fbc6178b932b8eec562c792886769511`, record local patches,
-and carry checkpoint-specific configs and normalization. Record resolved package
+and carry each newly trained checkpoint's configs and normalization. Record resolved package
 versions and accelerator details for every run. The observed BRUX environment
 is an inventory, not a validated GPU lock: it currently has Rich 15 despite the
 repository's `rich<14` compatibility requirement. The new environment will pin
 [Rich 13.9.4](https://pypi.org/project/rich/13.9.4/) and must pass dependency and
-checkpoint-parity checks at C3. Do not modify the existing environment in place.
+model save/load smoke checks at C3; C5 validates training resume. Do not modify
+the existing environment in place. Validate the accelerator environment inside
+the C5 training pilot on Oscar; C3 development checks run on BRUX.
 
 ```mermaid
 flowchart LR
   P[Completed TTBB NanoAOD + truth] --> C0[C0: contract and provenance]
   C0 --> C1[C1: input and truth audit]
   C1 --> C2[C2: common inputs and protected splits]
-  C2 --> C3[C3: baselines and parity]
+  C2 --> C3[C3: baseline implementations and checks]
   C3 --> C4[C4: model integration]
   C4 --> C5[C5: small training pilot]
-  C5 --> C6[C6: training and comparisons]
+  C5 --> C6[C6: fresh pretraining and comparisons]
   C6 --> C7[C7: independent physics validation]
   C7 --> C8[C8: inference release]
 ```
 
 | Checkpoint | Deliverable and exit condition |
 | --- | --- |
-| C0 | Versioned specification, source/checkpoint/environment inventory, fixed comparison definitions, explicit unresolved items. Checkpoint bytes/config linkage must be verified before declaring the baseline frozen. |
+| C0 | Versioned specification, source/environment inventory, fresh mixed-background pretraining plan, fixed comparison definitions and explicit later-stage open items. No historical checkpoint is required. |
 | C1 | Per-source feature and truth audit; approved matching/HF implementation; common selection proposal; counts of usable, unknown and fully matched events. Conversion event totals alone do not pass this gate. |
 | C2 | Common datasets, branch mapping/schema, normalization, weight definitions, immutable lineage/split manifest; no train/evaluation leakage. |
-| C3 | Legacy parity, reproducible baseline results, validated resolved environment, measured resource envelope. |
+| C3 | Baseline implementations, reproducibility and model save/load smoke checks, validated resolved environment, initial resource measurements. |
 | C4 | Integrated model and meaningful contract/gradient/resume tests. |
-| C5 | Representative small run, tiny-set overfit check, stable losses, resume/inference round trip, measured resource cost. |
-| C6 | Fixed-budget comparisons, three seeds, validation-selected model, ablations and complete run ledger. |
+| C5 | Small mixed-background pretraining through joint-training pilot, tiny-set overfit check, stable losses, resume/inference round trip, measured resource cost. |
+| C6 | Full mixed-background pretraining, signal adaptation and joint training; fixed-budget comparisons, three seeds, validation-selected model, ablations and complete run ledger. |
 | C7 | Frozen-candidate statistical and systematic evaluation, explicit final-test limitations, normalization/overlap prescription. |
 | C8 | Versioned feature schema, preprocessing, normalization, weights, environment, checkpoint, truth-free inference and validation report. |
 

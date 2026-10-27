@@ -1,8 +1,8 @@
 {
-  "schema_version": 1,
-  "contract_id": "grand-network-v1",
+  "schema_version": 2,
+  "contract_id": "grand-network-v2",
   "recorded_utc": "2026-10-27T15:00:45.232283+00:00",
-  "c0_status": "SPECIFICATION_READY_BASELINE_VERIFICATION_PENDING",
+  "c0_status": "COMPLETE_SPECIFICATION_ONLY",
   "worktree": {
     "path": "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c0",
     "branch": "codex/grand-network-c0",
@@ -54,21 +54,6 @@
     "global_cross_batch_event_identity_uniqueness_verified": false,
     "fully_matched_training_count": null,
     "training_count_note": "This is conversion coverage. Common selection and full truth matching are C1/C2 work."
-  },
-  "baseline_checkpoint": {
-    "intended_role": "original inclusive TTtoLNu2Q reconstruction pretraining, before CB transfer",
-    "historical_record": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/inclusive-charm-wp-20261013/study.json",
-    "historical_original_sha256": "9c5b56fd06fa1462f5effc5356f2a94106da5786df2c2fc678f907a0e026c69b",
-    "historical_CB_transfer_sha256": "928dbc30fde7badb12155370c8a2f9a175a7f87c6d32777498de0efa9404620d",
-    "selected_local_path": null,
-    "checkpoint_bytes_verified_this_session": false,
-    "config_and_training_lineage_bound_to_checkpoint": false,
-    "search_report": "c0-checkpoint-search.json",
-    "search_hashed_local_checkpoints": 37,
-    "matching_local_checkpoints": [],
-    "legacy_input_evidence": "Archived study/extraction use 7 of 10 jets, top-two PNetB/ParTPosvsNeg scores, matching configs/extract-vcb-1006-2Qbkgd.yaml. Default extract-vcb.yaml top-three is not the checkpoint provenance.",
-    "options_warning": "Archived October code/options.json points to cb-transfer-e19-20261011. Do not treat it as the original inclusive training options without verification.",
-    "normalization_status": "Must be recovered from and bound to the actual checkpoint; not recomputed on evaluation data."
   },
   "historical_datasets": {
     "inclusive_counts": {
@@ -124,7 +109,8 @@
       "current_extraction": "SPANet-reco/data/extracted/mc20261006/signal",
       "comparison_note": "The September extraction had 985035 fully matched events; it is the same source sample, not an independent addition."
     },
-    "signal_count_scope": "Legacy seven-jet extraction. Not a measurement under the proposed twelve-jet common selection."
+    "signal_count_scope": "Legacy seven-jet extraction. Not a measurement under the proposed twelve-jet common selection.",
+    "old_split_policy_for_new_model": "Historical memberships are evidence only. New splits are fixed before new pretraining; old model weights are not inherited."
   },
   "environment_observation": {
     "executable": "/isilon/export/home/jhuan166/Vcb/external/SPANet/environment/bin/python",
@@ -442,13 +428,6 @@
   ],
   "open_items": [
     {
-      "id": "C0-OPEN-01",
-      "stage": "C0",
-      "item": "Locate the inclusive pretraining checkpoint on BRUX, verify bytes against its history, and recover/bind its original options, normalization, code revision, seed and split lineage.",
-      "blocks": "Declaring baseline provenance frozen; dependent baseline/transfer work.",
-      "owner": "Codex; a BRUX location from the user may be needed."
-    },
-    {
       "id": "C1-01",
       "stage": "C1",
       "item": "Audit common 2024 selections, branch/sentinel coverage, full matching and CMS-reference additional-HF labels.",
@@ -457,15 +436,64 @@
     {
       "id": "C2-01",
       "stage": "C2",
-      "item": "Establish MiniAOD lineage groups and an honest independent final-validation strategy; old tests were inspected.",
+      "item": "Freeze a new common MiniAOD-lineage split before fresh pretraining, retain prior inspection history, and document an honest final-validation strategy.",
       "blocks": "Claims of independent final-test performance."
     },
     {
       "id": "C3-01",
       "stage": "C3",
-      "item": "Resolve/lock a separate environment from the proposed pins and run legacy parity, including upstream local-patch disposition.",
+      "item": "Resolve a separate development environment and run baseline/model save-load smoke checks, including upstream local-patch disposition; validate the accelerator runtime in the C5 training pilot.",
       "blocks": "Claiming reproducible model execution."
     }
   ],
-  "next_checkpoint": "C1 input/truth audit, after C0 disposition; no launch in this task"
+  "next_checkpoint": "C1 input/truth audit is ready to start; not launched in this revision",
+  "updated_utc": "2026-10-27T20:06:58.736117+00:00",
+  "initialization_plan": {
+    "mode": "fresh random initialization",
+    "pretraining_sources": [
+      "TTBB 2024 nominal",
+      "TTtoLNu2Q 2024 nominal"
+    ],
+    "old_checkpoint_required": false,
+    "user_direction": "Pretrain on a mixture of TTBB and TTtoLNu2Q; the old Oscar-trained checkpoint may not be used.",
+    "model_training_executed": false,
+    "new_checkpoint_exists": false
+  },
+  "historical_checkpoint_optional": {
+    "intended_role": "optional historical comparison only",
+    "historical_record": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/inclusive-charm-wp-20261013/study.json",
+    "historical_original_sha256": "9c5b56fd06fa1462f5effc5356f2a94106da5786df2c2fc678f907a0e026c69b",
+    "historical_CB_transfer_sha256": "928dbc30fde7badb12155370c8a2f9a175a7f87c6d32777498de0efa9404620d",
+    "selected_local_path": null,
+    "checkpoint_bytes_verified_this_session": false,
+    "config_and_training_lineage_bound_to_checkpoint": false,
+    "search_report": "c0-checkpoint-search.json",
+    "search_hashed_local_checkpoints": 37,
+    "matching_local_checkpoints": [],
+    "legacy_input_evidence": "Archived study/extraction use 7 of 10 jets, top-two PNetB/ParTPosvsNeg scores, matching configs/extract-vcb-1006-2Qbkgd.yaml. Default extract-vcb.yaml top-three is not the checkpoint provenance.",
+    "options_warning": "Archived October code/options.json points to cb-transfer-e19-20261011. Do not treat it as the original inclusive training options without verification.",
+    "normalization_status": "Only recover the old normalization if that optional historical comparison is undertaken.",
+    "required_for_C0_or_new_pretraining": false,
+    "user_reported_training_location": "Oscar"
+  },
+  "closed_C0_items": [
+    {
+      "id": "C0-OPEN-01",
+      "disposition": "removed as a prerequisite by user direction",
+      "reason": "New reconstruction pretraining will use the TTBB/TTtoLNu2Q mixture. The old checkpoint is optional; its absence does not block C0, C1, or the new model.",
+      "historical_record": "c0-checkpoint-search.json",
+      "historical_checkpoint_was_found": false
+    }
+  ],
+  "revision": {
+    "supersedes_contract": "grand-network-v1",
+    "reason": "User clarified that the old checkpoint is optional and new pretraining uses TTBB plus TTtoLNu2Q.",
+    "changes": [
+      "fresh initialization and mixed-background pretraining",
+      "full feature schema from the start without legacy compatibility requirements",
+      "new protected splits before pretraining",
+      "required comparisons share the new pretrained backbone",
+      "historical-checkpoint requirement removed from C0"
+    ]
+  }
 }
