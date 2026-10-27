@@ -1,0 +1,471 @@
+{
+  "schema_version": 1,
+  "contract_id": "grand-network-v1",
+  "recorded_utc": "2026-10-27T15:00:45.232283+00:00",
+  "c0_status": "SPECIFICATION_READY_BASELINE_VERIFICATION_PENDING",
+  "worktree": {
+    "path": "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c0",
+    "branch": "codex/grand-network-c0",
+    "base_commit": "10c162d55a3d69503d85526911b1fa9b3855e69a",
+    "original_checkout": "/isilon/export/home/jhuan166/Vcb/SPANet-reco",
+    "original_checkout_changes_preserved": true,
+    "original_checkout_status": "M docs/target-contract.md\n M scripts/extract_mc20261006.sh\n?? src/spanet_reco/supervision.py\n?? tests/fixtures/\n?? tests/supervision_loss_checks.py\n?? tests/test_supervision.py"
+  },
+  "execution_scope": {
+    "development_host": "BRUX",
+    "oscar_future_use": "training only",
+    "oscar_read_attempt": "One read-only BatchMode login attempted before the BRUX-only instruction; authentication unavailable. No remote commands executed and no later Oscar access.",
+    "training_submitted": false,
+    "C1_or_later_executed": false,
+    "MC_modified": false,
+    "production_modified": false
+  },
+  "ttbb_production": {
+    "completion_record": "/isilon/export/home/jhuan166/Vcb/cmssw-charge-run/productions/ttbb_eos_20261024/completion.json",
+    "dataset": "/TTBB-TTtoLNu2Q_TuneCP5_13p6TeV_powheg-pythia8/RunIII2024Summer24MiniAODv6-150X_mcRun3_2024_realistic_v2-v2/MINIAODSIM",
+    "input_files": 2258,
+    "events": 44323128,
+    "batches": 452,
+    "nano_bytes": 177159860196,
+    "truth_bytes": 308480654592,
+    "total_root_bytes": 485640514788,
+    "total_root_GB": 485.640514788,
+    "total_root_GiB": 452.2879745699465,
+    "completion_verified_utc": "2026-10-27T03:01:16.167186+00:00",
+    "eos_directory": "/eos/user/j/jiashu/Vcb/TTBB_2024/charge_Run3_2024_150X_v1/production_20261024",
+    "catalog_url": "root://eoshome-j.cern.ch//eos/user/j/jiashu/Vcb/TTBB_2024/charge_Run3_2024_150X_v1/production_20261024/catalog.json",
+    "fresh_catalog_remote_checksum": "adler32 0000f466",
+    "fresh_catalog_checksum_matches_completion": true,
+    "local_record_checks": {
+      "completion_state": true,
+      "exact_unique_lfn_coverage": true,
+      "full_input_event_ranges": true,
+      "catalog_event_total": true,
+      "catalog_nano_bytes": true,
+      "catalog_truth_bytes": true,
+      "all_batch_completion_records": true,
+      "all_batch_readback_records": true,
+      "within_batch_identity_totals": true,
+      "manifest_hash_matches_completion": true,
+      "catalog_sumw_matches": true,
+      "catalog_sumw2_matches": true
+    },
+    "event_identity_check_scope": "Full Nano/native identity equality per file; unique identities within each batch.",
+    "global_cross_batch_event_identity_uniqueness_verified": false,
+    "fully_matched_training_count": null,
+    "training_count_note": "This is conversion coverage. Common selection and full truth matching are C1/C2 work."
+  },
+  "baseline_checkpoint": {
+    "intended_role": "original inclusive TTtoLNu2Q reconstruction pretraining, before CB transfer",
+    "historical_record": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/inclusive-charm-wp-20261013/study.json",
+    "historical_original_sha256": "9c5b56fd06fa1462f5effc5356f2a94106da5786df2c2fc678f907a0e026c69b",
+    "historical_CB_transfer_sha256": "928dbc30fde7badb12155370c8a2f9a175a7f87c6d32777498de0efa9404620d",
+    "selected_local_path": null,
+    "checkpoint_bytes_verified_this_session": false,
+    "config_and_training_lineage_bound_to_checkpoint": false,
+    "search_report": "c0-checkpoint-search.json",
+    "search_hashed_local_checkpoints": 37,
+    "matching_local_checkpoints": [],
+    "legacy_input_evidence": "Archived study/extraction use 7 of 10 jets, top-two PNetB/ParTPosvsNeg scores, matching configs/extract-vcb-1006-2Qbkgd.yaml. Default extract-vcb.yaml top-three is not the checkpoint provenance.",
+    "options_warning": "Archived October code/options.json points to cb-transfer-e19-20261011. Do not treat it as the original inclusive training options without verification.",
+    "normalization_status": "Must be recovered from and bound to the actual checkpoint; not recomputed on evaluation data."
+  },
+  "historical_datasets": {
+    "inclusive_counts": {
+      "train": {
+        "background": {
+          "available": 22723543,
+          "events": 22723543,
+          "fully_matched": 22723543,
+          "files": 2937,
+          "input_events": 109806938
+        }
+      },
+      "validation": {
+        "background": {
+          "available": 2838806,
+          "events": 2838806,
+          "fully_matched": 2838806,
+          "files": 367,
+          "input_events": 13722795
+        }
+      },
+      "test": {
+        "background": {
+          "available": 2830244,
+          "events": 2830244,
+          "fully_matched": 2830244,
+          "files": 367,
+          "input_events": 13690927
+        }
+      }
+    },
+    "old_split_counts": {
+      "CB": {
+        "train": 123,
+        "validation": 16,
+        "test": 16
+      },
+      "2Q": {
+        "train": 2937,
+        "validation": 367,
+        "test": 367
+      }
+    },
+    "old_splits_pairwise_disjoint_by_processed_source_file": true,
+    "inclusive_split_manifest_matches_local_dataset": true,
+    "old_test_exposure": "CB test and original 2Q test previously inspected; exploratory held-out inference, no claim of untouched test.",
+    "parent_miniaod_lineage_verified": false,
+    "signal_count": {
+      "source_processor_skim_events": 5648574,
+      "after_extraction_charge_validity": 5643921,
+      "fully_matched_events": 985579,
+      "unique_fully_matched_run_lumi_event": 985579,
+      "current_extraction": "SPANet-reco/data/extracted/mc20261006/signal",
+      "comparison_note": "The September extraction had 985035 fully matched events; it is the same source sample, not an independent addition."
+    },
+    "signal_count_scope": "Legacy seven-jet extraction. Not a measurement under the proposed twelve-jet common selection."
+  },
+  "environment_observation": {
+    "executable": "/isilon/export/home/jhuan166/Vcb/external/SPANet/environment/bin/python",
+    "python": "3.11.9",
+    "packages": {
+      "absl-py": "2.4.0",
+      "aiohappyeyeballs": "2.6.2",
+      "aiohttp": "3.14.1",
+      "aiosignal": "1.4.0",
+      "anyio": "4.14.1",
+      "archspec": "0.2.5",
+      "argon2-cffi": "25.1.0",
+      "argon2-cffi-bindings": "25.1.0",
+      "arrow": "1.4.0",
+      "asttokens": "3.0.1",
+      "async-lru": "2.3.0",
+      "attrs": "26.1.0",
+      "babel": "2.18.0",
+      "beautifulsoup4": "4.15.0",
+      "bleach": "6.4.0",
+      "boltons": "26.0.0",
+      "Brotli": "1.2.0",
+      "cached-property": "1.5.2",
+      "certifi": "2026.6.17",
+      "cffi": "2.0.0",
+      "charset-normalizer": "3.4.7",
+      "comm": "0.2.3",
+      "conda": "24.11.3",
+      "conda-libmamba-solver": "24.9.0",
+      "conda-package-handling": "2.5.0",
+      "conda_package_streaming": "0.12.0",
+      "contourpy": "1.3.3",
+      "cycler": "0.12.1",
+      "cytoolz": "1.1.0",
+      "debugpy": "1.8.21",
+      "decorator": "5.3.1",
+      "defusedxml": "0.7.1",
+      "distro": "1.9.0",
+      "exceptiongroup": "1.3.1",
+      "executing": "2.2.1",
+      "fastjsonschema": "2.21.2",
+      "filelock": "3.29.4",
+      "fonttools": "4.63.0",
+      "fqdn": "1.5.1",
+      "frozendict": "2.4.7",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.6.0",
+      "gmpy2": "2.3.0",
+      "grpcio": "1.62.2",
+      "h11": "0.16.0",
+      "h2": "4.3.0",
+      "h5py": "3.13.0",
+      "hpack": "4.2.0",
+      "httpcore": "1.0.9",
+      "httpx": "0.28.1",
+      "hyperframe": "6.1.0",
+      "idna": "3.18",
+      "importlib_metadata": "9.0.0",
+      "ipykernel": "7.3.0",
+      "ipython": "9.14.1",
+      "ipython_pygments_lexers": "1.1.1",
+      "isoduration": "20.11.0",
+      "jedi": "0.20.0",
+      "Jinja2": "3.1.6",
+      "joblib": "1.5.3",
+      "json5": "0.15.0",
+      "jsonpatch": "1.33",
+      "jsonpointer": "3.1.1",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "jupyter-events": "0.12.1",
+      "jupyter-lsp": "2.3.1",
+      "jupyter_builder": "1.0.2",
+      "jupyter_client": "8.9.1",
+      "jupyter_core": "5.9.1",
+      "jupyter_server": "2.20.0",
+      "jupyter_server_terminals": "0.5.4",
+      "jupyterlab": "4.6.0",
+      "jupyterlab_pygments": "0.3.0",
+      "jupyterlab_server": "2.28.0",
+      "kiwisolver": "1.5.0",
+      "lark": "1.3.1",
+      "libmambapy": "1.5.8",
+      "lightning-utilities": "0.15.3",
+      "llvmlite": "0.42.0",
+      "Markdown": "3.10.2",
+      "markdown-it-py": "4.2.0",
+      "MarkupSafe": "3.0.3",
+      "matplotlib": "3.10.1",
+      "matplotlib-inline": "0.2.2",
+      "mdurl": "0.1.2",
+      "menuinst": "2.5.0",
+      "mistune": "3.3.2",
+      "mpmath": "1.4.1",
+      "multidict": "6.7.1",
+      "munkres": "1.1.4",
+      "narwhals": "2.22.1",
+      "nbclient": "0.11.0",
+      "nbconvert": "7.17.1",
+      "nbformat": "5.10.4",
+      "nest-asyncio2": "1.7.2",
+      "networkx": "3.6.1",
+      "notebook_shim": "0.2.4",
+      "numba": "0.59.1",
+      "numpy": "1.26.4",
+      "onnx": "1.16.2",
+      "opt_einsum": "3.4.0",
+      "overrides": "7.7.0",
+      "packaging": "26.2",
+      "pandas": "2.3.3",
+      "pandocfilters": "1.5.0",
+      "parso": "0.8.7",
+      "patsy": "1.0.2",
+      "pexpect": "4.9.0",
+      "Pillow": "9.4.0",
+      "pip": "26.1.2",
+      "platformdirs": "4.10.0",
+      "pluggy": "1.6.0",
+      "prometheus_client": "0.25.0",
+      "prompt_toolkit": "3.0.52",
+      "propcache": "0.5.2",
+      "protobuf": "4.25.3",
+      "psutil": "7.2.2",
+      "ptyprocess": "0.7.0",
+      "pure_eval": "0.2.3",
+      "pycosat": "0.6.6",
+      "pycparser": "3.0",
+      "Pygments": "2.20.0",
+      "pyparsing": "3.3.2",
+      "PySocks": "1.7.1",
+      "python-dateutil": "2.9.0.post0",
+      "python-json-logger": "4.1.0",
+      "pytorch-lightning": "2.4.0",
+      "pytz": "2026.2",
+      "PyYAML": "6.0.3",
+      "pyzmq": "27.1.0",
+      "referencing": "0.37.0",
+      "requests": "2.34.2",
+      "rfc3339_validator": "0.1.4",
+      "rfc3986-validator": "0.1.1",
+      "rfc3987-syntax": "1.1.0",
+      "rich": "15.0.0",
+      "rpds-py": "2026.5.1",
+      "ruamel.yaml": "0.18.17",
+      "ruamel.yaml.clib": "0.2.15",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.17.1",
+      "seaborn": "0.13.2",
+      "Send2Trash": "2.1.0",
+      "setuptools": "82.0.1",
+      "six": "1.17.0",
+      "sniffio": "1.3.1",
+      "soupsieve": "2.8.4",
+      "spanet": "2.2.0",
+      "stack_data": "0.6.3",
+      "statsmodels": "0.14.6",
+      "sympy": "1.14.0",
+      "tensorboard": "2.20.0",
+      "tensorboard_data_server": "0.7.0",
+      "tensorboardX": "2.6.2.2",
+      "terminado": "0.18.1",
+      "threadpoolctl": "3.6.0",
+      "tinycss2": "1.4.0",
+      "tomli": "2.4.1",
+      "tomli_w": "1.2.0",
+      "toolz": "1.1.0",
+      "torch": "2.3.1",
+      "torchaudio": "2.3.1",
+      "torchmetrics": "1.9.0",
+      "torchvision": "0.18.1",
+      "tornado": "6.5.7",
+      "tqdm": "4.68.3",
+      "traitlets": "5.15.1",
+      "triton": "2.3.1",
+      "truststore": "0.10.4",
+      "typing_extensions": "4.15.0",
+      "typing_utils": "0.1.0",
+      "tzdata": "2026.2",
+      "unicodedata2": "17.0.1",
+      "uri-template": "1.3.0",
+      "urllib3": "2.5.0",
+      "wcwidth": "0.8.1",
+      "webcolors": "25.10.0",
+      "webencodings": "0.5.1",
+      "websocket-client": "1.9.0",
+      "Werkzeug": "3.1.8",
+      "wheel": "0.47.0",
+      "yarl": "1.24.2",
+      "zipp": "4.1.0",
+      "zstandard": "0.23.0"
+    },
+    "spanet_commit": "46c68051fbc6178b932b8eec562c792886769511",
+    "spanet_tracked_changes": "M spanet/train.py",
+    "local_patch_description": "Force TQDMProgressBar in spanet/train.py; record the source hash separately. This inventory is not evidence of the original Oscar training environment.",
+    "rich_drift": "Observed Rich 15.0.0 differs from the repository rich<14 requirement. Existing local train.py also bypasses RichProgressBar; no fresh training compatibility claim.",
+    "installed_or_modified_during_C0": false,
+    "complete_gpu_lock_validated": false
+  },
+  "reference_files": [
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/cmssw-charge-run/productions/ttbb_eos_20261024/manifest.json",
+      "bytes": 1382104,
+      "sha256": "332cc07616f6b2a78cab268b23f7b7ec61dade3da0d639928ecde9dcc79f1e3f"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/cmssw-charge-run/productions/ttbb_eos_20261024/completion.json",
+      "bytes": 1055,
+      "sha256": "2ea9ac7597b290e154973090ae469c3fb6549ca7e27144d7778077f92811b0aa"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/cmssw-charge-run/productions/ttbb_eos_20261024/catalog.json",
+      "bytes": 3670345,
+      "sha256": "003ca48f85400c6f41294e0fc6a27822113d08e5732f78688e7ad3e17b6c09b8"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/cmssw-charge-run/productions/ttbb_eos_20261024/gen_only_truth.py",
+      "bytes": 10238,
+      "sha256": "6f9df0aa9611b8a6d3b0a3fa29cfdc0ce8b08fdb55a79e6f82f1a159b13d2b49"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/cmssw-charge-run/productions/ttbb_eos_20261024/nano_template.py",
+      "bytes": 5870,
+      "sha256": "0bac1a5e6be98a3c80836439a90eb5795b78001b44c36392860367b6dde8be7d"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/cmssw-charge-run/productions/ttbb_eos_20261024/validate_nano.py",
+      "bytes": 4563,
+      "sha256": "17ada18d350882f98f4654648bb6375e0905f41cca4357f32cb44fe6cb64890f"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/environment-spanet-gpu.yml",
+      "bytes": 875,
+      "sha256": "62764334798496856ad1617c2e156f50581c641644b966066358fdfd098c97d4"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/configs/options-vcb.json",
+      "bytes": 1440,
+      "sha256": "fc8b7b04834ceb3959b36e6a49da5802134db8ec1ef240a1aa0768e1cded319d"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/configs/extract-vcb-1006-2Qbkgd.yaml",
+      "bytes": 2226,
+      "sha256": "1a8638ddb15fda4cd0de1c0e671a33181a2dafba724cc2c44345c6193e3b8955"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/mc20261006-v1/summary.json",
+      "bytes": 536339,
+      "sha256": "5bc9494c5b86d0dba369e9ee0c0b46369bcc09d9a6236a46fc7dfea5af2e2233"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/inclusive-charm-wp-20261013/study.json",
+      "bytes": 3113,
+      "sha256": "2db1984455b665e896e773dd83923cb32de255ea011d29df7afedf3d859924bc"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/inclusive-charm-wp-20261013/splits.json",
+      "bytes": 543302,
+      "sha256": "e239c96f59bdcc5264d92cf2041da0ce29a2ce95fedafcc1cf492d35a51a76ef"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/inclusive-charm-wp-20261013/code/options.json",
+      "bytes": 2044,
+      "sha256": "191507bcecca71a27fd0261040f52963e7814ed0d833568fe6f27b57a1de20e0"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/inclusive-charm-wp-20261013/code/event.yaml",
+      "bytes": 1297,
+      "sha256": "7b76e4f09bf47dac0327c58a1c0901ffe85dbeba1dd14359141ba16e1adecad5"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/inclusive-charm-wp-20261013/provenance/pilot-passed.json",
+      "bytes": 2632,
+      "sha256": "1c223cf603c50af8e2bf7ed575bb8ade3da140580e47ac0b59eeb8f82d2fc5fd"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/src/spanet_reco/supervision.py",
+      "bytes": 8633,
+      "sha256": "e96f03878190d4db66c736490c41b101ad162b8844156480ac600594732fc3ed"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/docs/target-contract.md",
+      "bytes": 6970,
+      "sha256": "c981cba85bd4a27a723d035df494fb4a07caf4e3066d6ca0bece46a1be511c3f"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/scripts/extract_mc20261006.sh",
+      "bytes": 3376,
+      "sha256": "5b16caf5e357c27982de94336388a14f5aba5e9b84efd5c0366a29f67975ecd3"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/MC/mc_availability_20261023/signal_local_counts.json",
+      "bytes": 389,
+      "sha256": "845311ba0a61cd066f134619900e2c217b050469bd602b9e09ec1b7fb93c54b8"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/MC/mc_availability_20261023/inventory.json",
+      "bytes": 15043,
+      "sha256": "fe259522a6091149cefb643e715c593b01eee16342c6ed52a678361ac6fc4955"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/cmssw-charge-run/pilots/ttbb_fixweights_20261017/inclusive_compatibility.json",
+      "bytes": 3341,
+      "sha256": "d7e8c45d327f570dad1c8529c15679b42975fa4b4bdabbf97e2629d445a5d5c2"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/external/SPANet/spanet/train.py",
+      "bytes": 10157,
+      "sha256": "30ec6483a2fd7b0adbe53614a7ec2e27ad96c9a06fff0b76bf28f5a97a3450fa"
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/external/SPANet/docs/TTH.md",
+      "bytes": 6478,
+      "sha256": "6751359137aa83406bd73e290ae8789503339a63fc2a4528bcc9f275a30372b7"
+    }
+  ],
+  "open_items": [
+    {
+      "id": "C0-OPEN-01",
+      "stage": "C0",
+      "item": "Locate the inclusive pretraining checkpoint on BRUX, verify bytes against its history, and recover/bind its original options, normalization, code revision, seed and split lineage.",
+      "blocks": "Declaring baseline provenance frozen; dependent baseline/transfer work.",
+      "owner": "Codex; a BRUX location from the user may be needed."
+    },
+    {
+      "id": "C1-01",
+      "stage": "C1",
+      "item": "Audit common 2024 selections, branch/sentinel coverage, full matching and CMS-reference additional-HF labels.",
+      "blocks": "Common supervised dataset release."
+    },
+    {
+      "id": "C2-01",
+      "stage": "C2",
+      "item": "Establish MiniAOD lineage groups and an honest independent final-validation strategy; old tests were inspected.",
+      "blocks": "Claims of independent final-test performance."
+    },
+    {
+      "id": "C3-01",
+      "stage": "C3",
+      "item": "Resolve/lock a separate environment from the proposed pins and run legacy parity, including upstream local-patch disposition.",
+      "blocks": "Claiming reproducible model execution."
+    }
+  ],
+  "next_checkpoint": "C1 input/truth audit, after C0 disposition; no launch in this task"
+}

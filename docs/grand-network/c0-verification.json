@@ -1,0 +1,40 @@
+{
+  "verified_utc": "2026-10-27T15:03:37.134477+00:00",
+  "result": "passed documentation and inventory consistency checks; baseline checkpoint remains unverified",
+  "checks": [
+    "JSON parses and contract IDs agree",
+    "candidate-count formula and batch allocations agree",
+    "split fractions and paired-seed counts agree",
+    "all 12 production inventory checks passed",
+    "all 23 reference files still match hashes",
+    "all 14 requirement IDs present",
+    "local documentation links resolve",
+    "original checkout changes preserved",
+    "no claim of a verified checkpoint or untouched historical test",
+    "BRUX development / Oscar training constraint recorded"
+  ],
+  "artifacts": [
+    {
+      "path": "README.md",
+      "sha256": "2a53db7e9c4890225fca3dea36da7108d92e321b14824b164b9e8efa7dc823e0"
+    },
+    {
+      "path": "docs/grand-network/c0-specification.md",
+      "sha256": "d5b86118480c152efb0e47c8b21bfb4688ddb4cb648b46906df24cd281766c8c"
+    },
+    {
+      "path": "docs/grand-network/c0-contract.json",
+      "sha256": "be2e9f410722e363f6814612661c5bc12f99949f8fc2287d19558d0f2a9de8da"
+    },
+    {
+      "path": "docs/grand-network/c0-evidence.json",
+      "sha256": "52974f9a7f8d4884eab11aa37c54643ee66acf5166007c8eff76e903a0b76643"
+    },
+    {
+      "path": "docs/grand-network/c0-checkpoint-search.json",
+      "sha256": "ae020bdfd593ebeca3c78235569e38e92d2f31b7dbb87516b4ae4fb4886a59a3"
+    }
+  ],
+  "model_execution_tested": false,
+  "training_submitted": false
+}

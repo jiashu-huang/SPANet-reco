@@ -1,0 +1,234 @@
+{
+  "verified_utc": "2026-10-27T14:59:21.105757+00:00",
+  "expected_historical_hashes": {
+    "original": "9c5b56fd06fa1462f5effc5356f2a94106da5786df2c2fc678f907a0e026c69b",
+    "frozen": "928dbc30fde7badb12155370c8a2f9a175a7f87c6d32777498de0efa9404620d"
+  },
+  "searched": "Project model/archive filenames (including ignored files); home project directories excluding software installations, CMS releases, caches and credentials; external/SPANet excluding its environment. Temporary directory names checked for Vcb/SPANet/Oscar copies. No further Oscar access after user instructed BRUX-only development.",
+  "checkpoint_files_hashed": 37,
+  "matches": [],
+  "files": [
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/test-chi2/alpha-0.5/version_0/checkpoints/epoch=0-step=232-validation_average_jet_accuracy=0.257.ckpt",
+      "bytes": 20149403,
+      "sha256": "f955909f51b673aa4b94c0cfce33299cc481c5038eb20d086766867d51b6e9c1",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/test-chi2/alpha-0.5/version_0/checkpoints/epoch=1-step=464-validation_average_jet_accuracy=0.424.ckpt",
+      "bytes": 20149978,
+      "sha256": "a20e8ba381ed189fdcc4875884246373cdac492852a01001d7da31ec8698af83",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/test-chi2/alpha-0.5/version_0/checkpoints/epoch=2-step=696-validation_average_jet_accuracy=0.463.ckpt",
+      "bytes": 20150106,
+      "sha256": "f40769ebb075d3b6057b4ac49f5d48361f6c8d81a1d511f1dd45c7c9c01bb231",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/test-chi2/alpha-0.5/version_0/checkpoints/last.ckpt",
+      "bytes": 20150106,
+      "sha256": "f40769ebb075d3b6057b4ac49f5d48361f6c8d81a1d511f1dd45c7c9c01bb231",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/test-chi2/alpha-0.95/version_0/checkpoints/epoch=0-step=232-validation_average_jet_accuracy=0.432.ckpt",
+      "bytes": 20149403,
+      "sha256": "4f5f45e54ec184fee9496ee8c02491c9a561c62001e2baf4b3f2b9ff01d6c4a2",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/test-chi2/alpha-0.95/version_0/checkpoints/epoch=1-step=464-validation_average_jet_accuracy=0.516.ckpt",
+      "bytes": 20149978,
+      "sha256": "e6d514f4556a344a3c738a4b80d71ba91c7c29aca344661a0e191a1528cd6104",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/test-chi2/alpha-0.95/version_0/checkpoints/epoch=2-step=696-validation_average_jet_accuracy=0.525.ckpt",
+      "bytes": 20150106,
+      "sha256": "1321d35662dcacabed7c0388e046301212791b881a78a5f402618ce220cd59be",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/test-chi2/alpha-0.95/version_0/checkpoints/last.ckpt",
+      "bytes": 20150106,
+      "sha256": "1321d35662dcacabed7c0388e046301212791b881a78a5f402618ce220cd59be",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/test-chi2/alpha-1.0/version_0/checkpoints/epoch=0-step=232-validation_average_jet_accuracy=0.452.ckpt",
+      "bytes": 20149403,
+      "sha256": "0ad0eac709d3a16a6d53ec96ca103ab54ef4c2f575735555ed30931db514b0a5",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/test-chi2/alpha-1.0/version_0/checkpoints/epoch=1-step=464-validation_average_jet_accuracy=0.504.ckpt",
+      "bytes": 20149978,
+      "sha256": "d08396d608fd26d3386a496899e1a89c863b58ae89df93f0bed840a3e716be65",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/test-chi2/alpha-1.0/version_0/checkpoints/epoch=2-step=696-validation_average_jet_accuracy=0.522.ckpt",
+      "bytes": 20150106,
+      "sha256": "6a1d96fbd8d97d721f5dbf8fa592b7a833259895f30e8bc62b24f95bc151a8c0",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/outputs/test-chi2/alpha-1.0/version_0/checkpoints/last.ckpt",
+      "bytes": 20150106,
+      "sha256": "6a1d96fbd8d97d721f5dbf8fa592b7a833259895f30e8bc62b24f95bc151a8c0",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/debug_1k_kinematics_only/version_0/checkpoints/epoch=1-step=100-validation_average_jet_accuracy=0.146.ckpt",
+      "bytes": 3876976,
+      "sha256": "0f91fff40b469f0b45aa90e95d846c94e4e3443fe1adfba33a0b3a63ae7b8769",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/debug_1k_kinematics_only/version_0/checkpoints/epoch=2-step=150-validation_average_jet_accuracy=0.154.ckpt",
+      "bytes": 3877104,
+      "sha256": "05062199a4e65f0d31883b87007968c422c1d09765d890fbf804826cd5882980",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/debug_1k_kinematics_only/version_0/checkpoints/epoch=3-step=200-validation_average_jet_accuracy=0.143.ckpt",
+      "bytes": 3877104,
+      "sha256": "afac651cbbef323768bb3a46a1c2ea75954b36caa76c5d1760f05a5b6dc501d0",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/debug_1k_kinematics_only/version_0/checkpoints/last.ckpt",
+      "bytes": 3877104,
+      "sha256": "ab77a59ddc7c90709d0926a8fb6116de2eca56b62069a10453f4bb41619a8746",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/smoke_1k_kinematics_only_tqdm/version_0/checkpoints/epoch=0-step=5-validation_average_jet_accuracy=0.219.ckpt",
+      "bytes": 3876401,
+      "sha256": "c28aa427d0d3233698e26682bf02e4bb47e6d75c099409c32fd80720d1a222d0",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/smoke_1k_kinematics_only_tqdm/version_0/checkpoints/last.ckpt",
+      "bytes": 3876465,
+      "sha256": "fc4e5f628eadf932895ce9d7bd2cf1444e3c628a5c17e6bae4f3258ebe59554d",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/ttbar_top2_btag/ttbar/version_0/checkpoints/epoch=12-full=0.4286.ckpt",
+      "bytes": 20154715,
+      "sha256": "1cdd4211d664c4fd4526527db7f944e5067f9eb2bd3899cd547658fcd1aa39d9",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/ttbar_top2_btag/ttbar/version_0/checkpoints/last.ckpt",
+      "bytes": 20154715,
+      "sha256": "08c2f5cfcda2c3473de2a282e4b40ba439028e77c599b79695d4149d8a0cac85",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/ttbar_top2_btag_charge/ttbar/version_0/checkpoints/epoch=12-full=0.4391.ckpt",
+      "bytes": 20156507,
+      "sha256": "fcb85b019a6d833f23362afaaace770149a261e8c9bac6b2811ed8875fa8be0a",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/ttbar_top2_btag_charge/ttbar/version_0/checkpoints/last.ckpt",
+      "bytes": 20156507,
+      "sha256": "90a51b9e7b96e19db528aa66eca38977a3a2e41d48d43ffe33c405bff3bf90ed",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/ttbar_top2_btag_charge_sign/ttbar/version_0/checkpoints/epoch=12-full=0.4137.ckpt",
+      "bytes": 20156507,
+      "sha256": "d68d4beca167a868d50e4d72d5e713093ff7d35dd021ddac3ada26e611283504",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/ttbar_top2_btag_charge_sign/ttbar/version_0/checkpoints/last.ckpt",
+      "bytes": 20156507,
+      "sha256": "d9079952e20a6f37bfcd4e203c420f77c463eb78b6de29317b08c5ae35c70000",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/ttbar_top2_btag_charge_sign_mc20260908_8k/ttbar/version_0/checkpoints/epoch=13-full=0.5213.ckpt",
+      "bytes": 20169882,
+      "sha256": "accaf9da6568c33f0c81acc46fe79d6d14558105a0e29fdff7b8c94127ae336a",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/ttbar_top2_btag_charge_sign_mc20260908_8k/ttbar/version_0/checkpoints/last.ckpt",
+      "bytes": 20169882,
+      "sha256": "44e044be4aad0e1057235c75e7266c60dca8e1aa0fa7322a5ef4f7f031e0c827",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/ttbar_top2_btag_charge_sign_mc20260908_8k/ttbar/version_0/resume_checkpoints/epoch07_step1000.ckpt",
+      "bytes": 20169882,
+      "sha256": "48f4b103545773b713310d6576c43055711ac37699a633ab9fe99ba2a3bb62e6",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/ttbar_top2_btag_mc20260908_fullmatch_8k/ttbar/version_0/checkpoints/epoch=10-full=0.5310.ckpt",
+      "bytes": 20168090,
+      "sha256": "3daa1aad98c296b9dc4449bb559ced9bf1a08b324c020208137f8e9fbe6ee86f",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/ttbar_top2_btag_mc20260908_fullmatch_8k/ttbar/version_0/checkpoints/last.ckpt",
+      "bytes": 20168090,
+      "sha256": "90dc1e589175aa8d3e3bdf7933c780ca72791a897e6098959d2ada5355697ea9",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/ttbar_top3_btag/ttbar/version_0/checkpoints/epoch=12-full=0.4488.ckpt",
+      "bytes": 20154715,
+      "sha256": "edb193e066b41a9e384c6a77a1db61176d7a5fe04adf69a3fb54c2fc997bfc76",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/ttbar_top3_btag/ttbar/version_0/checkpoints/last.ckpt",
+      "bytes": 20154715,
+      "sha256": "17845132d5d1ebc945f807216a23b2376e64cbf532a9df89694aa0964bfb92bf",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/ttbar_top3_btag_charge_lepton_charge_mc20260908_fullmatch_8k/ttbar/version_0/checkpoints/epoch=12-full=0.5995.ckpt",
+      "bytes": 20171290,
+      "sha256": "b66ae8009cac169e42ff5448b70b5825408c8559f8892af3ed625cfa2b72f012",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/ttbar_top3_btag_charge_lepton_charge_mc20260908_fullmatch_8k/ttbar/version_0/checkpoints/last.ckpt",
+      "bytes": 20171290,
+      "sha256": "57bef69350cb2332c6a5e3db76e3866c1ddf21ef7268b3305a2ae995bb889d5c",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/ttbar_top3_btag_charge_mc20260908_fullmatch_8k/ttbar/version_0/checkpoints/epoch=12-full=0.5850.ckpt",
+      "bytes": 20169882,
+      "sha256": "0cffa962c13cd09415a2d3dbd58db035bccf60ce6ae2b3c4b0b2cea98e8af863",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/ttbar_top3_btag_charge_mc20260908_fullmatch_8k/ttbar/version_0/checkpoints/last.ckpt",
+      "bytes": 20169882,
+      "sha256": "f7648cfca6ae1dc1b16a512735d84106a89d2501e78a733af9218086b64f4d9f",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/ttbar_v2/ttbar/version_0/checkpoints/epoch=14-full=0.2389.ckpt",
+      "bytes": 20145243,
+      "sha256": "483411bc591a8f6bd474f9eadac539411063be1783367b83e4554ff2883cb363",
+      "matches_historical_role": null
+    },
+    {
+      "path": "/isilon/export/home/jhuan166/Vcb/spanet-test/outputs/ttbar_v2/ttbar/version_0/checkpoints/last.ckpt",
+      "bytes": 20145243,
+      "sha256": "483411bc591a8f6bd474f9eadac539411063be1783367b83e4554ff2883cb363",
+      "matches_historical_role": null
+    }
+  ]
+}
