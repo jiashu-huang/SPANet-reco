@@ -1,47 +1,113 @@
 {
-  "schema_version": 3,
-  "contract_id": "grand-network-v3",
-  "verified_utc": "2026-10-27T22:19:25.929501+00:00",
-  "result": "passed specification consistency checks; two truth axes recorded, generator-count implementation remains C1 work",
+  "schema_version": 7,
+  "contract_id": "grand-network-v7",
+  "verified_utc": "2026-10-29T00:06:18.621776+00:00",
+  "result": "Passed v7 processor-release and synchronized contract/evidence checks. Processor is ready and frozen; full C1, C2 training dataset and model execution remain pending.",
   "checks": [
-    "contract/evidence version agreement",
-    "two event truth axes with exact-count storage",
-    "count supervision includes TT2Q and TTCB",
-    "quark count separate from accepted jet count",
-    "primary top/W b lines excluded; newly radiated b lines retained",
-    "unknown truth masks independent; full-match assignment rule preserved",
-    "binary W head and normalized count-bin head specified without an independence claim",
-    "old conditional HF classifier removed",
-    "old three-way groups restricted to physics evaluation",
-    "fresh mixed-background pretraining and optional old checkpoint preserved",
-    "batch allocations, seeds, split fractions and candidate enumeration consistent",
-    "14 requirement IDs and local documentation links verified",
-    "23 source hashes and original checkout unchanged",
-    "no C1 production or training launched"
+    "v7 contract/evidence IDs and 18/15 observable lists agree with the processor schema.",
+    "Qk -997 is valid zero; -999/-998 stay invalid; raw values and all otherwise selected events are retained.",
+    "Ten central-jet slots, uncapped summaries, independent classification masks and shared full-match mask validated.",
+    "Complete native truth: within-pair unique event alignment, coverage and retained generator-content checks passed on all three pilots.",
+    "Three-source pilot feature/truth/matching audits and 840242 raw tagger comparisons passed.",
+    "289 tests plus 22 subtests and repository lint passed.",
+    "Full calibration integration retains 59713 events, 747 branches and identical schema/first-event baseline; roundtrip fixture-path difference documented, portable baseline preserved.",
+    "Live processor installation verified identical to the tested source after an empty user Condor queue query.",
+    "Provisional TTBB normalization and October-logbook provenance retained; CMS source partition and DPS remain separate physics-yield work.",
+    "Native B0 configuration fragments unchanged from v4 parser/test validation.",
+    "Requirement IDs, local links, artifact hashes and eight pinned SPANet source hashes verified.",
+    "No production campaign or training submitted; full C1, C2 HDF5 mapping, splits and normalization remain pending."
   ],
   "artifacts": [
     {
       "path": "README.md",
-      "sha256": "98ddd58e9f0dd4e5d839c294637f3edaf89e9db18d06603d43c5c2bdefde6712"
+      "sha256": "6d2628e3eb06519d08f108b8c90e8232c63d1897ce36a0c312dfaf98a42e9c54"
     },
     {
       "path": "docs/grand-network/c0-specification.md",
-      "sha256": "27b43248771ab3b95dc3e0795141edb88eb2819ad82956c58de8fc7d32347afb"
+      "sha256": "150be20300036e924e807f0b4df5c79819c7be76dee5c73b0c6007b964dd5ca2"
     },
     {
       "path": "docs/grand-network/c0-contract.json",
-      "sha256": "ef0db0a6f36344290a2e81ab5fff3009a7e691ea678a655c1e4c9ef02bdac30d"
+      "sha256": "07c41afc5a4804885b8a9a840b50b282a75226ff38a832edbc7140830dcfbc88"
     },
     {
       "path": "docs/grand-network/c0-evidence.json",
-      "sha256": "ed0e5c7eedb7b76702149f58414ef31fb7fb933e3bfbf4cc20f9366121498f3d"
+      "sha256": "959b5504fba6e4eaacbeb962d00a85123f5a156d627113d6297ed30464b2a157"
     },
     {
       "path": "docs/grand-network/c0-checkpoint-search.json",
       "sha256": "ae020bdfd593ebeca3c78235569e38e92d2f31b7dbb87516b4ae4fb4886a59a3"
+    },
+    {
+      "path": "docs/grand-network/b0-native-joint.md",
+      "sha256": "8bba9f2d54efcaccfd7d09efe9faa72ce41203c6958209237693f8eedf73c7a1"
+    },
+    {
+      "path": "configs/grand-network/b0-native-joint.outputs.yaml",
+      "sha256": "221b5477a57e5e2907cceb98c1af51ef1e5e1b63890e3203cc97ea5d64dc249b"
+    },
+    {
+      "path": "configs/grand-network/b0-native-joint.options.json",
+      "sha256": "8beef6051b163a6699444209c9c9eebd742174e09888be7352e7e7c7de6fc0e8"
     }
   ],
+  "parser_check": {
+    "python": "/isilon/export/home/jhuan166/Vcb/external/SPANet/environment/bin/python",
+    "upstream_commit": "46c68051fbc6178b932b8eec562c792886769511",
+    "input_mapping": "synthetic kinematics-only Jets for output parser validation, not approved production INPUTS",
+    "model_instantiated": false
+  },
   "model_execution_tested": false,
-  "truth_label_generation_tested": false,
-  "training_submitted": false
+  "truth_label_generation_tested_in_this_revision": true,
+  "training_submitted": false,
+  "common_input_schema_frozen": false,
+  "C1_complete": false,
+  "previous_verification": {
+    "contract_id": "grand-network-v6",
+    "verified_utc": "2026-10-28T23:20:18.859858+00:00",
+    "previous_verification": {
+      "contract_id": "grand-network-v5",
+      "verified_utc": "2026-10-28T20:00:25.958117+00:00",
+      "previous_verification": {
+        "contract_id": "grand-network-v4",
+        "verified_utc": "2026-10-28T15:43:56.727674+00:00",
+        "prior_committed_baseline": {
+          "contract_id": "grand-network-v3",
+          "git_commit": "32918ff"
+        }
+      }
+    }
+  },
+  "prior_configuration_validation": {
+    "contract_id": "grand-network-v4",
+    "verified_utc": "2026-10-28T15:43:56.727674+00:00",
+    "existing_configuration_tests_passed": 8,
+    "native_options_parser": "passed",
+    "native_event_info_parser": "passed with synthetic INPUTS; two heads and W symmetry",
+    "configuration_fragments_unchanged": true,
+    "rerun_in_v5": false,
+    "rerun_in_v6": false,
+    "rerun_in_v7": false
+  },
+  "processor_frozen": true,
+  "processor_preparation_record": {
+    "path": "/isilon/export/home/jhuan166/Vcb/Calib_ChargeTagger_JH/docs/b0-input-readiness-2026-10-28.json",
+    "sha256": "5ae70907d88998cd1459b697ac31b31dc5c6609319b355b03ec5c0b0ba5efdf8"
+  },
+  "processor_input_schema_frozen": true,
+  "common_input_schema_scope": "Complete SPANet HDF5 feature/target/class mapping, normalization and split manifest remain C2; processor feature schema is frozen.",
+  "processor_release": {
+    "id": "b0-processor-20261028-v1",
+    "git_commit": "721a43947ac3f66c5d9d416f4548edcdabb47635",
+    "branch": "codex/b0-input-preparation",
+    "input_profile": "b0",
+    "ready": true,
+    "processor_schema_frozen": true,
+    "training_dataset_frozen": false,
+    "validation": {
+      "path": "/isilon/export/home/jhuan166/Vcb/Calib_ChargeTagger_JH/docs/b0-processor-validation-2026-10-28.json",
+      "sha256": "56537424fb597421c33c6640178671b2bca90192183eb3613e0351b7570f8065"
+    },
+    "guide": "/isilon/export/home/jhuan166/Vcb/Calib_ChargeTagger_JH/docs/b0-input-profile.md"
+  }
 }

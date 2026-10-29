@@ -1,6 +1,6 @@
 {
-  "schema_version": 3,
-  "contract_id": "grand-network-v3",
+  "schema_version": 7,
+  "contract_id": "grand-network-v7",
   "stage": "C0",
   "specification_only": true,
   "work_location": {
@@ -8,7 +8,8 @@
     "data_preparation": "BRUX",
     "evaluation": "BRUX",
     "training": "Oscar",
-    "later_stages_started": false
+    "later_stages_started": true,
+    "execution_scope": "Bounded processor implementation and three-source pilots on BRUX; full C1/C2 campaigns and training have not run."
   },
   "scope": {
     "era": 2024,
@@ -20,7 +21,9 @@
     "truth_axes": [
       "w_decay",
       "n_extra_b_quarks"
-    ]
+    ],
+    "processor_checkpoint": "B0 training-input preparation; not full analysis release",
+    "retain_tau_fed_selected_e_mu": true
   },
   "labels": {
     "assignment": {
@@ -37,12 +40,18 @@
       "all_four_distinct_required": true,
       "fully_matched_only": true,
       "requires_matching_quality": true,
-      "matcher_implementation_audit_gate": "C1"
+      "matcher_implementation_audit_gate": "C1",
+      "native_branch_masks": "both equal the same validated event full-match mask",
+      "baseline_algorithm": "nearest-pair-first greedy one-to-one",
+      "max_delta_r": 0.4,
+      "strict_delta_r_cut": true,
+      "cms_reference": "https://github.com/cms-sw/cmssw/blob/CMSSW_15_1_0_patch4/TopQuarkAnalysis/TopTools/python/TtSemiLepJetPartonMatch_cfi.py"
     },
     "quality": {
       "positive": "known fully matched within retained jets",
       "negative": "known failure of full matching",
-      "unknown": "mask loss"
+      "unknown": "mask loss",
+      "active_model": "deferred B1 only; retain as diagnostic truth for B0"
     },
     "w_decay": {
       "encoding": {
@@ -98,7 +107,7 @@
     }
   },
   "input": {
-    "max_jets": 12,
+    "max_jets": 10,
     "min_jets": 4,
     "jet_pt_min_GeV": 25,
     "jet_abs_eta_max": 2.4,
@@ -130,7 +139,8 @@
       "source_to_retained_jet_indices",
       "n_extra_b_quarks",
       "n_extra_bjets_fiducial",
-      "b_origin_and_copy_diagnostics"
+      "b_origin_and_copy_diagnostics",
+      "leptonic_w_decay_flavor"
     ],
     "jet_features": [
       "log1p_pt",
@@ -171,51 +181,77 @@
     ],
     "missing_value": "neutral after normalization plus validity=false",
     "missing_tag_rejects_event": false,
-    "tag_exposure": "every retained jet; validity bits for unavailable measurements"
+    "tag_exposure": "every retained jet; validity bits for unavailable measurements",
+    "max_jets_status": "Ten selected by user and consistently implemented before matching/features in the frozen processor; full-population truncation audit remains C1.",
+    "max_jets_audit_candidates": [
+      10
+    ],
+    "leptonic_w_truth_metadata": {
+      "branch": "GenWLeptonFlavor",
+      "encoding": {
+        "electron": 11,
+        "muon": 13,
+        "tau": 15,
+        "unavailable": 0
+      },
+      "direct_W_daughter": true,
+      "inference_input": false,
+      "classification_target": false
+    },
+    "processor_release": {
+      "id": "b0-processor-20261028-v1",
+      "git_commit": "721a43947ac3f66c5d9d416f4548edcdabb47635",
+      "branch": "codex/b0-input-preparation",
+      "input_profile": "b0",
+      "ready": true,
+      "processor_schema_frozen": true,
+      "training_dataset_frozen": false,
+      "validation": {
+        "path": "/isilon/export/home/jhuan166/Vcb/Calib_ChargeTagger_JH/docs/b0-processor-validation-2026-10-28.json",
+        "sha256": "56537424fb597421c33c6640178671b2bca90192183eb3613e0351b7570f8065"
+      },
+      "guide": "/isilon/export/home/jhuan166/Vcb/Calib_ChargeTagger_JH/docs/b0-input-profile.md"
+    },
+    "Qk_sentinels": {
+      "valid_zero": -997,
+      "decode_to": 0.0,
+      "invalid": [
+        -999,
+        -998
+      ],
+      "raw_preserved": true,
+      "user_approved": true
+    },
+    "processor_feature_schema_sha256": "34aab2c36cee75ee814af80068e2aadc7d8e9225e8cbcac9a0f14ec06715d607"
   },
   "model": {
+    "baseline_id": "B0",
     "upstream_spanet_commit": "46c68051fbc6178b932b8eec562c792886769511",
     "shared_hidden_dim": 64,
     "shared_encoder_layers": 3,
     "attention_heads": 4,
-    "added_context_blocks": 2,
-    "added_context_ff_dim": 128,
-    "added_context_initial_state": "standard random initialization; trained from stage 0",
-    "candidate_mlp_output": 32,
-    "classifier_hidden": [
-      256,
-      128
-    ],
-    "quality_hidden": [
-      64,
-      32
-    ],
-    "quality_logits": 1,
+    "added_context_blocks": 0,
+    "classification_hidden_layers_per_head": 2,
+    "classification_hidden_dim": 64,
     "dropout": 0.1,
-    "joint_assignment": "P_h(bh,{w1,w2}) * P_l(bl), normalized over four distinct real jets",
-    "candidates_at_12_jets": 5940,
-    "w_pair_counted_once": true,
+    "assignment_distributions": "native had_top and lep_top branch distributions with unordered W daughters",
+    "hard_assignment_decoder": "pinned SPANet default collision-removing greedy decoder",
+    "exhaustive_joint_assignment_normalization": false,
     "softmax_precision": "float32",
     "classifier_inputs": [
-      "event_embedding",
-      "assignment_weighted_candidate_means",
-      "assignment_weighted_candidate_variances",
-      "unused_jet_pool",
-      "assignment_entropy",
-      "assignment_max_probability",
-      "detached_quality_score"
+      "event_embedding"
     ],
-    "classification_gradients_through_assignment": true,
-    "quality_input_detached": true,
+    "classification_gradients_through_shared_encoder": true,
+    "classification_gradients_through_assignment": false,
+    "classification_gradients_through_assignment_decoders": false,
+    "supervised_quality_head": false,
+    "untrained_detection_scores_published": false,
     "scores_are_calibrated_physics_posteriors": false,
     "outputs": [
       "w_decay_probabilities",
       "extra_b_quark_count_probabilities",
+      "native_assignment_branch_distributions",
       "hard_assignment",
-      "role_marginals",
-      "assignment_entropy",
-      "assignment_max_probability",
-      "reconstructability_score",
       "model_hash",
       "schema_version"
     ],
@@ -224,12 +260,13 @@
     "input_projection": "trainable embedding of the full common feature schema",
     "classification_heads": {
       "w_decay": {
-        "logits": 1,
-        "activation": "sigmoid",
+        "logits": 2,
+        "activation": "softmax",
         "outputs": [
           "P(TT2Q)",
           "P(TTCB)"
-        ]
+        ],
+        "hdf5_target": "CLASSIFICATIONS/EVENT/w_decay"
       },
       "n_extra_b_quarks": {
         "logits": 5,
@@ -246,15 +283,17 @@
           "TT2Q",
           "TTCB"
         ],
-        "exact_input_truth_count_preserved": true
+        "exact_input_truth_count_preserved": true,
+        "hdf5_target": "CLASSIFICATIONS/EVENT/extra_b_bin"
       }
     },
-    "prediction_semantics": "two marginal distributions; no independence assumption and no product presented as a joint probability"
+    "prediction_semantics": "two marginal distributions; no independence assumption and no product presented as a joint probability",
+    "class_vocabulary_policy": "C2 freezes mapping; C3 checks inferred dimensions against declared 2/5 classes and all split targets; never fabricate examples"
   },
   "losses": {
-    "W": 1,
-    "assignment": 0.3,
-    "quality": 0.1,
+    "W": 1.0,
+    "assignment": 1.0,
+    "quality": 0.0,
     "mass_chi2": 0,
     "independent_supervision_masks": true,
     "partial_events_retained": true,
@@ -263,15 +302,29 @@
     "empty_task": "differentiable zero",
     "learning_weights": "absolute nominal signed event weight, normalized within training strata; constituents pinned at C2",
     "physics_weights": "original signed weights; sumw and sumw2 retained",
-    "Nb": 1,
+    "Nb": 1.0,
     "definitions": {
-      "W": "binary cross entropy on known w_decay",
+      "W": "two-class cross entropy on known w_decay",
       "Nb": "multiclass cross entropy on valid extra-quark count bins in either W category",
-      "assignment": "joint-assignment negative log likelihood on fully matched events",
-      "quality": "binary cross entropy on known reconstructability"
+      "assignment": "native symmetry-aware had_top and lep_top branch cross entropies, both supervised only for full matches",
+      "quality": "disabled in B0; historical B1 proposal only"
     },
     "Nb_requires_TT2Q": false,
-    "two_truth_axes_have_separate_validity_masks": true
+    "two_truth_axes_have_separate_validity_masks": true,
+    "detection": 0.0,
+    "regression": 0.0,
+    "kl": 0.0,
+    "formula": "(L_had_assignment + L_lep_assignment + L_W + L_Nb) / 4",
+    "native_classification_scale_shared_across_heads": true,
+    "runtime_adapter_implemented": false,
+    "runtime_adapter_gate": "C4",
+    "runtime_adapter_requirements": [
+      "both assignment masks equal full-match event mask",
+      "empty classification tasks return differentiable zero",
+      "classification metrics exclude unknown targets",
+      "per-event learning weights for every supervised term",
+      "per-task weighted reduction over effective global batch"
+    ]
   },
   "splits": {
     "new_group_fractions": {
@@ -309,22 +362,24 @@
       },
       "rounding_policy": "rotate integer quotas to achieve approximately equal source exposure",
       "fully_matched_only": true,
-      "loss": "assignment only"
+      "loss": "assignment only",
+      "classification_heads": "omitted from stage event definition"
     },
     "stage2": {
-      "objective": "classification and quality warmup",
+      "objective": "native event-classification head warmup",
       "updates": 2000,
       "encoder_and_assignment": "frozen",
-      "initialization": "stage1 signal-adapted checkpoint",
-      "trainable": "classification and quality heads plus classifier summary modules",
-      "loss": "classification and quality only; independent masks",
-      "fully_matched_only": false
+      "initialization": "new heads with C2-frozen vocabulary; explicit transfer of stage1 encoder and assignment weights",
+      "trainable": "two native event-classification heads only",
+      "loss": "W-decay and extra-b-bin cross entropy with independent masks",
+      "fully_matched_only": false,
+      "frozen_backbone_normalization_state": true
     },
     "stage3": {
-      "objective": "joint fine tuning",
+      "objective": "B0 native joint fine tuning",
       "max_updates": 50000,
       "initialization": "stage2 warmed model",
-      "loss": "full joint loss with independent masks",
+      "loss": "B0 four-term joint loss with independent masks",
       "fully_matched_only": false
     },
     "effective_batch": 512,
@@ -367,7 +422,8 @@
       "update_cap_status": "provisional until C5 resource and convergence assessment",
       "loss": "assignment only",
       "selection_metric": "equally source-weighted full-assignment validation accuracy; report each source",
-      "paired_seed_policy": "train one fresh backbone per seed; share saved backbone among that seed\u2019s comparison arms"
+      "paired_seed_policy": "train one fresh backbone per seed; share saved backbone among that seed\u2019s comparison arms",
+      "classification_heads": "omitted from stage event definition"
     },
     "stage_order": [
       "stage0",
@@ -376,7 +432,7 @@
       "stage3"
     ],
     "pretrained_learning_rate_scope": "backbone and assignment decoders from the new mixed-background pretraining",
-    "new_learning_rate_scope": "classification/quality heads and summary modules",
+    "new_learning_rate_scope": "two native event-classification heads",
     "joint_per_effective_batch": {
       "TTCB_all_multiplicities": 128,
       "TT2Q_n_extra_b_quarks_0": 128,
@@ -390,9 +446,8 @@
       "new_checkpoint_save_load_and_resume",
       "common_input_reconstruction_only",
       "classifier_only",
-      "classifier_with_frozen_reconstruction",
-      "joint_model",
-      "joint_without_reconstruction_summary_inputs"
+      "native_classifier_with_frozen_backbone",
+      "B0_native_joint"
     ],
     "same_inputs_events_splits_and_budgets": true,
     "primary_score": "P(TTCB)",
@@ -429,13 +484,13 @@
     "insufficient_statistics_result": "inconclusive",
     "combined_inclusive_and_dedicated_physics_yields_requires": "explicit overlap/normalization prescription at C7",
     "shared_initialization": "same fresh mixed-background and signal-adapted backbone for all required comparison arms within each paired seed",
-    "classifier_only_policy": "same pretraining benefit; no assignment-summary inputs or assignment loss during classification training",
+    "classifier_only_policy": "same native event heads and pretraining benefit; assignment loss disabled during classification training",
     "optional_historical_comparison": {
       "required": false,
       "provenance_and_overlap_audit_required_if_used": true,
       "probability_atol": 1e-06,
       "probability_rtol": 1e-05,
-      "parity_scope": "legacy-mode branch probabilities and legacy decoder; new joint normalization tested separately"
+      "parity_scope": "legacy-mode branch probabilities and legacy decoder; no new joint normalization in B0"
     },
     "new_checkpoint_probability_atol": 1e-06,
     "new_checkpoint_probability_rtol": 1e-05,
@@ -457,6 +512,10 @@
       "S",
       "B_b",
       "B_0"
+    ],
+    "first_joint_model": "B0 native joint SPANet",
+    "deferred": [
+      "B1 explicit reconstruction summaries and its ablations, after B0 validation and a versioned comparison protocol"
     ]
   },
   "environment": {
@@ -503,10 +562,148 @@
     "later_stage_initialization": "new mixed-background pretraining checkpoint, then signal-adapted checkpoint"
   },
   "checkpoint_requirements": {
-    "C0": "specification, source/environment inventory and fresh-pretraining plan; no existing weights required",
-    "C3": "baseline implementations and model save/load smoke checks",
-    "C5": "small fresh-pretraining through joint-training pilot and resource estimates",
-    "C6": "full fresh pretraining, adaptation, joint training and paired comparisons",
-    "C1": "audit W-decay label, distinct outgoing extra-quark lines, separate accepted extra-b-jet counts, common selection and full matching; quantify unknown truth and count-bin occupancy"
+    "C0": "versioned native B0 decision, configuration fragments, source/environment inventory and fresh-pretraining plan; no existing weights required",
+    "C3": "native B0 and control implementations, inferred head-size checks and model save/load smoke checks",
+    "C5": "small B0 fresh-pretraining through joint-training pilot on Oscar and resource estimates",
+    "C6": "full B0 pretraining, adaptation and joint training with paired controls; decide on B1 using validation evidence",
+    "C1": "audit W-decay label, distinct outgoing extra-quark lines, separate accepted extra-b-jet counts, common selection and full matching; quantify unknown truth and count-bin occupancy; measure truncation at the selected ten-jet cap and validate retained direct-W tau flavor metadata",
+    "C2": "common inputs, exact truth counts, independent masks, complete class mapping and immutable lineage/split manifest; implement the selected ten-jet cap consistently across matching and feature coverage",
+    "C4": "B0 data/training integration; stage transitions, sampling, masking, empty-task guards and weighted loss/metric reductions"
+  },
+  "deferred_extension": {
+    "id": "B1",
+    "name": "explicit reconstruction-summary classifier",
+    "status": "proposal deferred until B0 validation",
+    "source_contract": "grand-network-v3",
+    "activation_gate": "B0 measured on validation; version the B1 initialization and comparison protocol before implementation",
+    "historical_model_proposal": {
+      "upstream_spanet_commit": "46c68051fbc6178b932b8eec562c792886769511",
+      "shared_hidden_dim": 64,
+      "shared_encoder_layers": 3,
+      "attention_heads": 4,
+      "added_context_blocks": 2,
+      "added_context_ff_dim": 128,
+      "added_context_initial_state": "standard random initialization; trained from stage 0",
+      "candidate_mlp_output": 32,
+      "classifier_hidden": [
+        256,
+        128
+      ],
+      "quality_hidden": [
+        64,
+        32
+      ],
+      "quality_logits": 1,
+      "dropout": 0.1,
+      "joint_assignment": "P_h(bh,{w1,w2}) * P_l(bl), normalized over four distinct real jets",
+      "candidates_at_12_jets": 5940,
+      "w_pair_counted_once": true,
+      "softmax_precision": "float32",
+      "classifier_inputs": [
+        "event_embedding",
+        "assignment_weighted_candidate_means",
+        "assignment_weighted_candidate_variances",
+        "unused_jet_pool",
+        "assignment_entropy",
+        "assignment_max_probability",
+        "detached_quality_score"
+      ],
+      "classification_gradients_through_assignment": true,
+      "quality_input_detached": true,
+      "scores_are_calibrated_physics_posteriors": false,
+      "outputs": [
+        "w_decay_probabilities",
+        "extra_b_quark_count_probabilities",
+        "hard_assignment",
+        "role_marginals",
+        "assignment_entropy",
+        "assignment_max_probability",
+        "reconstructability_score",
+        "model_hash",
+        "schema_version"
+      ],
+      "neutrino_pz_output": false,
+      "initialization": "random weights for fresh mixed-background reconstruction pretraining",
+      "input_projection": "trainable embedding of the full common feature schema",
+      "classification_heads": {
+        "w_decay": {
+          "logits": 1,
+          "activation": "sigmoid",
+          "outputs": [
+            "P(TT2Q)",
+            "P(TTCB)"
+          ]
+        },
+        "n_extra_b_quarks": {
+          "logits": 5,
+          "activation": "softmax",
+          "initial_bins": [
+            "0",
+            "1",
+            "2",
+            "3",
+            ">=4"
+          ],
+          "initial_bins_status": "proposed; C1 occupancy audit, C2 frozen mapping",
+          "supervision_domains": [
+            "TT2Q",
+            "TTCB"
+          ],
+          "exact_input_truth_count_preserved": true
+        }
+      },
+      "prediction_semantics": "two marginal distributions; no independence assumption and no product presented as a joint probability"
+    },
+    "historical_loss_proposal": {
+      "W": 1,
+      "assignment": 0.3,
+      "quality": 0.1,
+      "mass_chi2": 0,
+      "independent_supervision_masks": true,
+      "partial_events_retained": true,
+      "assignment_requires_full_matching": true,
+      "reduction": "sum(weight * per-event loss) / sum(weight), separately per task over effective global batch",
+      "empty_task": "differentiable zero",
+      "learning_weights": "absolute nominal signed event weight, normalized within training strata; constituents pinned at C2",
+      "physics_weights": "original signed weights; sumw and sumw2 retained",
+      "Nb": 1,
+      "definitions": {
+        "W": "binary cross entropy on known w_decay",
+        "Nb": "multiclass cross entropy on valid extra-quark count bins in either W category",
+        "assignment": "joint-assignment negative log likelihood on fully matched events",
+        "quality": "binary cross entropy on known reconstructability"
+      },
+      "Nb_requires_TT2Q": false,
+      "two_truth_axes_have_separate_validity_masks": true
+    },
+    "historical_settings_active_for_B0": false
+  },
+  "first_baseline": {
+    "id": "B0",
+    "name": "native SPANet joint assignment and event classification",
+    "decision_date": "2026-10-28",
+    "status": "specified; configuration fragments prepared; model not executed",
+    "guide": "docs/grand-network/b0-native-joint.md",
+    "outputs_fragment": "configs/grand-network/b0-native-joint.outputs.yaml",
+    "options_fragment": "configs/grand-network/b0-native-joint.options.json",
+    "standalone_training_recipe": false,
+    "input_mapping_freeze_gate": "C2",
+    "first_training_gate": "C5 on Oscar after C1-C4",
+    "truth_axes_unchanged": true
+  },
+  "sample_combination_review": {
+    "status": "User approved the AN source partition and own-sample mean-weight normalization provisionally on 2026-10-28; retain source-separated evaluation until complementary category cuts are implemented and verified.",
+    "reference": "AN-25-214 v5 sections 2.2.3-2.2.4",
+    "candidate_source_partition": "accepted additional-b-jet component from dedicated TTBB; complement from inclusive TT2Q",
+    "gen_jet_pt_min_GeV": 20,
+    "gen_jet_abs_eta_max": 2.4,
+    "quark_label_or_25_GeV_diagnostic_is_not_this_partition": true,
+    "AN_semileptonic_ttbb_pb": 15.84,
+    "own_mean_weight_candidate_pb": 16.011655167690346,
+    "approved_ttbb_cross_section_pb": 16.011655167690346,
+    "DPS_scope_decision_pending": true,
+    "approval_scope": "Exact 2024 semileptonic TTBB dataset in processor preparation evidence; no additional W branching factor.",
+    "source_partition_implemented": false,
+    "combined_physics_yields_validated": false
   }
 }

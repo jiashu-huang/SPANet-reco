@@ -1,20 +1,36 @@
 # 2024 joint reconstruction and classification: C0
 
-Version: `grand-network-v3`, 2026-10-27. This is the implementation contract,
+Version: `grand-network-v7`, 2026-10-28. This is the implementation contract,
 not an implemented model or a training result. The training initialization and
 verified inputs are recorded in [c0-evidence.json](c0-evidence.json). Numerical
 defaults and acceptance criteria are in [c0-contract.json](c0-contract.json).
 Changes to either require a versioned decision and an updated checkpoint record.
 
-**Status: C0 complete; C1 is next.** The baseline plan is fresh reconstruction
-pretraining on a mixture of 2024 TTBB and TTtoLNu2Q, using fully matched events.
+**Status: C0 complete; the complete C1 audit is next.** The first joint baseline,
+[B0](b0-native-joint.md), uses native SPANet assignment and event-classification
+heads. It starts with fresh reconstruction pretraining on a mixture of 2024 TTBB
+and TTtoLNu2Q, using fully matched events. The candidate-summary design is a
+deferred B1 proposal, evaluated only after B0 has established a reference.
 The original Oscar-trained checkpoint is an optional historical comparison and
 is not a prerequisite. Its search record remains historical evidence only.
 The completed TTBB catalog and all 452 batch readback records pass the recorded
-checks. No later data-production or training checkpoint has been executed.
+checks. Truth-label and B0 processor preparation has been performed separately; it does not
+complete the common-input audit or establish a trained grand-network baseline.
 
 Work is performed on BRUX; Oscar is reserved for training. C0 does not authorize
 launching subsequent data-production or training stages.
+
+The processor checkpoint requested on October 28 is ready and frozen at
+`b0-processor-20261028-v1` (`721a43947ac3f66c5d9d416f4548edcdabb47635`).
+Its [B0 profile](../../../../Calib_ChargeTagger_JH/docs/b0-input-profile.md)
+implements ten jets, the retained leptonic-W PDG-ID flag, greedy DeltaR < 0.4,
+18 jet and 15 event features, independent classification masks and a shared
+full-match mask. The user-approved Qk zero sentinel is decoded with a valid mask.
+The processor schema is fixed; the full-population audit, HDF5 mapping, protected
+splits and train-only normalization remain C1/C2 work. The 16.01165517 pb sample
+mean remains the provisional TTBB rate. Three-source pilots and regression
+evidence are in
+[processor preparation](../../../../Calib_ChargeTagger_JH/docs/b0-input-readiness-2026-10-28.md).
 
 ## 1. Scope and physics labels
 
@@ -36,6 +52,12 @@ it is never zero extra b. Other W modes and topologies are outside this initial
 domain. Dileptonic ttbar, single top, W+jets, and other analysis backgrounds need
 an explicit later treatment before analysis use. Keep MC source, including the
 dedicated TTBB sample, as provenance rather than either truth label.
+
+Retain selected electron/muon events fed by W -> tau decays. Preserve the direct
+W-daughter flavor as truth metadata using the existing `GenWLeptonFlavor`:
+11 = electron, 13 = muon, 15 = tau, 0 = unavailable. A tau decay to an observed
+electron/muon remains 15. This is neither an inference input nor a third B0
+classification target.
 
 **R01 — Extra-quark count and separate jet diagnostics.** Count distinct outgoing
 b and anti-b quark lines in the generator record after the parton shower and
@@ -80,6 +102,10 @@ matcher supplies four distinct real jets, all retained after selection and the
 jet cap, with all matching-quality flags valid. Record the matcher code and
 configuration, original-to-retained indices, and any ambiguity veto. C1 must
 audit the existing matching algorithm before it becomes the common label source.
+Retain the deterministic nearest-pair-first one-to-one matcher with strict
+DeltaR < 0.4 as the baseline. CMSSW's `totalMinDist` provides direct precedent
+for this algorithm, but not for our distance cut or jet cap. Record role/jet
+ordering and tie resolution; compare matching behavior on all three sources.
 Unmatched, ambiguous, or truncated targets never become invented correct answers.
 Malformed indices and duplicates are validation failures, not values to clip.
 
@@ -88,12 +114,13 @@ Malformed indices and duplicates are validation failures, not values to clip.
 | W-decay classification | Known W -> cb or known non-b W decay |
 | Extra-b-quark multiplicity | Known `n_extra_b_quarks`, in either TT2Q or TTCB; W-label validity is not an additional requirement |
 | Assignment | Full matching under R03 |
-| Reconstructability | Truth sufficient to determine whether R03 is satisfied |
+| Reconstructability, deferred B1 only | Truth sufficient to determine whether R03 is satisfied |
 
 **R04 — Independent masks.** Keep unmatched events for the classification losses
-whose truth is known. Missing quark-count truth masks only the count head. Unknown
-matching truth masks the quality loss; a known failure of full matching has
-quality target zero. Full matching has quality target one. No truth or mask is
+whose truth is known. Missing quark-count truth masks only the count head. Both
+assignment-branch masks must equal the full-match event mask; native per-branch
+matching alone is not our full-match rule. Preserve reconstructability truth for
+diagnostics and possible B1 supervision; B0 has no quality loss. No truth or mask is
 an inference input. This use of independent losses is supported by the pinned
 [SPANet multitask example](https://github.com/Alexanders101/SPANet/blob/46c68051fbc6178b932b8eec562c792886769511/docs/TTH.md).
 Both the dataset builder and trainer must retain partial events: changing
@@ -108,11 +135,17 @@ resolved model. The current source skims used different processor revisions;
 they cannot simply be concatenated as if their selection were identical.
 C1 inventories branches and processing differences; C2 produces common inputs.
 
-Retain up to 12 jets with corrected pT > 25 GeV and abs(eta) < 2.4, ordered by pT
-for the cap. Preserve the source index; use it to break exact pT ties. Padding
-has an explicit real-jet mask. C2 must read the NanoAOD jet collection: existing
-ten-slot skims cannot recover a twelfth jet. Record selected multiplicity and
-HT before the cap, plus overflow count, summed pT, and maximum valid B score.
+Retain up to ten jets with corrected pT > 25 GeV and abs(eta) < 2.4, ordered
+by pT for the cap. The user selected ten on October 28. A comparison against
+twelve is no longer a prerequisite. C1 still records truncation, full-match
+efficiency and additional-b-jet retention under the common selection. The
+legacy calibration skim's ten slots alone cannot audit the missing tail or recover
+central jets dropped before the B0 acceptance cut. The B0 profile applies
+acceptance first and saves the overflow summaries. Preserve the source index
+and use it to break exact pT ties. Padding has an explicit real-jet
+mask. C2 must read the NanoAOD jet collection when the required information was
+not saved in the skim. Record selected multiplicity and HT before the cap, plus
+overflow count, summed pT, and maximum valid B score.
 
 **R06 — Features.** Fresh pretraining uses the planned common feature schema
 from the start, with normalization fitted on the new training split:
@@ -134,6 +167,13 @@ seven-jet cap, restricted tag exposure, normalization, and charge-availability
 veto impose no requirements on the fresh model. If the old model is later used
 as a comparison, reproduce its own input policy in a separate evaluation path.
 
+The checked CMSSW_CHARGE producer uses `-997` for a numerically zero numerator;
+the user approved decoding it to valid zero while preserving the raw value.
+`-999` and `-998` remain missing. The processor writes unstandardized features
+with zero placeholders and validity bits; fit normalization on valid training
+entries only and mask invalid entries to zero after standardizing. These
+choices are implemented and tested in the frozen B0 processor release.
+
 **R07 — No leakage.** Generator flavour, class/assignment truth, matching flags,
 source IDs, split IDs, weights, and normalization factors are metadata or
 supervision only. Use an explicit inference-feature allowlist. Preserve nominal
@@ -142,9 +182,9 @@ event identity, production/schema hashes, and group/split membership outside it.
 
 ## 4. Model and loss contract
 
-**R08 — Shared model.** Initialize the input embedding, 64-dimensional SPANet
-encoder (three shared layers, four heads), two residual context blocks (width 64,
-four heads, feed-forward width 128), and assignment decoders from random weights.
+**R08 — Native first baseline.** B0 uses the native input embedding,
+64-dimensional SPANet encoder (three shared layers, four heads), and assignment
+decoders, initialized from random weights. Add no extra context blocks.
 Train this reconstruction backbone on the fully matched TTBB/TTtoLNu2Q mixture.
 The common full-feature embedding is trainable from the start; a compatibility
 adapter for the old checkpoint is unnecessary. Subsequent signal adaptation and
@@ -152,28 +192,25 @@ joint training initialize from the newly produced mixed-background checkpoint.
 Save its configuration, normalization, code/data hashes, split lineage, seed,
 optimizer state and weights as a new versioned artifact.
 
-For a candidate `a = (b_h, {w1,w2}, b_l)`, define
+Use native branch assignment distributions `P_h(b_h,{w1,w2}|x)` and `P_l(b_l|x)`
+and SPANet's native collision-removing hard decoder. This greedy decoder is not
+the exhaustive maximum of a normalized joint assignment distribution. Record its
+version and test distinct real jets, symmetry and padding. B0 does not introduce
+the proposed 5,940-candidate joint normalization into training or classification.
 
-`P(a | x) = P_h(b_h,{w1,w2} | x) P_l(b_l | x) / Z(x)`
+**R09 — Shared learning and two event heads.** B0 attaches two native
+`CLASSIFICATIONS/EVENT` heads to the shared event embedding. Use two hidden
+layers per head and dropout 0.1. The W head uses two logits with softmax; the
+extra-quark-count head uses multiclass softmax. Reconstruction and classification
+losses update the shared encoder. Classification gradients do not pass through
+assignment probabilities or assignment decoders. There are no candidate-summary
+inputs, unused-jet pooling, added classifier trunk, or supervised quality head.
 
-over valid, collision-free assignments only. Count the unordered W pair once.
-There are 5,940 candidates for 12 real jets. Normalize in log space with
-float32 accumulation; padded jets and collisions have zero probability. The
-hard prediction is the highest-probability candidate with a deterministic tie
-rule. Never combine independently selected branches that reuse a jet.
-
-**R09 — Reconstruction assists classification.** Compute candidate masses,
-angles, W flavour/charge combinations, and b-role tag scores before averaging.
-Pass probability-weighted means and variances through a candidate-summary MLP
-(output width 32). Derive each jet's unused probability from the role marginals
-and use it to pool extra-jet features. An unused jet is not automatically an
-additional b jet. Combine these summaries, global embeddings, assignment
-entropy/max probability and predicted quality in a classification trunk
-(256 -> 128), followed by a binary W-decay head and a multiclass extra-quark-count
-head. Gradients from both heads flow through the
-soft assignment distribution. Detach the quality prediction on its path into
-the classifier; its own quality loss still trains the quality head and encoder.
-The quality head has widths 64 -> 32 -> 1. Default dropout is 0.1.
+The previous explicit reconstruction-summary architecture is retained in the
+contract as a deferred B1 proposal. It would use collision-free joint assignment
+probabilities, candidate means/variances, unused-jet pooling and quality
+supervision. Activate it only after B0 validation, with a separately versioned
+initialization and comparison protocol. It is not a prerequisite for B0.
 
 The W head reports `P(TTCB)` and its complement `P(TT2Q)`. The count head reports
 a normalized distribution over `+0B,+1B,+2B,...`, trained on both W categories.
@@ -182,21 +219,27 @@ freezes the head mapping. Preserve exact counts even if rare bins are grouped
 for training. These are two marginal predictions; do not multiply them and
 claim a joint probability without an explicit joint/conditional model. Sampling
 and learning weights also prevent treating raw scores as calibrated physical
-probabilities. Output both distributions, hard indices, role marginals,
-assignment entropy/max probability, quality, schema version, and model hash.
+probabilities. B0 outputs both classification distributions, native branch
+assignment distributions, hard indices, schema version, and model hash.
+Do not publish untrained native detection outputs as quality scores.
 Production inference requires no generator branches.
 
-**R10 — Loss and weights.** Initial joint-training loss is
+**R10 — Loss and weights.** Initial B0 joint-training loss is
 
-`L = L_W + L_Nb + 0.3 L_assignment + 0.1 L_quality`.
+`L_B0 = (L_had_assignment + L_lep_assignment + L_W + L_Nb) / 4`.
 
-Use binary cross entropy for W decay and quality, and multiclass cross entropy
-for the extra-quark-count bins. Count supervision includes TTCB as well as TT2Q.
-Assignment uses `-log P(a_truth)` with W symmetry. Each task reduces over its own
+Set native assignment and classification loss scales to 1.0. Use native
+symmetry-aware branch assignment cross entropy and multiclass cross entropy
+for both event heads. Detection, regression, KL, quality and mass-chi-square
+losses are disabled. Count supervision includes TTCB as well as TT2Q.
+Each term reduces over its own
 valid weighted events. Empty tasks return a differentiable zero. Aggregate
 numerators and denominators over the effective batch, including accumulation
 and any distributed workers; a mean of differently sized microbatch means is
-not the specified objective. No mass-chi-square penalty is enabled initially.
+not the specified objective. C4 must provide the small training/data adapter
+needed for these weighted reductions, empty-task guards and masked metrics;
+the pinned upstream trainer does not already meet all these requirements.
+Preserve the native architecture and branch objectives in that adapter.
 
 Use nonnegative learning weights based on abs(nominal signed event weight),
 normalized within training strata; define their exact constituents in the C2
@@ -249,16 +292,31 @@ events are distinct. Keep predictions per source until C7 has an explicit
 normalization/stitching prescription. Generator/tune variations are held out
 for robustness checks, not counted as new independent nominal signal events.
 
-**R13 — Comparisons.** Required controls are reconstruction-only on the common
-inputs, classifier-only, and a classifier using frozen reconstruction. For each
+The user provisionally approved the AN-25-214 sections 2.2.3–2.2.4 prescription:
+dedicated TTBB for accepted additional-b-jet categories and inclusive TT2Q for
+the complementary categories, using ghost-hadron generator jets above 20 GeV
+within abs(eta) < 2.4. This category is separate from the exact quark count and
+the 25 GeV jet diagnostic. Use our complete sample's mean-weight normalization,
+16.01165517 pb, provisionally; it is registered in the processor. The note's
+15.84 pb is a reference value from its Table 2. The October logbook records the
+quotation and calculation. Do not apply another W branching factor to this
+effective semileptonic rate. Implement and verify the complementary category
+cuts before combining physical yields. The note also includes a separate DPS
+sample whose treatment remains to be decided. Keep evaluation per source
+until those combination checks are complete.
+
+**R13 — Comparisons.** Implement and benchmark B0 native joint SPANet first.
+Required controls are reconstruction-only on the common inputs, classifier-only,
+and native event heads using a frozen backbone. For each
 paired seed, initialize the joint and classifier controls from the same newly
 pretrained, signal-adapted backbone. The classifier-only control omits the
-assignment-summary inputs and assignment loss during classification training;
-it receives the same pretraining benefit. Keep inputs, events, splits, and
+assignment loss during classification training; it receives the same pretraining
+benefit and the same event-head architecture. Keep inputs, events, splits, and
 optimization budgets comparable, and report the cost of shared pretraining.
 Continue a reconstruction-only control with comparable update exposure for the
-non-inferiority test. Include a joint model with reconstruction-summary inputs
-removed as an ablation. The old Oscar-trained model is an optional historical
+non-inferiority test. B0 itself provides the reference without reconstruction
+summaries. B1 is deferred until B0 is measured; its addition and ablations require
+a versioned follow-on comparison protocol. The old Oscar-trained model is an optional historical
 comparison, contingent on its own provenance and evaluation-overlap checks;
 its absence never blocks the new model or its required controls.
 
@@ -273,8 +331,8 @@ attributed to joint learning.
 | --- | --- | --- |
 | 0: fresh reconstruction pretraining | Random initialization; fully matched TTBB + TTtoLNu2Q, initially 50:50 source exposure | Reconstruction loss only; AdamW learning rate 3e-4; provisional cap 100,000 updates |
 | 1: signal adaptation | New stage-0 checkpoint; fully matched TTtoLNuCB plus both backgrounds, approximately equal source exposure | One signal-training-set exposure; update backbone and assignment decoders at 3e-5 |
-| 2: head warmup | Stage-1 backbone frozen; independently masked classification/quality supervision, including unmatched events | Train classification/quality heads and their summary modules for 2,000 updates at 3e-4 |
-| 3: joint fine-tuning | Warmed model; all eligible supervision with independent masks | At most 50,000 updates; 3e-5 for the pretrained backbone and decoders, 3e-4 for classification/quality modules |
+| 2: head warmup | Stage-1 backbone and its normalization state frozen; introduce both native event heads; independent classification masks, including unmatched events | Train event heads for 2,000 updates at 3e-4 |
+| 3: joint fine-tuning | Warmed B0 model; all eligible supervision with independent masks | At most 50,000 updates; 3e-5 for the pretrained backbone and decoders, 3e-4 for event heads |
 
 Use weight decay 2e-4, gradient clip 1, effective batch 512, initial microbatch
 64, and mixed precision with float32 assignment normalization/losses. Validate
@@ -283,7 +341,10 @@ stage 0, select by the equally source-weighted full-assignment validation
 accuracy and also report each source separately. Reproduce stage 0 for each
 paired seed. Later stages and comparisons share that seed's saved backbone.
 The loss in R10 applies to stage 3; stage 0/1 use assignment loss alone, and
-stage 2 uses classification plus quality losses.
+stage 2 uses classification losses only. Stage 0/1 event definitions omit the
+classification heads. Construct them at stage 2 with the C2-frozen vocabulary
+and explicitly transfer the reconstruction weights. Background-only pretraining
+must not silently create a one-class W head.
 
 C5 measures memory and time and reviews the proposed pretraining ratio and update
 cap before the C6 production budget is fixed. Reduce microbatch and increase
@@ -304,7 +365,7 @@ second head predicts the generator quark count.
 | --- | --- |
 | Correctness | Valid probability sums, no collisions, W symmetry, jet-permutation equivariance, padding invariance, finite gradients, independent masks, empty-task behavior, consistent accumulated loss, checkpoint resume, truth-free inference |
 | New checkpoint integrity | Each new stage artifact binds weights, normalization, options, source/split hashes, seed and optimizer state; save/load prediction parity and resume checks pass. Old-checkpoint parity is required only if that optional comparison is undertaken. |
-| Classification benefit | At 50% signal efficiency, at least 10% relative improvement in B_b rejection over classifier-only; also report B_0 rejection and source dependence |
+| Classification benefit | Evaluate B0 against classifier-only: at 50% signal efficiency, target at least 10% relative improvement in B_b rejection; also report B_0 rejection and source dependence. Recording the baseline does not claim this benefit. |
 | Reconstruction | No more than 0.02 absolute reduction in full-assignment accuracy in any of S, B_b, B_0 versus the common-input reconstruction-only control |
 | Quark-count supervision | Independent masks, correct overflow-bin mapping, and TTCB as well as TT2Q coverage; report count confusion matrices and per-bin performance by W decay and visible extra-jet count. C1/C5 establish support and achievable precision before fixing a performance threshold. |
 | Reproducibility | Three paired seeds, identical evaluation events and weights, recorded budgets and all failed/completed runs |
@@ -357,10 +418,10 @@ flowchart LR
   P[Completed TTBB NanoAOD + truth] --> C0[C0: contract and provenance]
   C0 --> C1[C1: input and truth audit]
   C1 --> C2[C2: common inputs and protected splits]
-  C2 --> C3[C3: baseline implementations and checks]
-  C3 --> C4[C4: model integration]
-  C4 --> C5[C5: small training pilot]
-  C5 --> C6[C6: fresh pretraining and comparisons]
+  C2 --> C3[C3: native B0 and control checks]
+  C3 --> C4[C4: B0 data and training integration]
+  C4 --> C5[C5: B0 training pilot on Oscar]
+  C5 --> C6[C6: B0 pretraining and paired comparisons]
   C6 --> C7[C7: independent physics validation]
   C7 --> C8[C8: inference release]
 ```
@@ -370,10 +431,10 @@ flowchart LR
 | C0 | Versioned specification, source/environment inventory, fresh mixed-background pretraining plan, fixed comparison definitions and explicit later-stage open items. No historical checkpoint is required. |
 | C1 | Per-source feature and truth audit; approved W-decay, extra-quark-count and separate extra-jet definitions; matching audit; common selection proposal; usable/unknown/full-match counts and multiplicity-bin support. Conversion event totals alone do not pass this gate. |
 | C2 | Common datasets, branch mapping/schema, normalization, weight definitions, immutable lineage/split manifest; no train/evaluation leakage. |
-| C3 | Baseline implementations, reproducibility and model save/load smoke checks, validated resolved environment, initial resource measurements. |
-| C4 | Integrated model and meaningful contract/gradient/resume tests. |
-| C5 | Small mixed-background pretraining through joint-training pilot, tiny-set overfit check, stable losses, resume/inference round trip, measured resource cost. |
-| C6 | Full mixed-background pretraining, signal adaptation and joint training; fixed-budget comparisons, three seeds, validation-selected model, ablations and complete run ledger. |
+| C3 | Native B0 and control implementations, reproducibility and model save/load smoke checks, validated resolved environment, initial resource measurements. |
+| C4 | B0 dataset/training integration, complete target vocabulary, independent masks, empty-task guards, weighted loss/metric reductions and meaningful gradient/resume tests. No custom candidate summaries required. |
+| C5 | B0 mixed-background pretraining through joint-training pilot on Oscar, tiny-set overfit check, stable losses, resume/inference round trip, measured resource cost. |
+| C6 | Full B0 mixed-background pretraining, signal adaptation and joint training; fixed-budget controls, three seeds, validation-selected model and complete run ledger. Record whether B1 follow-on work is warranted. |
 | C7 | Frozen-candidate statistical and systematic evaluation, explicit final-test limitations, normalization/overlap prescription. |
 | C8 | Versioned feature schema, preprocessing, normalization, weights, environment, checkpoint, truth-free inference and validation report. |
 

@@ -1,0 +1,18 @@
+# B0 output specification. Merge with the common INPUTS mapping frozen at C2.
+# This fragment is not a standalone event file or a production training recipe.
+EVENT:
+  had_top:
+    - b: Jets
+    - q1: Jets
+    - q2: Jets
+  lep_top:
+    - b: Jets
+
+PERMUTATIONS:
+  had_top:
+    - [q1, q2]
+
+CLASSIFICATIONS:
+  EVENT:
+    - w_decay
+    - extra_b_bin
