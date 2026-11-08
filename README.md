@@ -8,8 +8,11 @@ b-tagging of those jets is applied afterwards, outside SPANet.
 ## Status
 
 The Grand Network's C2 dataset preparation is in
-[the C2 guide](docs/grand-network/c2-dataset.md). It consumes the completed 2024
-three-source C1 skims. The seven-jet workflow below describes the earlier model.
+[the C2 guide](docs/grand-network/c2-dataset.md). **C2 is complete:** the 2024
+TT2Q/TTCB/TTBB dataset retains 82,734,098 events in protected splits, including
+32,626,960 events with full reconstruction truth. Full integrity, source readback
+and native SPANet loading passed. C3 model checks are next; training has not started.
+The seven-jet workflow below describes the earlier model.
 
 2026-09-23
 

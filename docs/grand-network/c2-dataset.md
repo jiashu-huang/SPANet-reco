@@ -4,6 +4,10 @@ C1 produced the selected events and their truth. **C2 turns those skims into
 reproducible training, validation and test inputs. It does not train a network.**
 Development and conversion run on BRUX; training remains on Oscar.
 
+**C2 is complete for the November 7 production.** Full coverage and integrity,
+independent C1 readback, and native SPANet loading passed. C3 model checks are
+next; no training has started.
+
 The [C2 contract](../../configs/grand-network/c2-dataset.json) supplements the
 [C0 design](c0-specification.md). It uses the completed November 4 C1 campaign,
 processor schema **2**, including total b-jet metadata. The earlier C0 schema-1
@@ -145,7 +149,8 @@ scope before declaring C2 complete.** Native SPANet loading is checked on the
 bounded pilot, without training.
 
 After full verification, run the independent readback check in the builder
-environment, then the consumer check in the pinned SPANet environment:
+environment, then the consumer check in the pinned SPANet environment on a
+BRUX host with Git available for the upstream revision check:
 
 ```bash
 python scripts/check_c2_readback.py DATASET_DIRECTORY
@@ -168,24 +173,56 @@ The [validation record](c2-validation-2026-11-07.json) pins the checks and the
 active production location. The local pilot processed 21 original files and
 retained **127,911 selected events** across all three sources and all three
 splits. Its native SPANet load check passed with 36 jet channels, 30 event
-channels, two W classes and five extra-quark classes. The ordinary repository
-suite passed 103 tests; its optional legacy model test was skipped. The C2 tests also cover out-of-order processing chunks and duplicate-entry rejection.
+channels, two W classes and five extra-quark classes. The updated repository
+suite passed **108 tests**; its optional legacy model test was skipped. The
+24 C2 tests include out-of-order chunks, duplicate-entry rejection, and
+deliberately corrupted readback features, large integer identities, labels,
+masks and weights.
 
 Both shards and virtual views explicitly use the HDF5 1.10 format bounds.
 This allows the writer's HDF5 2.0 library and the pinned SPANet environment's
 HDF5 1.14 library to exchange the files. A pilot must pass the actual reader,
 not merely reopen its own output with the writer's library.
 
-Full production is a separate gate. The prepared v3 manifest has 13,737
-original files and 347 source/split shards. The pilot result does not close C2
-for that full population. The active output is
+Full conversion and integrity verification passed for **13,737 original files**,
+**6,085 disjoint lineage groups** and **347 shards**. The output is
 `/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-v3`.
 
-The production DAG was submitted on November 7 as **7666128**, with at most
-24 active jobs. Its first scan is **7666129**. The 697-node workflow includes
-the first-batch gate, all scans and writes, normalization, finalization and
-verification. `launch.json` pins the submitted files and pilot evidence.
-Full-population conversion and verification were pending at submission.
+| Source | Selected events retained | Full reconstruction truth |
+| --- | ---: | ---: |
+| TT2Q | 71,941,485 | 28,826,887 |
+| TTCB | 2,779,586 | 1,000,604 |
+| TTBB | 8,013,027 | 2,799,469 |
+| **Total** | **82,734,098** | **32,626,960** |
+
+| Split | Events | Full reconstruction truth |
+| --- | ---: | ---: |
+| Train | 67,556,458 | 26,643,461 |
+| Validation | 7,436,765 | 2,931,594 |
+| Test | 7,740,875 | 3,051,905 |
+
+All selected events have valid W-decay labels. The **4,136 unknown extra-quark
+counts** remain masked independently. The test split includes **7,068,803 events**
+without recorded prior test inspection; use that flagged subset for the primary
+C7 report. These are engineering coverage counts, not model-performance results.
+
+The shards occupy **57.14 GB**; all twelve virtual views together add **8.57 MB**.
+Condor DAG **7666128** finished all **697 nodes successfully**, with no failures
+or rescue runs and at most 24 active jobs. `launch.json` pins the submitted files
+and pilot evidence. The full `completion.json` and `verification.json` passed.
+Independent readback passed for **8,328 rows from 1,042 original files**, covering
+all **347 shards** and **twelve views**. It found no differences from C1. Native
+SPANet loaded the sample with **36 jet channels, 30 event channels, two W
+classes and five extra-quark classes**, preserved the assignment masks and
+extra-b targets, and opened every production view. These checks are
+recorded in `readback-validation.json` and `spanet-validation.json`.
+
+Readback ran as **7666826**. Its subsequent native check stopped because the
+compute worker lacked Git for revision verification. The same frozen native
+checker and environment passed on the BRUX interactive host; the stopped job
+was removed. No data were changed or rebuilt. `readback-launch.json` retains
+that execution history. `checkpoint.json` binds the final C2 evidence and names
+**C3** as the next checkpoint. No training has started.
 
 ## Consumption limits
 

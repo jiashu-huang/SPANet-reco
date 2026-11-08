@@ -1,23 +1,30 @@
 {
   "checkpoint": "C2",
-  "state": "production_submitted",
+  "state": "complete",
   "training_started": false,
   "contract": "grand-network-c2-20261107-v3",
   "tests": {
     "repository_suite": {
-      "passed": 103,
+      "passed": 108,
       "skipped": 1,
-      "skip_reason": "Optional legacy model test requires SPANET_PYTHON",
-      "seconds": 67.3,
+      "skip_reason": "Optional legacy model test requires SPANET_PYTHON; native C2 loading is checked separately",
+      "seconds": 64.18,
       "local_file_backend": "uproot MemmapSource; temporary sitecustomize propagated this setting to legacy subprocess tests"
     },
     "after_hdf5_compatibility_change": {
       "passed": 16,
       "seconds": 29.69
     },
-    "c2_tests": 19
+    "c2_tests": 24,
+    "before_readback_checker": {
+      "passed": 103,
+      "skipped": 1,
+      "skip_reason": "Optional legacy model test requires SPANET_PYTHON",
+      "seconds": 67.3,
+      "local_file_backend": "uproot MemmapSource; temporary sitecustomize propagated this setting to legacy subprocess tests"
+    }
   },
-  "lint": "ruff check and format check passed for src, tests and scripts after the final builder change",
+  "lint": "ruff check and format check passed for src, tests and scripts after the readback checks were added",
   "environment": {
     "builder": {
       "python": "3.11.16",
@@ -418,5 +425,290 @@
   "workflow_sha256": "eecb172acf2d4e23dd6f5acec6969d3f88f22f7cf8ccfcc9cfa2520c7165a8cf",
   "production_dag_cluster": 7666128,
   "first_scan_cluster": 7666129,
-  "maximum_active_jobs": 24
+  "maximum_active_jobs": 24,
+  "production_verification": {
+    "completion_sha256": "c24f9d69c0906b58f823fddefcc5cd18cdfa125650dacdfc3366695fc9682a13",
+    "manifest_sha256": "bb1774d343b8c1100a5bbfb724ac0670558eed8004d52f9f8d13f6284686d0d4",
+    "scope": "full",
+    "state": "verified",
+    "training_started": false
+  },
+  "production_evidence": {
+    "manifest.json": {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-v3/manifest.json",
+      "sha256": "bb1774d343b8c1100a5bbfb724ac0670558eed8004d52f9f8d13f6284686d0d4"
+    },
+    "normalization.json": {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-v3/normalization.json",
+      "sha256": "ad2d94cf49c9849a33c58744b0cbc8b8b344f5e92228954fc691a4454739eedf"
+    },
+    "completion.json": {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-v3/completion.json",
+      "sha256": "c24f9d69c0906b58f823fddefcc5cd18cdfa125650dacdfc3366695fc9682a13"
+    },
+    "verification.json": {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-v3/verification.json",
+      "sha256": "591aa2b067f93ba744654b4bca662771e906f199b18675cba3a89ea0ba9b27c4"
+    },
+    "condor/dataset.dag.metrics": {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-v3/condor/dataset.dag.metrics",
+      "sha256": "8424d64f156681bdc752bfa0bec0145bb744f5b0dbab3f5d29061d1093d041b8"
+    },
+    "readback-validation.json": {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-v3/readback-validation.json",
+      "sha256": "09496a1c6c8a3eeb068dde2d931c1209b4e314417a7c35bff2949a1afaf43ec8"
+    },
+    "spanet-validation.json": {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-v3/spanet-validation.json",
+      "sha256": "affddf5192e0b9612ff4ef85703fb9a6f8e65b82ce4d59a5645c65a9abb26b7a"
+    },
+    "event-reconstruction.yaml": {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-v3/event-reconstruction.yaml",
+      "sha256": "8132e8805b776c149538b1dbc7a29a9bff459c7d40fb938109d1e67500c9f02b"
+    },
+    "event-joint.yaml": {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-v3/event-joint.yaml",
+      "sha256": "4e032ca4e5ea56c4150fb11e3753aaf25ac0fb8dc591d70ab84a08dcd3f34137"
+    },
+    "launch.json": {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-v3/launch.json",
+      "sha256": "2b84609746fb9ecd580035c47fdf5f24e02ff7c78868b05b07eaef2575059dfa"
+    },
+    "readback-launch.json": {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-v3/readback-launch.json",
+      "sha256": "fca08baa1af0744bb31dc2c26d90c8bed5b53d9743cec680861c8ad87f3ce84a"
+    },
+    "validation-code/check_c2_readback.py": {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-v3/validation-code/check_c2_readback.py",
+      "sha256": "7acda1d9626681af8e74b581b3250b24a3122ed5f0d7c498a1b0d544f58d8788"
+    },
+    "validation-code/check_c2_spanet.py": {
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-v3/validation-code/check_c2_spanet.py",
+      "sha256": "b5694032582c4b347b5485e824cdc1d79e62282227181601a33f003a58b49503"
+    }
+  },
+  "production_counts": {
+    "TT2Q": {
+      "selected": 71941485,
+      "assignment_eligible": 28826887,
+      "W_label_valid": 71941485,
+      "extra_b_label_valid": 71938616,
+      "historical_test_exposure": 7448789,
+      "primary_test_eligible": 6093460,
+      "sumw": 6251924.604594788,
+      "sumw2": 754081.6588763507,
+      "sum_absw": 6297390.114259638,
+      "histograms": {
+        "W_decay": {
+          "0": 71941485
+        },
+        "extra_b_bin": {
+          "-1": 2869,
+          "0": 66731142,
+          "2": 5001673,
+          "4": 205801
+        },
+        "extra_b_quarks": {
+          "-1": 2869,
+          "0": 66731142,
+          "10": 5,
+          "2": 5001673,
+          "4": 199885,
+          "6": 5760,
+          "8": 151
+        }
+      }
+    },
+    "TTBB": {
+      "selected": 8013027,
+      "assignment_eligible": 2799469,
+      "W_label_valid": 8013027,
+      "extra_b_label_valid": 8011874,
+      "historical_test_exposure": 0,
+      "primary_test_eligible": 791213,
+      "sumw": 297549.54692141386,
+      "sumw2": 17212.248423975794,
+      "sum_absw": 317755.4613528371,
+      "histograms": {
+        "W_decay": {
+          "0": 8013027
+        },
+        "extra_b_bin": {
+          "-1": 1153,
+          "2": 7531333,
+          "4": 480541
+        },
+        "extra_b_quarks": {
+          "-1": 1153,
+          "10": 12,
+          "12": 1,
+          "2": 7531333,
+          "4": 463939,
+          "6": 16144,
+          "8": 445
+        }
+      }
+    },
+    "TTCB": {
+      "selected": 2779586,
+      "assignment_eligible": 1000604,
+      "W_label_valid": 2779586,
+      "extra_b_label_valid": 2779472,
+      "historical_test_exposure": 275685,
+      "primary_test_eligible": 184130,
+      "sumw": 4952.82324008059,
+      "sumw2": 12.268056945210926,
+      "sum_absw": 4990.149116023267,
+      "histograms": {
+        "W_decay": {
+          "1": 2779586
+        },
+        "extra_b_bin": {
+          "-1": 114,
+          "0": 2575322,
+          "2": 196111,
+          "4": 8039
+        },
+        "extra_b_quarks": {
+          "-1": 114,
+          "0": 2575322,
+          "2": 196111,
+          "4": 7811,
+          "6": 224,
+          "8": 4
+        }
+      }
+    }
+  },
+  "production_split_counts": {
+    "test": {
+      "selected": 7740875,
+      "assignment_eligible": 3051905,
+      "W_label_valid": 7740875,
+      "extra_b_label_valid": 7740443,
+      "historical_test_exposure": 672072,
+      "primary_test_eligible": 7068803
+    },
+    "train": {
+      "selected": 67556458,
+      "assignment_eligible": 26643461,
+      "W_label_valid": 67556458,
+      "extra_b_label_valid": 67553113,
+      "historical_test_exposure": 6230937,
+      "primary_test_eligible": 0
+    },
+    "validation": {
+      "selected": 7436765,
+      "assignment_eligible": 2931594,
+      "W_label_valid": 7436765,
+      "extra_b_label_valid": 7436406,
+      "historical_test_exposure": 821465,
+      "primary_test_eligible": 0
+    }
+  },
+  "production_lineage_groups": 6085,
+  "production_views": 12,
+  "production_shard_bytes": 57140350086,
+  "production_view_bytes": 8565515,
+  "production_workflow_metrics": {
+    "client": "condor_dagman",
+    "version": "23.0.28",
+    "planner": "",
+    "planner_version": "",
+    "type": "metrics",
+    "wf_uuid": "",
+    "root_wf_uuid": "",
+    "start_time": 1794102483.462,
+    "end_time": 1794105450.325,
+    "duration": 2966.863,
+    "exitcode": 0,
+    "dagman_id": "7666128",
+    "parent_dagman_id": "",
+    "rescue_dag_number": 0,
+    "jobs": 697,
+    "jobs_failed": 0,
+    "jobs_succeeded": 697,
+    "dag_jobs": 0,
+    "dag_jobs_failed": 0,
+    "dag_jobs_succeeded": 0,
+    "total_jobs": 697,
+    "total_jobs_run": 697,
+    "DagStatus": 0
+  },
+  "readback_cluster": 7666826,
+  "readback_checker_commit": "68aaeaf0c3aea358a05b3dbb3d2b18f3fa3daf7e",
+  "integrity_observed_utc": "2026-11-08T02:39:25.378201+00:00",
+  "training_float32_input_bytes_lower_bound": 105388074480,
+  "completion_observed_utc": "2026-11-08T03:16:10.966852+00:00",
+  "next_checkpoint": "C3: native B0/control model checks on BRUX; C4 supplies the bounded loader and supervision adapter. Training remains C5 work on Oscar.",
+  "production_readback": {
+    "checked_shards": 347,
+    "checked_views": 12,
+    "checker_sha256": "7acda1d9626681af8e74b581b3250b24a3122ed5f0d7c498a1b0d544f58d8788",
+    "completion_sha256": "c24f9d69c0906b58f823fddefcc5cd18cdfa125650dacdfc3366695fc9682a13",
+    "fit_split": "train",
+    "manifest_sha256": "bb1774d343b8c1100a5bbfb724ac0670558eed8004d52f9f8d13f6284686d0d4",
+    "method": "First, middle and last windows of every shard; compare all columns with both virtual views and independently recalculate observables, masks, labels, assignments, identity and weights from C1. No model predictions or performance evaluation.",
+    "native_sample": {
+      "bytes": 5379261,
+      "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-v3/readback/native-compatibility.h5",
+      "sha256": "754b9d7c329d38f59f7573e75cba03b301557808ac21070664de51eb6e3d2adf"
+    },
+    "normalization_sha256": "ad2d94cf49c9849a33c58744b0cbc8b8b344f5e92228954fc691a4454739eedf",
+    "sampled_original_files": 1042,
+    "sampled_rows": 8328,
+    "scope": "full",
+    "state": "passed",
+    "training_started": false,
+    "window": 8
+  },
+  "production_native_spanet_validation": {
+    "state": "passed",
+    "scope": "full",
+    "mode": "bounded_production_readback",
+    "training_started": false,
+    "splits": [
+      {
+        "split": "sampled_all_sources_and_splits",
+        "events": 8328,
+        "class_counts": {
+          "EVENT/w_decay": 2,
+          "EVENT/extra_b_bin": 5
+        },
+        "assignment_eligible": 3246,
+        "input_features": {
+          "Jets": 36,
+          "Event": 30
+        }
+      }
+    ],
+    "upstream_commit": "46c68051fbc6178b932b8eec562c792886769511",
+    "manifest_sha256": "bb1774d343b8c1100a5bbfb724ac0670558eed8004d52f9f8d13f6284686d0d4",
+    "completion_sha256": "c24f9d69c0906b58f823fddefcc5cd18cdfa125650dacdfc3366695fc9682a13",
+    "readback_sha256": "09496a1c6c8a3eeb068dde2d931c1209b4e314417a7c35bff2949a1afaf43ec8",
+    "checker_sha256": "b5694032582c4b347b5485e824cdc1d79e62282227181601a33f003a58b49503",
+    "views_opened": 12
+  },
+  "native_check_execution": {
+    "cluster": 7666826,
+    "readback": "passed",
+    "native_check": "failed_before_loading",
+    "reason": "Compute worker could not execute git for the pinned upstream revision check.",
+    "exit_code": 1,
+    "held_job_removed": true,
+    "recovery": {
+      "host": "BRUX interactive host",
+      "checker": "validation-code/check_c2_spanet.py",
+      "same_frozen_checker": true,
+      "same_spanet_environment": true,
+      "log": "native-validation-brux.log",
+      "observed_utc": "2026-11-08T03:14:12.553911+00:00",
+      "state": "passed",
+      "exit_code": 0
+    }
+  },
+  "checkpoint_record": {
+    "path": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-v3/checkpoint.json",
+    "sha256": "841ad0dde17300be5532b1f86ebe81fab1bc78b688ab2b551e7139c9dbb25dad"
+  }
 }

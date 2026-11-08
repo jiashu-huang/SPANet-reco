@@ -3,11 +3,13 @@
 Decision: 2026-10-28, `grand-network-v7`. B0 is the first joint-model baseline.
 The user selected SPANet's native assignment and event-classification heads.
 This records the design and configuration fragments; no model has been trained.
-The complete C1 input audit and C2 common dataset remain prerequisites.
+C1 and the [C2 common dataset](c2-dataset.md) are complete. C3 model and control
+checks are next; the runtime supervision adapter remains C4 work.
 The [B0 processor profile](../../../../Calib_ChargeTagger_JH/docs/b0-input-profile.md)
 is ready at release `b0-processor-20261028-v1`; three-source pilots validate
 the observable features, zero-charge decoding, truth labels and matching.
-The SPANet HDF5 mapping, split manifest and train-only normalization remain C2 work.
+The completed C2 guide records the schema-2 HDF5 mapping, protected split
+manifest, train-only normalization and production validation.
 
 ## Architecture
 
@@ -20,9 +22,10 @@ Record the decoder version in each artifact and test the four-jet distinctness.
 
 Two native event-classification heads read the shared event embedding, with
 two hidden layers each. The W head has two softmax logits. The count head
-initially has five softmax logits for `0,1,2,3,>=4`; C1 checks support and C2
-freezes the mapping. Both losses train the shared encoder. Classification does
-not backpropagate through the assignment probabilities or assignment decoders.
+has five softmax logits for `0,1,2,3,>=4`, as frozen in C2. Bins 1 and 3 have no
+observed support in this production but remain in the vocabulary. Both losses
+train the shared encoder. Classification does not backpropagate through the
+assignment probabilities or assignment decoders.
 There are no added context blocks, candidate-summary inputs, unused-jet pooling,
 or supervised quality head in B0. Native detection outputs are not validated
 quality scores when their loss is disabled and must not be published as such.
@@ -41,12 +44,13 @@ source provenance. TTCB events with extra b radiation retain their TTCB label.
 - [C0 contract](c0-contract.json): selection, features, masks, weights, splits,
   training stages and acceptance gates.
 
-C2 must combine the output fragment with the common, audited `INPUTS` mapping
-and record the resulting complete event file. These fragments contain no
-dataset paths or training schedule. They must not be used with the old seven-jet,
-restricted-tag dataset as if it met the common-input contract. The user chose
+C2 combines the output fragment with the common, audited `INPUTS` mapping and
+publishes complete reconstruction-only and joint event files. The source
+fragments contain no dataset paths or training schedule. They must not be used
+with the old seven-jet, restricted-tag dataset as if it met the common-input
+contract. The user chose
 up to ten jets for B0. Keep selection, feature slots, source-index mapping and
-matching coverage consistent; C1 still measures truncation under that choice.
+matching coverage consistent; C1 records truncation under that choice.
 
 | HDF5 target | Source and encoding |
 | --- | --- |
@@ -65,9 +69,9 @@ Keep unmatched events for the classification tasks with known truth. The
 `partial_events: true` option and the dataset builder must both permit them.
 
 SPANet infers the number of classes from the training target maximum plus one.
-At C2/C3, check that the declared two/five-class vocabulary is represented and
-that every validation/test target is in range. Resolve unsupported bins by a
-versioned mapping or explicit head construction; do not add fake labeled events.
+C2 verified that native SPANet infers two/five classes and that targets are in
+range. C3 must preserve those head dimensions, including the unsupported odd
+bins; do not collapse the mapping or add fake labeled events.
 
 ## Training and implementation checkpoints
 
