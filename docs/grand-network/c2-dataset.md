@@ -144,6 +144,24 @@ and combined split views, two SPANet event YAML files, `completion.json` and
 scope before declaring C2 complete.** Native SPANet loading is checked on the
 bounded pilot, without training.
 
+After full verification, run the independent readback check in the builder
+environment, then the consumer check in the pinned SPANet environment:
+
+```bash
+python scripts/check_c2_readback.py DATASET_DIRECTORY
+# Switch to the pinned SPANet Python for this command.
+python scripts/check_c2_spanet.py DATASET_DIRECTORY
+```
+
+The first command checks eight rows at the beginning, middle and end of every
+shard. It compares every saved column with both published views and recalculates
+features, masks, targets, identities and weights directly from the C1 rows,
+without calling the builder's conversion functions. It produces
+`readback-validation.json` and a small technical sample. The second command
+loads that sample with native SPANet and opens all twelve full views with the
+consumer's HDF5 library. Neither command evaluates model performance or trains
+on held-out events. The sample is for software validation only.
+
 ## November 7 validation
 
 The [validation record](c2-validation-2026-11-07.json) pins the checks and the
@@ -183,3 +201,8 @@ virtual HDF5 view alone does not solve that memory requirement. Those stages
 also implement the agreed independent loss masks and per-task learning weights.
 Reconstruction-only stages omit classification heads. Joint stages require two
 W classes and five extra-quark classes, even when some classes lack support.
+
+The full training split contains **67,556,458 events**. Its 36 jet channels
+across ten slots plus 30 event channels require **105.4 GB** as float32 values
+alone. Masks, targets, weights and loading temporaries add to that. This is a
+lower bound from array shapes, not a measured peak-memory requirement.

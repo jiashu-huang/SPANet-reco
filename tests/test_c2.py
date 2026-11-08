@@ -1,6 +1,7 @@
 """C2 boundary checks: truth meaning, leakage, provenance and native HDF5."""
 
 import json
+import runpy
 from pathlib import Path
 from uuid import UUID
 
@@ -242,7 +243,7 @@ def campaign(tmp_path, contract):
     return tmp_path, manifest
 
 
-def test_end_to_end_retains_events_and_uses_train_only(campaign):
+def test_end_to_end_retains_events_and_uses_train_only(campaign, monkeypatch):
     directory, manifest = campaign
     for shard in manifest["shards"]:
         run_shard(directory, shard["id"], "scan", chunk_size=2)
@@ -270,6 +271,13 @@ def test_end_to_end_retains_events_and_uses_train_only(campaign):
     assert config["CLASSIFICATIONS"]["EVENT"] == ["w_decay", "extra_b_bin"]
     assert verify(directory)["state"] == "verified"
     assert (directory / "verification.json").exists()
+    monkeypatch.setattr("sys.argv", ["check_c2_readback", str(directory)])
+    runpy.run_path(str(REPO / "scripts/check_c2_readback.py"), run_name="__main__")
+    readback = read_json(directory / "readback-validation.json")
+    assert readback["state"] == "passed"
+    assert readback["sampled_rows"] == 54
+    assert readback["checked_shards"] == 9
+    assert readback["checked_views"] == 12
     # Virtual datasets silently fill missing sources unless consumers verify.
     (directory / "shards/1.h5").unlink()
     with pytest.raises(FileNotFoundError):
@@ -329,3 +337,36 @@ def test_yaml_declares_only_observables_and_disables_double_scaling(contract):
     assert set(groups["GLOBAL"]["Event"].values()) == {"false"}
     assert "CLASSIFICATIONS" not in definition
     assert json.loads(json.dumps(contract))["extra_b_logits"] == 5
+
+
+@pytest.mark.parametrize(
+    "key",
+    [
+        "INPUTS/Jets/Qk05",
+        "META/event",
+        "CLASSIFICATIONS/EVENT/extra_b_bin",
+        "TARGETS/had_top/MASK",
+        "AUX/learning_weight",
+    ],
+)
+def test_independent_readback_detects_changed_values(contract, key):
+    raw, record = fixture_rows(contract)
+    block = convert(raw, contract, record, 10)
+    moments = {}
+    add_moments(moments, block, contract)
+    normalization = {
+        "features": {k: {"mean": m[1], "scale": 2.0} for k, m in moments.items()},
+        "weights": {},
+    }
+    saved = standardize(block, normalization, contract, record["sample"])
+    check_rows = runpy.run_path(str(REPO / "scripts/check_c2_readback.py"))["check_rows"]
+    check_rows(saved, raw, contract, normalization, record)
+    saved[key] = saved[key].copy()
+    if saved[key].dtype.kind == "b":
+        saved[key].flat[0] = not saved[key].flat[0]
+    else:
+        # Python integers preserve the uint64 event ID above 2**53. NumPy
+        # uint64-scalar + Python int can promote to float64 and round it away.
+        saved[key].flat[0] = saved[key].flat[0].item() + 1
+    with pytest.raises(AssertionError):
+        check_rows(saved, raw, contract, normalization, record)
