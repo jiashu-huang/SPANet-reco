@@ -1,0 +1,33 @@
+{
+  "contract_id": "grand-network-c3-20261108-v1",
+  "baseline": "B0_native_joint",
+  "controls": ["reconstruction_only", "classifier_only", "frozen_classifier"],
+  "upstream_commit": "46c68051fbc6178b932b8eec562c792886769511",
+  "upstream_local_patches": [],
+  "class_counts": {"EVENT/w_decay": 2, "EVENT/extra_b_bin": 5},
+  "extra_b_classes": ["0", "1", "2", "3", ">=4"],
+  "model_input": "C2-standardized observable tensors and object/feature-validity masks only",
+  "construction": "Native layers with schema-only metadata; no event data loaded and no fabricated class examples",
+  "controls_initialization": "Strict reconstruction transfer, then identical warmed weights and buffers for paired arms",
+  "frozen_control": "Only event heads trainable; backbone and assignment modules in evaluation mode including dropout and normalization state",
+  "unused_detection_modules": "Retained for native state compatibility; frozen in evaluation mode and never exposed as quality scores",
+  "assignment_precision": "float32 branch computation and log-softmax",
+  "checks": [
+    "native forward and state parity",
+    "fixed vocabulary including unsupported odd count classes",
+    "probability sums and zero invalid assignment probability",
+    "unordered W symmetry",
+    "jet permutation equivariance and canonical hard decoding",
+    "padding invariance",
+    "shared-encoder gradient routing and frozen control isolation",
+    "same-seed reproducibility and paired initialization",
+    "self-contained save/load prediction parity",
+    "truth-free observable-only inference and rejected invalid inputs",
+    "parameter counts, CPU forward/backward timing and process memory"
+  ],
+  "validation_population": "Only C2 training rows from the verified bounded C2 readback sample; no validation/test model scores inspected",
+  "training_started": false,
+  "optimizer_updates": 0,
+  "next_checkpoint": "C4: bounded training loader, independent masks and weighted reductions, stage transitions, optimizer/resume tests",
+  "gpu_training_and_resource_gate": "C5 on Oscar"
+}
