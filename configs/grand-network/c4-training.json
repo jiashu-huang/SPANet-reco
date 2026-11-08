@@ -1,0 +1,70 @@
+{
+  "contract_id": "grand-network-c4-20261108-v1",
+  "baseline": "B0_native_joint",
+  "parent_checkpoint": "C3 at 048a95e",
+  "model_code": "Frozen C3 wrapper and pinned native SPANet remain unchanged",
+  "class_counts": {"EVENT/w_decay": 2, "EVENT/extra_b_bin": 5},
+  "extra_b_classes": ["0", "1", "2", "3", ">=4"],
+  "input": {
+    "format": "Physical, already standardized C2 shards",
+    "model_allowlist": ["INPUTS/Jets", "INPUTS/Event"],
+    "training_split": "train",
+    "evaluation_split": "validation",
+    "test": "Reserved; rejected by the C4 training reader",
+    "physical_block_rows": 4096,
+    "default_cached_blocks": 4,
+    "maximum_cached_rare_rows": 4096,
+    "index": "Per-pool uint32 physical row indices, with relative shard paths; no observable copies",
+    "integrity": "C2 certificate, physical SHA256 at index build, index hashes at load, file identity on every read and SHA256 on changed/relocated files"
+  },
+  "sampling": {
+    "order": "Seeded block permutation, then seeded row permutation; visit every pool event before cycling",
+    "stage0": "Fully matched TT2Q and TTBB, equal source exposure",
+    "stage1": "Fully matched TTCB, TT2Q and TTBB, equal source exposure; rotate integer remainders; stop after one signal-pool exposure at an effective-batch boundary",
+    "stage2_and_3": "Equal quotas for TTCB(any count), TT2Q+0, TT2Q+>=1 and TT2Q+unknown count; include both background sources according to truth",
+    "empty_unknown_count_pool": "Redistribute equally among the other three pools, rotating integer remainders",
+    "unknown_W_pool": "Frozen C2 has none; a future nonempty pool requires a versioned sampling policy",
+    "source_identifiers": "Sampling and audit metadata only; never model inputs"
+  },
+  "objectives": {
+    "assignments": "Native cross entropy with the unordered W symmetry factor 2; no top-branch interchange; focal gamma 0",
+    "classifications": "Two-class W and five-class extra-quark cross entropy",
+    "masks": "Independent classification masks; shared full-match mask on both assignment branches; zero-weight rows excluded before loss evaluation",
+    "learning_weights": "C2 nonnegative per-source/stratum normalized absolute nominal weights",
+    "physics_weights": "Signed weights preserved as metadata and never used as negative loss coefficients",
+    "reduction": "Each task uses its weighted loss sum divided by its own weight sum over the full effective batch and every rank",
+    "joint": "Mean of the four task losses, including differentiable zero for an empty task",
+    "reconstruction_only": "Mean of the two assignment losses",
+    "classification_only": "Mean of the two classification losses",
+    "fully_empty_batch": "Skip forward, AdamW update, weight decay and scheduler advance"
+  },
+  "runtime": {
+    "effective_batch": 512,
+    "microbatch": 64,
+    "minimum_local_microbatch": 2,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0002,
+    "gradient_clip_norm": 1.0,
+    "scheduler": "Explicit constant learning rate within each stage",
+    "stage0_learning_rate": 0.0003,
+    "stage1_learning_rate": 0.00003,
+    "stage2_head_learning_rate": 0.0003,
+    "stage3_reconstruction_learning_rate": 0.00003,
+    "stage3_head_learning_rate": 0.0003,
+    "stage_optimizer_transition": "Fresh optimizer and scheduler; strict transfer of required model weights and buffers",
+    "paired_controls": "Joint, classifier-only, frozen classifier and reconstruction-only fork the same warmed state",
+    "distributed": "Explicit gradient SUM after accumulation; do not wrap the engine in DDP",
+    "normalization": "Native local microbatch BatchNorm; rank-local buffers and RNG are saved",
+    "precision": "CPU float32 validated in C4; CUDA float16 autocast with float32 assignment branches and losses is implemented for C5 validation",
+    "gradient_accumulation": "Same effective-batch objective; changing microbatch still changes BatchNorm/dropout behavior"
+  },
+  "checkpoints": {
+    "publication": "Atomic collective publication; no overwrite; rank agreement checked before rename",
+    "saved": ["specification and normalization", "model parameters and buffers", "optimizer", "scheduler", "AMP scaler", "sampler cursors", "pending row references and task denominators", "accumulated gradients and metrics", "per-rank Python/NumPy/Torch/CUDA RNG", "stage, seed, source and environment hashes"],
+    "exact_resume": "Same model, source, runtime, data index, world size, device type and microbatch configuration",
+    "stage_transfer": "Only from a completed optimizer boundary",
+    "inference": "Checkpoint model accepts observable tensors without event files or truth"
+  },
+  "execution_scope": "C4 on BRUX: indexing, readback, MC forward/backward probes without optimizer updates, and synthetic optimizer/restart tests",
+  "next_checkpoint": "C5: Oscar end-to-end pilot, CUDA/AMP validation, tiny-set overfit, resource measurement and pilot checkpoint-selection review"
+}
