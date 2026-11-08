@@ -1,0 +1,422 @@
+{
+  "checkpoint": "C2",
+  "state": "production_submitted",
+  "training_started": false,
+  "contract": "grand-network-c2-20261107-v3",
+  "tests": {
+    "repository_suite": {
+      "passed": 103,
+      "skipped": 1,
+      "skip_reason": "Optional legacy model test requires SPANET_PYTHON",
+      "seconds": 67.3,
+      "local_file_backend": "uproot MemmapSource; temporary sitecustomize propagated this setting to legacy subprocess tests"
+    },
+    "after_hdf5_compatibility_change": {
+      "passed": 16,
+      "seconds": 29.69
+    },
+    "c2_tests": 19
+  },
+  "lint": "ruff check and format check passed for src, tests and scripts after the final builder change",
+  "environment": {
+    "builder": {
+      "python": "3.11.16",
+      "numpy": "1.26.4",
+      "uproot": "5.7.6",
+      "h5py": "3.16.0",
+      "hdf5": "2.0.0"
+    },
+    "spanet": {
+      "python": "3.11.9",
+      "torch": "2.3.1",
+      "h5py": "3.13.0",
+      "hdf5": "1.14.3",
+      "git": "46c68051fbc6178b932b8eec562c792886769511",
+      "dataset_tree_clean": true,
+      "existing_local_changes": "spanet/train.py changes only the training progress bar to TQDM; it is not invoked by the C2 dataset check. INSTALLMENT-LOG.md is untracked."
+    }
+  },
+  "interoperability": "Write both shards and virtual views with HDF5 format bounds v110/v110 so the pinned SPANet environment can read them.",
+  "pilot": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-pilot-v3",
+  "production": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-v3",
+  "production_submitted": true,
+  "pilot_verification": {
+    "completion_sha256": "097b42f61a93a41b0c90ae07d8b0b4b7c63dd73e60536eabd44ffc7df119fde4",
+    "manifest_sha256": "3fca2607093de3fea8b27668f98243047d8e6238514e0b5f242312d61b4e656d",
+    "scope": "pilot",
+    "state": "verified",
+    "training_started": false
+  },
+  "pilot_selected": 127911,
+  "pilot_counts": {
+    "TT2Q": {
+      "W_label_valid": 59742,
+      "assignment_eligible": 23822,
+      "extra_b_label_valid": 59737,
+      "histograms": {
+        "W_decay": {
+          "0": 59742
+        },
+        "extra_b_bin": {
+          "-1": 5,
+          "0": 55443,
+          "2": 4141,
+          "4": 153
+        },
+        "extra_b_quarks": {
+          "-1": 5,
+          "0": 55443,
+          "2": 4141,
+          "4": 147,
+          "6": 6
+        }
+      },
+      "historical_test_exposure": 0,
+      "primary_test_eligible": 19938,
+      "selected": 59742,
+      "sum_absw": 5227.5576058316,
+      "sumw": 5193.91381456805,
+      "sumw2": 621.772087683956
+    },
+    "TTBB": {
+      "W_label_valid": 12941,
+      "assignment_eligible": 4528,
+      "extra_b_label_valid": 12940,
+      "histograms": {
+        "W_decay": {
+          "0": 12941
+        },
+        "extra_b_bin": {
+          "-1": 1,
+          "2": 12143,
+          "4": 797
+        },
+        "extra_b_quarks": {
+          "-1": 1,
+          "10": 1,
+          "2": 12143,
+          "4": 772,
+          "6": 24
+        }
+      },
+      "historical_test_exposure": 0,
+      "primary_test_eligible": 3973,
+      "selected": 12941,
+      "sum_absw": 516.0557508004007,
+      "sumw": 483.408854834056,
+      "sumw2": 27.954612574672876
+    },
+    "TTCB": {
+      "W_label_valid": 55228,
+      "assignment_eligible": 19685,
+      "extra_b_label_valid": 55228,
+      "histograms": {
+        "W_decay": {
+          "1": 55228
+        },
+        "extra_b_bin": {
+          "0": 51246,
+          "2": 3837,
+          "4": 145
+        },
+        "extra_b_quarks": {
+          "0": 51246,
+          "2": 3837,
+          "4": 137,
+          "6": 8
+        }
+      },
+      "historical_test_exposure": 18486,
+      "primary_test_eligible": 18353,
+      "selected": 55228,
+      "sum_absw": 99.08594342550718,
+      "sumw": 98.31140493915808,
+      "sumw2": 0.2429481342107404
+    }
+  },
+  "condor_pilot": {
+    "cluster": 7666127,
+    "files": 40,
+    "phase": "scan",
+    "shard": "TT2Q-train-0000",
+    "state": "removed_after_diagnosis",
+    "diagnosis": "C1 chunk completion order need not be monotonic in original source entry.",
+    "corrected_check": "Require unique in-range entries within and across read chunks; preserve C1 row order."
+  },
+  "production_manifest_sha256": "bb1774d343b8c1100a5bbfb724ac0670558eed8004d52f9f8d13f6284686d0d4",
+  "native_spanet_validation": {
+    "state": "passed",
+    "training_started": false,
+    "splits": [
+      {
+        "split": "train",
+        "events": 44133,
+        "class_counts": {
+          "EVENT/w_decay": 2,
+          "EVENT/extra_b_bin": 5
+        },
+        "assignment_eligible": 16607,
+        "input_features": {
+          "Jets": 36,
+          "Event": 30
+        }
+      },
+      {
+        "split": "validation",
+        "events": 41514,
+        "class_counts": {
+          "EVENT/w_decay": 2,
+          "EVENT/extra_b_bin": 5
+        },
+        "assignment_eligible": 15448,
+        "input_features": {
+          "Jets": 36,
+          "Event": 30
+        }
+      },
+      {
+        "split": "test",
+        "events": 42264,
+        "class_counts": {
+          "EVENT/w_decay": 2,
+          "EVENT/extra_b_bin": 5
+        },
+        "assignment_eligible": 15980,
+        "input_features": {
+          "Jets": 36,
+          "Event": 30
+        }
+      }
+    ],
+    "upstream_commit": "46c68051fbc6178b932b8eec562c792886769511",
+    "manifest_sha256": "3fca2607093de3fea8b27668f98243047d8e6238514e0b5f242312d61b4e656d"
+  },
+  "native_check_script_sha256": "56641ff70b975884aeecbdd55fcaed503d1285773c4c45c21cbe957451ff8ce5",
+  "production_files": 13737,
+  "production_shards": 347,
+  "builder_code_sha256": "c146a98a849eaf8e0eaea4a69411d09524837fc594d4c6c97b1c12eeb519c58a",
+  "production_split_file_counts": {
+    "TT2Q/test": 1035,
+    "TT2Q/train": 8992,
+    "TT2Q/validation": 987,
+    "TTBB/test": 220,
+    "TTBB/train": 1835,
+    "TTBB/validation": 203,
+    "TTCB/test": 30,
+    "TTCB/train": 393,
+    "TTCB/validation": 42
+  },
+  "estimated_hdf5_gb": 60,
+  "estimate_basis": "Pilot compressed HDF5 bytes/event times 82,734,098 selected C1 events; not a quota guarantee.",
+  "row_order_regression": {
+    "files": [
+      {
+        "file_id": 0,
+        "id": "TT2Q_00045344-a602-4022-ac1e-81161a31a314",
+        "selected": 6479
+      },
+      {
+        "file_id": 2,
+        "id": "TT2Q_005de062-2258-4841-8bb4-254b8684633d",
+        "selected": 6594
+      },
+      {
+        "file_id": 3,
+        "id": "TT2Q_00d20cf9-2b1f-404f-aae7-f7b05fb9efdf",
+        "selected": 6515
+      },
+      {
+        "file_id": 4,
+        "id": "TT2Q_00eecd2f-2480-4aff-9e3a-e940bf73d998",
+        "selected": 6575
+      },
+      {
+        "file_id": 6,
+        "id": "TT2Q_01633fc5-6931-4684-a916-e75cbfb30680",
+        "selected": 6518
+      },
+      {
+        "file_id": 7,
+        "id": "TT2Q_01666c39-8adf-4cae-96d9-5cebef22114e",
+        "selected": 6455
+      },
+      {
+        "file_id": 8,
+        "id": "TT2Q_019a1288-97c8-4a3c-9550-a72e28718098",
+        "selected": 6576
+      },
+      {
+        "file_id": 9,
+        "id": "TT2Q_01c88095-d4d8-4556-89cc-2cb799173519",
+        "selected": 6678
+      },
+      {
+        "file_id": 10,
+        "id": "TT2Q_0222da78-d588-493b-8a8a-dff08287283f",
+        "selected": 6630
+      },
+      {
+        "file_id": 11,
+        "id": "TT2Q_0234cd1f-bb68-4231-b41a-66abcc3d3f59",
+        "selected": 6684
+      },
+      {
+        "file_id": 13,
+        "id": "TT2Q_025c5ace-5758-4e9b-846f-07031d30d646",
+        "selected": 6594
+      },
+      {
+        "file_id": 15,
+        "id": "TT2Q_0280ae74-49ee-460d-bfaa-3a1477ea812b",
+        "selected": 6616
+      },
+      {
+        "file_id": 17,
+        "id": "TT2Q_02a90bbb-a941-47a0-97ee-6989b6389870",
+        "selected": 6479
+      },
+      {
+        "file_id": 18,
+        "id": "TT2Q_0327e3ea-f882-48ba-b0d6-e2bef39ab1db",
+        "selected": 6612
+      },
+      {
+        "file_id": 21,
+        "id": "TT2Q_04ba70fc-39eb-45df-8d70-9b5f5e4ce6f4",
+        "selected": 6468
+      },
+      {
+        "file_id": 22,
+        "id": "TT2Q_04d70130-1056-40e3-ae4a-af8674f45c9a",
+        "selected": 6615
+      },
+      {
+        "file_id": 23,
+        "id": "TT2Q_057d1986-de99-489f-b071-72cb27e16b1b",
+        "selected": 7276
+      },
+      {
+        "file_id": 24,
+        "id": "TT2Q_05bee650-1f66-48d2-ad9d-fa8d0670827e",
+        "selected": 6627
+      },
+      {
+        "file_id": 25,
+        "id": "TT2Q_05bf9241-9021-4b28-bfd8-f51f20c18d17",
+        "selected": 6523
+      },
+      {
+        "file_id": 26,
+        "id": "TT2Q_05d2e09c-1b60-4a88-beb4-b43db374368d",
+        "selected": 6582
+      },
+      {
+        "file_id": 27,
+        "id": "TT2Q_06361d4f-9b72-47bf-919c-ba9df0be06ff",
+        "selected": 6584
+      },
+      {
+        "file_id": 29,
+        "id": "TT2Q_06eab3ff-f5cc-4805-b3e8-c97cc35a6c56",
+        "selected": 6696
+      },
+      {
+        "file_id": 30,
+        "id": "TT2Q_07019ecc-4ff4-46c9-b6f9-d90fe508ee1e",
+        "selected": 6545
+      },
+      {
+        "file_id": 31,
+        "id": "TT2Q_07420a7f-db36-4788-9e5a-2e033fd2cf68",
+        "selected": 6662
+      },
+      {
+        "file_id": 33,
+        "id": "TT2Q_07eef729-4161-467e-b34b-3e51f2234aee",
+        "selected": 6606
+      },
+      {
+        "file_id": 34,
+        "id": "TT2Q_080b47fc-cd69-4538-8a81-7cf8d9ef6776",
+        "selected": 6650
+      },
+      {
+        "file_id": 36,
+        "id": "TT2Q_08da5d37-5170-4c0b-bafd-18e19638ae30",
+        "selected": 6470
+      },
+      {
+        "file_id": 37,
+        "id": "TT2Q_08fa3bad-6f48-4926-b7f7-50c18add26de",
+        "selected": 6567
+      },
+      {
+        "file_id": 38,
+        "id": "TT2Q_0987d8fe-8e62-4529-9963-adb16626dc81",
+        "selected": 6566
+      },
+      {
+        "file_id": 39,
+        "id": "TT2Q_098fea5a-639f-4974-a6fa-addc1ae29f50",
+        "selected": 6457
+      },
+      {
+        "file_id": 40,
+        "id": "TT2Q_09a7ef1b-a95a-486b-b3de-c63d197dba52",
+        "selected": 6501
+      },
+      {
+        "file_id": 41,
+        "id": "TT2Q_09c9b8e0-5cc9-40c3-b3f5-22bfaba55021",
+        "selected": 6562
+      },
+      {
+        "file_id": 42,
+        "id": "TT2Q_0a0c71bc-1d7b-4725-9cfb-83956c32fc7e",
+        "selected": 6549
+      },
+      {
+        "file_id": 43,
+        "id": "TT2Q_0adf3f51-2f6b-4ceb-9c81-02957bd144a6",
+        "selected": 4544
+      },
+      {
+        "file_id": 44,
+        "id": "TT2Q_0b0fa82e-02a4-4529-a571-bfbde66c4318",
+        "selected": 6488
+      },
+      {
+        "file_id": 45,
+        "id": "TT2Q_0b93a0c1-b563-48b0-91af-10361d297985",
+        "selected": 6599
+      },
+      {
+        "file_id": 46,
+        "id": "TT2Q_0c3cb7ad-9ab7-450c-b0e1-f42f4aaee32d",
+        "selected": 6495
+      },
+      {
+        "file_id": 48,
+        "id": "TT2Q_0c4a3904-5bb8-4834-8c65-61e3b3a22ec9",
+        "selected": 6610
+      },
+      {
+        "file_id": 49,
+        "id": "TT2Q_0c5a3ca2-df1c-4cda-aa08-ba39d9f55747",
+        "selected": 6660
+      },
+      {
+        "file_id": 51,
+        "id": "TT2Q_0d235fa4-c163-4feb-b536-88d2ca5e7baf",
+        "selected": 6141
+      }
+    ],
+    "seconds": 23.700814122043084,
+    "state": "passed"
+  },
+  "batch_gate": "scan_0 (40 files) is parent of all other scan nodes",
+  "workflow_sha256": "eecb172acf2d4e23dd6f5acec6969d3f88f22f7cf8ccfcc9cfa2520c7165a8cf",
+  "production_dag_cluster": 7666128,
+  "first_scan_cluster": 7666129,
+  "maximum_active_jobs": 24
+}

@@ -1,0 +1,94 @@
+{
+  "contract_id": "grand-network-c2-20261107-v3",
+  "schema_version": 1,
+  "era": 2024,
+  "processor_schema_version": 2,
+  "processor_schema_sha256": "417966e8868f7d7e060b554fa3900d89e511c1ffc89c9cc4205dee1674277d54",
+  "source_ids": {
+    "TT2Q": 0,
+    "TTCB": 1,
+    "TTBB": 2
+  },
+  "max_jets": 10,
+  "jet_features": [
+    "log1p_pt",
+    "log1p_mass",
+    "eta",
+    "sin_phi",
+    "cos_phi",
+    "PNetB",
+    "ParTPosvsNeg",
+    "UParTB",
+    "UParTCvL",
+    "UParTCvB",
+    "ParTPositive",
+    "ParTNegative",
+    "ParTZero",
+    "Qk05",
+    "Qk10",
+    "lepton_charge_times_Qk05",
+    "lepton_charge_times_Qk10",
+    "lepton_charge_times_ParTPositiveMinusNegative"
+  ],
+  "event_features": [
+    "lepton_log1p_pt",
+    "lepton_eta",
+    "lepton_sin_phi",
+    "lepton_cos_phi",
+    "lepton_charge",
+    "lepton_is_electron",
+    "lepton_is_muon",
+    "MET_log1p_pt",
+    "MET_sin_phi",
+    "MET_cos_phi",
+    "n_selected_jets",
+    "selected_HT",
+    "n_overflow",
+    "overflow_sum_pt",
+    "overflow_max_valid_UParTB"
+  ],
+  "w_decay_classes": {
+    "unknown": -1,
+    "TT2Q": 0,
+    "TTCB": 1
+  },
+  "extra_b_classes": [
+    "0",
+    "1",
+    "2",
+    "3",
+    ">=4"
+  ],
+  "extra_b_logits": 5,
+  "extra_b_mapping": "unknown=-1; valid min(exact GenNExtraBQuarks,4)",
+  "extra_b_decision": "User reaffirmed all five bins on 2026-11-07. Empty observed classes are retained, never fabricated.",
+  "extra_b_definition": "Outgoing b/anti-b lines excluding primary top and W decay b lines; not total b quarks or b jets.",
+  "split_seed": 20261027,
+  "split_fractions": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "split_algorithm": "SHA256([seed,SHA256(sorted original LFNs in connected group)]); first 64 bits / 2**64; thresholds 0.8,0.9",
+  "normalization": "Unweighted population mean/std over valid training values, pooling real jet slots; train-only constant/zero-support scale=1. Invalid entries become zero after scaling. Binary validity channels are not standardized.",
+  "learning_weights": "abs(finalWeight) / training mean abs(finalWeight) within source x joint-sampling stratum. Strata: TTCB(any count), TT2Q+0, TT2Q+>=1, TT2Q+unknown, unknown W. Absent/zero-weight stratum scale=1 recorded explicitly.",
+  "physics_weights": "Original signed finalWeight, weight, weight_noxsec and single_weight_genweight retained. finalWeight=weight/all-input np_nominal. No source mixing or yield partition introduced.",
+  "systematic_weights": "Immutable companion C1 ROOT (path, SHA256, selected row) plus source normalization manifest, WeightMetadata, PdfMetadata and Norm. Never drop the companion manifests when exporting for physics evaluation.",
+  "assignment": "Shared full-match mask on both top branches; four distinct real jets, unordered q1/q2; partial raw labels retained in metadata.",
+  "inference_allowlist": "Only INPUTS/Jets and INPUTS/Event declared feature values, validity channels and object masks. No truth, weights or source/lineage identifiers.",
+  "prior_exposure": "Resolve both September/October legacy dataset splits and the October 13 benchmark. Keep historical three-file aggregates together. Old training membership is not binding for random initialization; prior test inspection remains flagged. The October 17 ten-file TTBB technical pilot is recorded separately with its original LFNs and entry ranges.",
+  "primary_test": "C7 primary independent-of-recorded-test-inspection subset requires split=test AND historical_test_exposure=false. Report exposed test events separately. This is not a claim of exhaustive absence of earlier human inspection.",
+  "limitations": [
+    "Bins 1 and 3 currently have no C1 support; retain five outputs, report support, do not claim measured sensitivity for absent classes.",
+    "Additional-b-jet origin categories, inclusive/dedicated source yield partition and DPS remain deferred.",
+    "C2 does not implement training. Native SPANet loads entire inputs into RAM; C3/C4 must address full-dataset loading on Oscar and independent loss masks/weights.",
+    "HDF5 virtual views require all relative shards. Verify completion hashes and shard existence before opening; a missing virtual source may otherwise return fill values.",
+    "Signed yields remain per source; source-balanced learning is not a combined physics prediction."
+  ],
+  "hdf5_format_bounds": [
+    "v110",
+    "v110"
+  ],
+  "row_order": "Preserve C1 ROOT row order, which can reflect asynchronous chunk completion. Require unique original source entries within each file, including across read chunks; never require sorted entries.",
+  "batch_gate": "First 40-file scan must pass before bulk scan nodes are released."
+}

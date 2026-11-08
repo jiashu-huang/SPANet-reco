@@ -7,6 +7,10 @@ b-tagging of those jets is applied afterwards, outside SPANet.
 
 ## Status
 
+The Grand Network's C2 dataset preparation is in
+[the C2 guide](docs/grand-network/c2-dataset.md). It consumes the completed 2024
+three-source C1 skims. The seven-jet workflow below describes the earlier model.
+
 2026-09-23
 
 - The September 8 Summer24 MC is extracted and built into training, validation,
@@ -56,6 +60,7 @@ W mass chi-square: `alpha * L_SPANet + (1 - alpha) * <chi2>`.
 | [docs/development-fixture.md](docs/development-fixture.md) | The 200-event development fixture and early checks |
 | [Grand network: C0](docs/grand-network/c0-specification.md) | 2024 joint-model contract, native SPANet first baseline, two truth labels, fresh TTBB/TTtoLNu2Q pretraining and acceptance criteria |
 | [B0: native joint SPANet](docs/grand-network/b0-native-joint.md) | First-baseline architecture, output/options fragments, dataset interface and implementation checkpoints; candidate-summary extension deferred |
+| [C2: common B0 dataset](docs/grand-network/c2-dataset.md) | Five count bins, ten-jet inputs, protected splits, masks, train-only scaling and BRUX conversion |
 
 ## Repository layout
 
