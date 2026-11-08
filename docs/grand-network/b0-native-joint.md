@@ -2,9 +2,10 @@
 
 Decision: 2026-10-28, `grand-network-v7`. B0 is the first joint-model baseline.
 The user selected SPANet's native assignment and event-classification heads.
-This records the design and configuration fragments; no model has been trained.
+This records the design and configuration fragments; no MC training run has started.
 C1, the [C2 common dataset](c2-dataset.md), and the [C3 model and control
-checks](c3-model.md) are complete. The runtime supervision adapter remains C4 work.
+checks](c3-model.md) are complete. The [C4 runtime integration](c4-training.md)
+is also complete. C5 validates training on Oscar.
 The [B0 processor profile](../../../../Calib_ChargeTagger_JH/docs/b0-input-profile.md)
 is ready at release `b0-processor-20261028-v1`; three-source pilots validate
 the observable features, zero-charge decoding, truth labels and matching.
@@ -91,14 +92,15 @@ Stage 0/1 event files omit `CLASSIFICATIONS` and disable classification loss.
 Introduce both event heads at stage 2 and transfer the encoder and assignment
 weights explicitly. This avoids inferring a one-class W head from background-only
 pretraining. Freeze the backbone and its normalization state during head warmup;
-enable joint training in stage 3. The stage transitions and sampler are C4 work.
+enable joint training in stage 3. C4 now implements these stage transitions and
+the sampler; see the runtime guide for the tested behavior.
 
 The architecture is native SPANet; satisfying our supervision contract still
 requires a small training/data adapter. In the pinned upstream code, an entire
 classification minibatch of -1 labels gives an empty mean loss, the reported
 classification accuracy includes unknown labels, and classification loss has no
-per-event weight argument. C4 must guard empty tasks, mask metrics and implement
-the specified per-task weighted reduction over the effective batch. Keep these
+per-event weight argument. The C4 adapter guards empty tasks, masks metrics and
+implements the specified per-task weighted reduction over the effective batch. Keep these
 changes separate from model architecture. This revision does not claim those
 runtime changes are implemented or tested.
 

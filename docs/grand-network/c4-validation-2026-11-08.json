@@ -1,0 +1,440 @@
+{
+  "branch": "codex/grand-network-c4",
+  "c2_checkpoint_sha256": "841ad0dde17300be5532b1f86ebe81fab1bc78b688ab2b551e7139c9dbb25dad",
+  "c2_directory": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-v3",
+  "c2_events_modified": false,
+  "checkpoint": "C4",
+  "checks": {
+    "CPU_boundary_mid_batch_and_pre_step_resume": "bitwise identical",
+    "all_rows_visited_before_pool_cycle": "passed",
+    "corrupt_checkpoints_missing_shards_and_wrong_splits_rejected": "passed",
+    "distributed_validation_matches_exported_model": "passed",
+    "effective_batch_loss_and_gradients": "passed",
+    "frozen_backbone_and_normalization": "passed",
+    "global_distributed_weighted_reduction": "passed",
+    "globally_unused_parameters_preserved": "passed",
+    "independent_classification_masks": "passed",
+    "masked_per_source_validation_metrics": "passed",
+    "native_W_symmetry_factor": "passed",
+    "observable_only_checkpoint_inference": "passed",
+    "paired_control_initialization": "passed",
+    "rank_local_buffers_restored": "passed",
+    "source_and_truth_sampling_quotas": "passed",
+    "strict_stage_transfer_and_fresh_optimizer": "passed",
+    "two_rank_CPU_resume": "bitwise identical",
+    "zero_weight_and_empty_task_guards": "passed"
+  },
+  "class_counts": {
+    "EVENT/extra_b_bin": 5,
+    "EVENT/w_decay": 2
+  },
+  "contract": "grand-network-c4-20261108-v1",
+  "environment": {
+    "cpu_torch_threads": 1,
+    "dependency_locks": "Inherited unchanged from C3",
+    "python": "/isilon/export/home/jhuan166/Vcb/environments/grand-network-c3-20261108/bin/python",
+    "runtime": {
+      "packages": {
+        "PyYAML": "6.0.3",
+        "h5py": "3.13.0",
+        "numba": "0.59.1",
+        "numpy": "1.26.4",
+        "pytorch-lightning": "2.4.0",
+        "rich": "13.9.4",
+        "spanet": "2.2.0",
+        "torch": "2.3.1"
+      },
+      "python": "3.11.9",
+      "torch_cuda_build": "12.1"
+    }
+  },
+  "evidence": {
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-development/final-bridge.log": "1750c43126edf87d77de39fb232c2bd73c9a881e706f7debacb688f132d51d1a",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-development/final-model-training-tests.log": "0e7b79d315820cebdc53097a1df2ea5286f945cb9c89e19200ccc349f8f10e64",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-development/final-model-training-tests.xml": "50e962e11549ccd4ed5ebce8844d770212f01a6a5701d650b5a00dff63b7665d",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-development/final_bridge.py": "239912ea2f1914a3c1b4a4d06e66a3a2c2b084d10bc6b1cdbbf8566befeac663",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-development/index.log": "fba7fd2c420755c698258859d0b7871d58b0d3a8a293e96cfe7d60e8deb95094",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-development/integration.log": "a9d2a9603a33b7df2cf4666d633a6f1ad88e1e257ed3a40226373a660d2a586e",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-development/repository-tests.log": "9e06d1b747d4d0f047ccad0970881cdff1486b7da4d2b998cc73b56dd31606e1",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-development/repository-tests.xml": "9e11f0ef6967d5e5bce94c92f5dfd17b87b91bb015f252ac205064047d837eab",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-development/synthetic-distributed-fixture/SYNTHETIC_ONLY.txt": "0a414395ef706ba3081c36d35fcd7616ecbee5f4626ff267ff8d7e22c246f091",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-development/synthetic-distributed-fixture/distributed-checkpoint/manifest.json": "ab20cbfe3018743a752f5e12f150680d50ebaf14cc79efd64555adecc0623494",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-development/synthetic-distributed-fixture/distributed-checkpoint/rank-0000.pt": "9cd7ebbf878dc16d428b525bb71059045d0e74171c10756b8cb7858c56150ce5",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-development/synthetic-distributed-fixture/distributed-checkpoint/rank-0001.pt": "933d8a26ebf4ba31dce32bae119d02f124dab72e9c2b246d7d364de31c37a9ed",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-development/synthetic-distributed-fixture/distributed-checkpoint/specification.json": "54597078239a7339cc019794cf33253f76a7d21e7b2a25b903f1b683343b93db",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-development/synthetic-distributed-fixture/rank-0.json": "3c3207d5e2f11bd7dc2384edd20575a5d680c4edcbcb466156f23bb65733324a",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-development/synthetic-distributed-fixture/rank-1.json": "9babb9260c3659c9ead69291ce3c0b1c66c9a952c9dc9c1be98a2708b37d08aa",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-index-20261108-v1/definition.json": "41a942ba22fcc79b9e5dd10a93e7631d58c038ed087b705d3b175aa2fd6f66b1",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-index-20261108-v1/index.json": "35cc36a8aa09d9d70449b56d5c92cbaf07f6ddfeec05c2f6c136a119ff988a98",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-validation-20261108-v1/validation.json": "65557659ad7df2f8d74da46e26075eb9d2b5b3ae9c8edbd9d15223723d094625",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-validation-20261108-v2/validation.json": "4d29d7eec7c736f78c3f2b7b0736fb26a3b44fbae5f67241fdcc4f1c823cff53"
+  },
+  "extra_b_classes": [
+    "0",
+    "1",
+    "2",
+    "3",
+    ">=4"
+  ],
+  "full_audit_evidence": {
+    "path": "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-validation-20261108-v1/validation.json",
+    "sha256": "65557659ad7df2f8d74da46e26075eb9d2b5b3ae9c8edbd9d15223723d094625",
+    "unchanged_dependencies": {
+      "scripts/check_c4_training.py": "b1b00c7f40b3554b9dbbeae8483ad9e2e2ac66e6eca8a79827a167805cd307aa",
+      "src/spanet_reco/training/data.py": "893db08176885d746293da96ae4dfecae287c00d459c8c3d9608e5fa23fbc32d"
+    },
+    "unchanged_physical_identities_verified": 314
+  },
+  "full_index_audit": {
+    "all_column_readback_rows": 942,
+    "matched_rows": 29575055,
+    "reader": {
+      "array_bytes": 14087664,
+      "blocks_cached": 4,
+      "max_rows_per_read": 4096,
+      "physical_blocks_read": 942,
+      "rare_cache_hits": 0,
+      "rare_rows_cached": 173
+    },
+    "row_references_checked": 104568278,
+    "selected_rows": 74993223,
+    "shards": 314,
+    "state": "passed",
+    "test_rows_read": 0,
+    "validation_model_scores_examined": false
+  },
+  "gpu_execution_tested": false,
+  "implementation_commit": "484a2543ff4b7efa42b148b355c55747ae37ca6f",
+  "index": {
+    "directory": "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-index-20261108-v1",
+    "file_sha256": "35cc36a8aa09d9d70449b56d5c92cbaf07f6ddfeec05c2f6c136a119ff988a98",
+    "index_hash": "88f3bacf2a2b59d9b1d44f77b738d8a85750b68936d9d32ee23112c8eced0dc9",
+    "physical_bytes_sha256_checked": 51790427799,
+    "physical_shards": 314,
+    "pools": {
+      "train/matched/TT2Q": {
+        "blocks": 14475,
+        "events": 23537776
+      },
+      "train/matched/TTBB": {
+        "blocks": 1604,
+        "events": 2262985
+      },
+      "train/matched/TTCB": {
+        "blocks": 576,
+        "events": 842700
+      },
+      "train/stratum0": {
+        "blocks": 576,
+        "events": 2340982
+      },
+      "train/stratum1": {
+        "blocks": 14475,
+        "events": 54483098
+      },
+      "train/stratum2": {
+        "blocks": 16078,
+        "events": 10729128
+      },
+      "train/stratum3": {
+        "blocks": 2806,
+        "events": 3250
+      },
+      "validation/matched/TT2Q": {
+        "blocks": 1586,
+        "events": 2579764
+      },
+      "validation/matched/TTBB": {
+        "blocks": 184,
+        "events": 260122
+      },
+      "validation/matched/TTCB": {
+        "blocks": 64,
+        "events": 91708
+      },
+      "validation/stratum0": {
+        "blocks": 64,
+        "events": 254474
+      },
+      "validation/stratum1": {
+        "blocks": 1586,
+        "events": 5972221
+      },
+      "validation/stratum2": {
+        "blocks": 1770,
+        "events": 1209725
+      },
+      "validation/stratum3": {
+        "blocks": 306,
+        "events": 345
+      }
+    },
+    "raw_row_index_bytes": 418273112,
+    "source_ids": {
+      "TT2Q": 0,
+      "TTBB": 2,
+      "TTCB": 1
+    },
+    "test_indexed": false
+  },
+  "limitations": [
+    "CUDA/AMP/NCCL execution, GPU restart and resource validation remain C5 on Oscar.",
+    "Native BatchNorm and dropout depend on local microbatch/world size. Loss reduction is global; changing microbatch is not claimed to preserve the entire training trajectory.",
+    "Unknown-count background has 3250 training events and cycles about every 26 default batches; its proposed quota and cold/cached I/O need review in C5.",
+    "The sampler uses a block shuffle, not a uniform permutation over the entire event pool.",
+    "Runtime validation metrics use nonnegative C2 learning weights and remain separated by source. Signed yields, physical background overlap/stitching and physics model selection are later work.",
+    "Extra-b bins 1 and 3 remain in the vocabulary without real C2 support. Synthetic regression cases do not create MC support.",
+    "Retained optimizer checkpoints use synthetic fixtures only and are not physics-trained weights."
+  ],
+  "mc_bridge": {
+    "reader": {
+      "array_bytes": 17901176,
+      "blocks_cached": 4,
+      "max_rows_per_read": 4096,
+      "physical_blocks_read": 122,
+      "rare_cache_hits": 128,
+      "rare_rows_cached": 130
+    },
+    "stages": {
+      "0": {
+        "count_bin_counts": {
+          "-1": 0,
+          "0": 242,
+          "1": 0,
+          "2": 261,
+          "3": 0,
+          "4": 9
+        },
+        "eligible_counts": {
+          "EVENT/extra_b_bin": 512,
+          "EVENT/w_decay": 512,
+          "had_top": 512,
+          "lep_top": 512
+        },
+        "forward_backward_events": 64,
+        "mode": "reconstruction_only",
+        "model_in_evaluation_mode": true,
+        "optimizer_updates": 0,
+        "read_seconds": 1.0953640210209414,
+        "sampled_events": 512,
+        "software_probe_loss": 2.4085585324990797,
+        "source_counts": [
+          256,
+          0,
+          256
+        ],
+        "state": "passed",
+        "stratum_counts": [
+          0,
+          242,
+          270,
+          0,
+          0
+        ]
+      },
+      "1": {
+        "count_bin_counts": {
+          "-1": 0,
+          "0": 322,
+          "1": 0,
+          "2": 182,
+          "3": 0,
+          "4": 8
+        },
+        "eligible_counts": {
+          "EVENT/extra_b_bin": 512,
+          "EVENT/w_decay": 512,
+          "had_top": 512,
+          "lep_top": 512
+        },
+        "forward_backward_events": 64,
+        "mode": "reconstruction_only",
+        "model_in_evaluation_mode": true,
+        "optimizer_updates": 0,
+        "read_seconds": 0.5646515960106626,
+        "sampled_events": 512,
+        "software_probe_loss": 2.4116287791339595,
+        "source_counts": [
+          171,
+          171,
+          170
+        ],
+        "state": "passed",
+        "stratum_counts": [
+          171,
+          163,
+          178,
+          0,
+          0
+        ]
+      },
+      "2": {
+        "count_bin_counts": {
+          "-1": 128,
+          "0": 247,
+          "1": 0,
+          "2": 130,
+          "3": 0,
+          "4": 7
+        },
+        "eligible_counts": {
+          "EVENT/extra_b_bin": 384,
+          "EVENT/w_decay": 512,
+          "had_top": 178,
+          "lep_top": 178
+        },
+        "forward_backward_events": 64,
+        "mode": "frozen_classifier",
+        "model_in_evaluation_mode": true,
+        "optimizer_updates": 0,
+        "read_seconds": 85.40278348198626,
+        "sampled_events": 512,
+        "software_probe_loss": 1.1270646393597659,
+        "source_counts": [
+          358,
+          128,
+          26
+        ],
+        "state": "passed",
+        "stratum_counts": [
+          128,
+          128,
+          128,
+          128,
+          0
+        ]
+      },
+      "3": {
+        "accumulated_gradient_max_abs_error": 1.4901161193847656e-08,
+        "accumulated_loss_abs_error": 0.0,
+        "count_bin_counts": {
+          "-1": 128,
+          "0": 247,
+          "1": 0,
+          "2": 130,
+          "3": 0,
+          "4": 7
+        },
+        "eligible_counts": {
+          "EVENT/extra_b_bin": 384,
+          "EVENT/w_decay": 512,
+          "had_top": 178,
+          "lep_top": 178
+        },
+        "forward_backward_events": 64,
+        "mode": "joint",
+        "model_in_evaluation_mode": true,
+        "optimizer_updates": 0,
+        "read_seconds": 2.513046009989921,
+        "sampled_events": 512,
+        "software_probe_loss": 1.767369075731383,
+        "source_counts": [
+          358,
+          128,
+          26
+        ],
+        "state": "passed",
+        "stratum_counts": [
+          128,
+          128,
+          128,
+          128,
+          0
+        ]
+      }
+    }
+  },
+  "mc_optimizer_updates": 0,
+  "mc_training_started": false,
+  "native_model_code_changes": false,
+  "next_checkpoint": "C5: bounded end-to-end training pilot on Oscar, GPU/AMP and restart checks, tiny-set overfit, I/O/memory/time measurements and pilot selection-policy review.",
+  "observed_utc": "2026-11-08T23:40:26.901868+00:00",
+  "real_validation_test_model_scores_examined": false,
+  "resources": {
+    "cached_probe_read_seconds": 2.0454005019855686,
+    "final_bridge_process_peak_rss_bytes": 968855552,
+    "first_probe_read_seconds": 85.95719539496349,
+    "original_full_audit_process_peak_rss_bytes": 960184320,
+    "scope": "BRUX CPU software checks. I/O probes do not estimate Oscar training throughput or GPU memory."
+  },
+  "state": "complete",
+  "synthetic_checkpoint": {
+    "checkpoint_hash": "84fac569c12635799ae5a3ab7155bea6f372406475bb1e4c868c4be136327ebf",
+    "directory": "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108/outputs/c4-development/synthetic-distributed-fixture/distributed-checkpoint",
+    "purpose": "synthetic two-rank C4 regression",
+    "ranks": [
+      {
+        "data": "synthetic only",
+        "empty_local_tasks": "passed",
+        "global_loss_gradient_oracle": "passed",
+        "gradient_reduction": "sum",
+        "mid_accumulation_resume": "bitwise identical",
+        "native_parameters_synchronized": "passed",
+        "rank": 0,
+        "rank_local_training_buffers_restored": "passed",
+        "state": "passed",
+        "validation_matches_rank_zero_inference": "passed",
+        "world_size": 2
+      },
+      {
+        "data": "synthetic only",
+        "empty_local_tasks": "passed",
+        "global_loss_gradient_oracle": "passed",
+        "gradient_reduction": "sum",
+        "mid_accumulation_resume": "bitwise identical",
+        "native_parameters_synchronized": "passed",
+        "rank": 1,
+        "rank_local_training_buffers_restored": "passed",
+        "state": "passed",
+        "validation_matches_rank_zero_inference": "passed",
+        "world_size": 2
+      }
+    ],
+    "runtime_source_sha256": "a7e7513d12c1999545b1a5d22ef39b1db9941d68b4e0351f57776c71d32b4367",
+    "world_size": 2
+  },
+  "synthetic_optimizer_tests_run": true,
+  "test_rows_read": 0,
+  "tests": {
+    "git_diff_check": "passed",
+    "native_model_and_training": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 54
+    },
+    "new_c4_tests": 35,
+    "repository": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 7,
+      "tests": 115
+    },
+    "ruff_check": "passed",
+    "ruff_format": "51 files passed",
+    "skip_notes": "Six Torch-dependent modules skipped in the data-builder environment passed in the native environment; the optional legacy mass-loss check was not run.",
+    "unique_tests_passed": 162
+  },
+  "training_jobs_submitted": false,
+  "upstream_commit": "46c68051fbc6178b932b8eec562c792886769511",
+  "validated_code_files": {
+    "configs/grand-network/c4-training.json": "93830853fc0bf699614b8877a8c1cfbad9ef1f3b2a5eafe4c7cc64ceea6bf7c8",
+    "scripts/check_c4_training.py": "b1b00c7f40b3554b9dbbeae8483ad9e2e2ac66e6eca8a79827a167805cd307aa",
+    "src/spanet_reco/training/__init__.py": "b4920a602738b3e5f3350c1aeff455da467762db3395652acf86538fc4f6186c",
+    "src/spanet_reco/training/__main__.py": "26558640eca8ea8a9a9ec47fad315aaa48784ebf56f54663939dfb7158e7799a",
+    "src/spanet_reco/training/checkpoint.py": "658f475b8b831597d268a5dd157cfde2f52c6dc3bd01b9d18832019672eb2330",
+    "src/spanet_reco/training/data.py": "893db08176885d746293da96ae4dfecae287c00d459c8c3d9608e5fa23fbc32d",
+    "src/spanet_reco/training/engine.py": "c8766f0570b188a5f3d7aa4981dc79f93a5cf7b4630a89432e678c30ccf59429",
+    "src/spanet_reco/training/evaluation.py": "f7501e9c5972db3223ff07d26ed9ec96148a3d5d0f07dfbf16f2fed8c5669717",
+    "src/spanet_reco/training/objectives.py": "cb72ffd135f2bbe95405d9819b98bf921adeccff67f861334ad82e61f110bd65",
+    "src/spanet_reco/training/sampling.py": "56be665da0a0af932c121594dc27a0b6afe79393abd44a6ae1dd6b6edeaef5ba",
+    "tests/c4_distributed_worker.py": "f47a0cee92f05b5897b7e817627d65a59c5c50e4d41a043b489906b56e4864a5",
+    "tests/conftest.py": "48b3f9a6e3c52f72c2ffd38f0b58473a8e4cda15690d4cad2e14ea20b3a8ff9f",
+    "tests/test_c4_data.py": "4c4d7679d7b9f8f242a9647b10cad316885d4c8244de1af55e76617aa6bcaba4",
+    "tests/test_c4_distributed.py": "37089137abc151c1a290abcc2f2ddf5e3f32ea74cec9ae2157646585768295d4",
+    "tests/test_c4_engine.py": "ea9791f6b25abe6b706eb2fb748ea56dead775cf74aaa8c4739df18090f2bcc8",
+    "tests/test_c4_evaluation.py": "44139a9a8a16743aafeba6ade820fe8e0b1a7c1e20dd26cffdb565ccc6a7ba81",
+    "tests/test_c4_objectives.py": "12f0ff7c7dd347526c32f13ee775ae0b254dc58b6a7a42677a041ef98bef5cb9"
+  },
+  "worktree": "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c4-20261108"
+}

@@ -6,8 +6,8 @@ Development and conversion run on BRUX; training remains on Oscar.
 
 **C2 is complete for the November 7 production.** Full coverage and integrity,
 independent C1 readback, and native SPANet loading passed. The subsequent
-[C3 model checks](c3-model.md) are also complete; C4 integration is next.
-No training has started.
+[C3 model checks](c3-model.md) and [C4 integration](c4-training.md) are also
+complete. The C5 Oscar pilot is next; no MC training has started.
 
 The [C2 contract](../../configs/grand-network/c2-dataset.json) supplements the
 [C0 design](c0-specification.md). It uses the completed November 4 C1 campaign,
@@ -234,10 +234,10 @@ and opens the virtual views. Completion evidence is not a substitute for this
 check after moving data.
 
 The pinned upstream SPANet loader materializes entire input arrays in memory.
-C3 now constructs models without loading event data. C4 must provide a suitable
-training loader or bounded training views for Oscar; a virtual HDF5 view alone
-does not solve that memory requirement. C4 also implements the agreed independent
-loss masks and per-task learning weights.
+C3 constructs models without loading event data. C4 now reads physical shards
+through a bounded block cache and disk-backed sampling index; it avoids the
+upstream full-array loader. C4 also implements the agreed independent loss masks
+and per-task learning weights. GPU and I/O validation on Oscar remain C5 work.
 Reconstruction-only stages omit classification heads. Joint stages require two
 W classes and five extra-quark classes, even when some classes lack support.
 
