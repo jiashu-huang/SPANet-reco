@@ -1,0 +1,769 @@
+{
+  "branch": "codex/grand-network-c3",
+  "c2_checkpoint_sha256": "841ad0dde17300be5532b1f86ebe81fab1bc78b688ab2b551e7139c9dbb25dad",
+  "c2_directory": "/isilon/export/home/jhuan166/Vcb/SPANet-reco/data/datasets/c2-b0-20261107-v3",
+  "checkpoint": "C3",
+  "checks": {
+    "artifacts_and_rejections": {
+      "artifacts": {
+        "classifier_only": {
+          "evidence": {
+            "c2": {
+              "b0_options_sha256": "8beef6051b163a6699444209c9c9eebd742174e09888be7352e7e7c7de6fc0e8",
+              "c2_checkpoint_sha256": "841ad0dde17300be5532b1f86ebe81fab1bc78b688ab2b551e7139c9dbb25dad",
+              "completion.json": "c24f9d69c0906b58f823fddefcc5cd18cdfa125650dacdfc3366695fc9682a13",
+              "event-joint.yaml": "4e032ca4e5ea56c4150fb11e3753aaf25ac0fb8dc591d70ab84a08dcd3f34137",
+              "manifest.json": "bb1774d343b8c1100a5bbfb724ac0670558eed8004d52f9f8d13f6284686d0d4",
+              "normalization.json": "ad2d94cf49c9849a33c58744b0cbc8b8b344f5e92228954fc691a4454739eedf"
+            },
+            "checker_sha256": "a3086b20a54b33335183788d1377b0b08c1cd93a2a6092d328f2ce5f425077b8",
+            "specification_sha256": "69cb5cb3dd0ba78a414a5640db95326fdf55503ff73e31dc4646fc7b86d0f2f0"
+          },
+          "files": {
+            "specification.json": "69cb5cb3dd0ba78a414a5640db95326fdf55503ff73e31dc4646fc7b86d0f2f0",
+            "weights.pt": "5bdd253e5153c50b207fa301c65bd24944b4fe20ede878449e1a8584942ebfc8"
+          },
+          "format": "grand-network-model-artifact-v1",
+          "mode": "classifier_only",
+          "model_hash": "95f9d12de22522e361c37baf697d5bce9fe651e77db451834d6f2e7abdc3e310",
+          "optimizer_updates": 0,
+          "runtime": {
+            "packages": {
+              "PyYAML": "6.0.3",
+              "h5py": "3.13.0",
+              "numba": "0.59.1",
+              "numpy": "1.26.4",
+              "pytorch-lightning": "2.4.0",
+              "rich": "13.9.4",
+              "spanet": "2.2.0",
+              "torch": "2.3.1"
+            },
+            "python": "3.11.9",
+            "torch_cuda_build": "12.1"
+          },
+          "seed": 101,
+          "stage": "untrained_C3_smoke",
+          "training_resume_supported": false,
+          "upstream_commit": "46c68051fbc6178b932b8eec562c792886769511"
+        },
+        "frozen_classifier": {
+          "evidence": {
+            "c2": {
+              "b0_options_sha256": "8beef6051b163a6699444209c9c9eebd742174e09888be7352e7e7c7de6fc0e8",
+              "c2_checkpoint_sha256": "841ad0dde17300be5532b1f86ebe81fab1bc78b688ab2b551e7139c9dbb25dad",
+              "completion.json": "c24f9d69c0906b58f823fddefcc5cd18cdfa125650dacdfc3366695fc9682a13",
+              "event-joint.yaml": "4e032ca4e5ea56c4150fb11e3753aaf25ac0fb8dc591d70ab84a08dcd3f34137",
+              "manifest.json": "bb1774d343b8c1100a5bbfb724ac0670558eed8004d52f9f8d13f6284686d0d4",
+              "normalization.json": "ad2d94cf49c9849a33c58744b0cbc8b8b344f5e92228954fc691a4454739eedf"
+            },
+            "checker_sha256": "a3086b20a54b33335183788d1377b0b08c1cd93a2a6092d328f2ce5f425077b8",
+            "specification_sha256": "69cb5cb3dd0ba78a414a5640db95326fdf55503ff73e31dc4646fc7b86d0f2f0"
+          },
+          "files": {
+            "specification.json": "69cb5cb3dd0ba78a414a5640db95326fdf55503ff73e31dc4646fc7b86d0f2f0",
+            "weights.pt": "5bdd253e5153c50b207fa301c65bd24944b4fe20ede878449e1a8584942ebfc8"
+          },
+          "format": "grand-network-model-artifact-v1",
+          "mode": "frozen_classifier",
+          "model_hash": "c28feccb95e19b1af3f5f631a6516a1c1ac65d43a261f51978faa95906b6c3dc",
+          "optimizer_updates": 0,
+          "runtime": {
+            "packages": {
+              "PyYAML": "6.0.3",
+              "h5py": "3.13.0",
+              "numba": "0.59.1",
+              "numpy": "1.26.4",
+              "pytorch-lightning": "2.4.0",
+              "rich": "13.9.4",
+              "spanet": "2.2.0",
+              "torch": "2.3.1"
+            },
+            "python": "3.11.9",
+            "torch_cuda_build": "12.1"
+          },
+          "seed": 101,
+          "stage": "untrained_C3_smoke",
+          "training_resume_supported": false,
+          "upstream_commit": "46c68051fbc6178b932b8eec562c792886769511"
+        },
+        "joint": {
+          "evidence": {
+            "c2": {
+              "b0_options_sha256": "8beef6051b163a6699444209c9c9eebd742174e09888be7352e7e7c7de6fc0e8",
+              "c2_checkpoint_sha256": "841ad0dde17300be5532b1f86ebe81fab1bc78b688ab2b551e7139c9dbb25dad",
+              "completion.json": "c24f9d69c0906b58f823fddefcc5cd18cdfa125650dacdfc3366695fc9682a13",
+              "event-joint.yaml": "4e032ca4e5ea56c4150fb11e3753aaf25ac0fb8dc591d70ab84a08dcd3f34137",
+              "manifest.json": "bb1774d343b8c1100a5bbfb724ac0670558eed8004d52f9f8d13f6284686d0d4",
+              "normalization.json": "ad2d94cf49c9849a33c58744b0cbc8b8b344f5e92228954fc691a4454739eedf"
+            },
+            "checker_sha256": "a3086b20a54b33335183788d1377b0b08c1cd93a2a6092d328f2ce5f425077b8",
+            "specification_sha256": "69cb5cb3dd0ba78a414a5640db95326fdf55503ff73e31dc4646fc7b86d0f2f0"
+          },
+          "files": {
+            "specification.json": "69cb5cb3dd0ba78a414a5640db95326fdf55503ff73e31dc4646fc7b86d0f2f0",
+            "weights.pt": "5bdd253e5153c50b207fa301c65bd24944b4fe20ede878449e1a8584942ebfc8"
+          },
+          "format": "grand-network-model-artifact-v1",
+          "mode": "joint",
+          "model_hash": "0a330687a11cdae28661618465d876166399f6c082df61f5e375aec416ccd32e",
+          "optimizer_updates": 0,
+          "runtime": {
+            "packages": {
+              "PyYAML": "6.0.3",
+              "h5py": "3.13.0",
+              "numba": "0.59.1",
+              "numpy": "1.26.4",
+              "pytorch-lightning": "2.4.0",
+              "rich": "13.9.4",
+              "spanet": "2.2.0",
+              "torch": "2.3.1"
+            },
+            "python": "3.11.9",
+            "torch_cuda_build": "12.1"
+          },
+          "seed": 101,
+          "stage": "untrained_C3_smoke",
+          "training_resume_supported": false,
+          "upstream_commit": "46c68051fbc6178b932b8eec562c792886769511"
+        },
+        "reconstruction_only": {
+          "evidence": {
+            "c2": {
+              "b0_options_sha256": "8beef6051b163a6699444209c9c9eebd742174e09888be7352e7e7c7de6fc0e8",
+              "c2_checkpoint_sha256": "841ad0dde17300be5532b1f86ebe81fab1bc78b688ab2b551e7139c9dbb25dad",
+              "completion.json": "c24f9d69c0906b58f823fddefcc5cd18cdfa125650dacdfc3366695fc9682a13",
+              "event-joint.yaml": "4e032ca4e5ea56c4150fb11e3753aaf25ac0fb8dc591d70ab84a08dcd3f34137",
+              "manifest.json": "bb1774d343b8c1100a5bbfb724ac0670558eed8004d52f9f8d13f6284686d0d4",
+              "normalization.json": "ad2d94cf49c9849a33c58744b0cbc8b8b344f5e92228954fc691a4454739eedf"
+            },
+            "checker_sha256": "a3086b20a54b33335183788d1377b0b08c1cd93a2a6092d328f2ce5f425077b8",
+            "specification_sha256": "69cb5cb3dd0ba78a414a5640db95326fdf55503ff73e31dc4646fc7b86d0f2f0"
+          },
+          "files": {
+            "specification.json": "69cb5cb3dd0ba78a414a5640db95326fdf55503ff73e31dc4646fc7b86d0f2f0",
+            "weights.pt": "b085c7ba25d2b93938f8c65c7f5cd20fed1add76ee717ca4976401c2edb8ca7f"
+          },
+          "format": "grand-network-model-artifact-v1",
+          "mode": "reconstruction_only",
+          "model_hash": "4374d18fc95ab19b29eed3a1d528de5fd8b1ed16313da8b3543dc69af1c84907",
+          "optimizer_updates": 0,
+          "runtime": {
+            "packages": {
+              "PyYAML": "6.0.3",
+              "h5py": "3.13.0",
+              "numba": "0.59.1",
+              "numpy": "1.26.4",
+              "pytorch-lightning": "2.4.0",
+              "rich": "13.9.4",
+              "spanet": "2.2.0",
+              "torch": "2.3.1"
+            },
+            "python": "3.11.9",
+            "torch_cuda_build": "12.1"
+          },
+          "seed": 101,
+          "stage": "untrained_C3_smoke",
+          "training_resume_supported": false,
+          "upstream_commit": "46c68051fbc6178b932b8eec562c792886769511"
+        }
+      },
+      "no_event_file_on_construct_reload_infer": true,
+      "seeds": {
+        "101": "f68f170bd478af48ceea1671867ecfecb6ce3b2f54c88332faa32a65022e6099",
+        "202": "f3cf703286a6e6530372d92ad6c87199e45c5f057eb38edecc842a4a668ce0b1",
+        "303": "ba511358fb2953ff8521e28e9f8dfd6ae259da0bc6956c1a67a85e5ffbdbdfe8"
+      },
+      "truth_metadata_invalid_inputs_wrong_vocabulary_corruption_rejected": true
+    },
+    "controls_and_gradients": {
+      "classifier_only": {
+        "gradient_absolute_sums": {
+          "branches": 0,
+          "embedding": 75.63570313958917,
+          "encoder": 349.9959594840184,
+          "heads": 211.20233529852703
+        },
+        "parameters": {
+          "all": {
+            "total": 1741085,
+            "trainable": 560023
+          },
+          "assignment_branches_including_unused_detectors": {
+            "total": 1180930,
+            "trainable": 0
+          },
+          "embedding": {
+            "total": 143828,
+            "trainable": 143696
+          },
+          "event_heads": {
+            "total": 166855,
+            "trainable": 166855
+          },
+          "shared_encoder": {
+            "total": 249472,
+            "trainable": 249472
+          }
+        }
+      },
+      "frozen_classifier": {
+        "gradient_absolute_sums": {
+          "branches": 0,
+          "embedding": 0,
+          "encoder": 0,
+          "heads": 247.24897553678602
+        },
+        "parameters": {
+          "all": {
+            "total": 1741085,
+            "trainable": 166855
+          },
+          "assignment_branches_including_unused_detectors": {
+            "total": 1180930,
+            "trainable": 0
+          },
+          "embedding": {
+            "total": 143828,
+            "trainable": 0
+          },
+          "event_heads": {
+            "total": 166855,
+            "trainable": 166855
+          },
+          "shared_encoder": {
+            "total": 249472,
+            "trainable": 0
+          }
+        }
+      },
+      "joint": {
+        "gradient_absolute_sums": {
+          "branches": 19.619910170759145,
+          "embedding": 80.09023039287422,
+          "encoder": 379.7998143527657,
+          "heads": 197.83989812107757
+        },
+        "parameters": {
+          "all": {
+            "total": 1741085,
+            "trainable": 1574423
+          },
+          "assignment_branches_including_unused_detectors": {
+            "total": 1180930,
+            "trainable": 1014400
+          },
+          "embedding": {
+            "total": 143828,
+            "trainable": 143696
+          },
+          "event_heads": {
+            "total": 166855,
+            "trainable": 166855
+          },
+          "shared_encoder": {
+            "total": 249472,
+            "trainable": 249472
+          }
+        }
+      },
+      "joint_assignment_gradient_route": {
+        "branches": 20.12312197634775,
+        "embedding": 8.099154568344602,
+        "encoder": 5.912211808201391,
+        "heads": 0
+      },
+      "joint_classification_gradient_route": {
+        "branches": 0,
+        "embedding": 75.90845107368659,
+        "encoder": 385.0864075990394,
+        "heads": 227.37449959106743
+      },
+      "reconstruction_only": {
+        "gradient_absolute_sums": {
+          "branches": 18.9278439235279,
+          "embedding": 8.08177537665506,
+          "encoder": 5.796349957003258,
+          "heads": 0
+        },
+        "parameters": {
+          "all": {
+            "total": 1574230,
+            "trainable": 1407568
+          },
+          "assignment_branches_including_unused_detectors": {
+            "total": 1180930,
+            "trainable": 1014400
+          },
+          "embedding": {
+            "total": 143828,
+            "trainable": 143696
+          },
+          "event_heads": {
+            "total": 0,
+            "trainable": 0
+          },
+          "shared_encoder": {
+            "total": 249472,
+            "trainable": 249472
+          }
+        }
+      }
+    },
+    "greedy_tie_audit_regression": {
+      "exact_tie_accepted": true,
+      "non_tied_submaximum_rejected": true
+    },
+    "invariance": {
+      "all_distinct_real_jet_candidates_allowed": true,
+      "hard_decode_changed_rows": {
+        "had_top": 30,
+        "lep_top": 0
+      },
+      "hard_decode_log_score_tie_tolerance": 2e-06,
+      "hard_decode_max_greedy_log_score_deficit": 0.0,
+      "hard_decode_remapping": "passed up to native float32 score ties",
+      "invalid_assignment_mass": 0,
+      "padding_max_errors": {
+        "EVENT/extra_b_bin": 0.0,
+        "EVENT/w_decay": 0.0,
+        "had_top": 0.0,
+        "lep_top": 0.0
+      },
+      "permutation_max_errors": {
+        "EVENT/extra_b_bin": 1.1920928955078125e-07,
+        "EVENT/w_decay": 8.195638656616211e-08,
+        "had_top": 1.1175870895385742e-08,
+        "lep_top": 5.960464477539063e-08
+      },
+      "probability_sums": "passed",
+      "single_event_padding_removed": 4,
+      "w_symmetry_max_error": 0.0
+    },
+    "native_parity": {
+      "maximum_errors": {
+        "EVENT/extra_b_bin": 0.0,
+        "EVENT/w_decay": 0.0,
+        "had_top": 0.0,
+        "lep_top": 0.0
+      },
+      "native_hard_decoder_parity": "passed",
+      "state_tensors_identical": 747
+    }
+  },
+  "configuration_sha256": {
+    "configs/grand-network/b0-native-joint.options.json": "8beef6051b163a6699444209c9c9eebd742174e09888be7352e7e7c7de6fc0e8",
+    "configs/grand-network/c3-environment.conda.lock": "ad0c13fc510279015441f88c5ad7fc5785e4c1819a7cfe8d4f38b4e0a05996b7",
+    "configs/grand-network/c3-environment.pip.txt": "d7c7a0e645b6f77a37675cf2faa8577b15c794718b00e9476d089e499f9bcfbc",
+    "configs/grand-network/c3-model.json": "7924115580e0bfc021a3166c2764805710a754b155dba284e6ec8f4f110d0b7d"
+  },
+  "contract": "grand-network-c3-20261108-v1",
+  "environment": {
+    "additional_native_source_package": "SPANet 2.2.0 at pinned commit",
+    "conda_packages": 310,
+    "executable": "/isilon/export/home/jhuan166/Vcb/environments/grand-network-c3-20261108/bin/python",
+    "gpu_execution_tested": false,
+    "hdf5": "1.14.3",
+    "native_source": "/isilon/export/home/jhuan166/Vcb/external/SPANet-c3-46c6805",
+    "original_environment_rich_version_after_setup": "15.0.0",
+    "packages": {
+      "PyYAML": "6.0.3",
+      "h5py": "3.13.0",
+      "numba": "0.59.1",
+      "numpy": "1.26.4",
+      "pytest": "8.4.2",
+      "pytorch-lightning": "2.4.0",
+      "rich": "13.9.4",
+      "spanet": "2.2.0",
+      "torch": "2.3.1"
+    },
+    "pip_check": "passed",
+    "pip_package_pins": 10,
+    "prefix": "/isilon/export/home/jhuan166/Vcb/environments/grand-network-c3-20261108",
+    "python": "3.11.9",
+    "setup_history": "Initial full-copy attempt stopped; standard package-link clone completed; stopped incomplete prefix removed.",
+    "state": "validated_dependencies",
+    "torch_cuda_build": "12.1",
+    "user_site_disabled_for_final_checks": true
+  },
+  "evidence": {
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-development/repository-tests.log": "67b503b8480b3697f01f0902354d67aaa2ee6163604a5707ae0c7f322de4a829",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-environment/clone-linked.log": "e2f970850268e641fab7490e613017a6629499fd23f1512a999faaefa428ff8f",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-environment/copy-attempt.json": "a2e36d8134a796d68d225825dd8615255c77e2f90e3e02656fe8829864a2b376",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-environment/install.log": "1d2648122ee2f705c89752aad95e9c51913929eaa9d9552f40c64fd592c05e78",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-environment/integration.log": "fc38df25a6e20fa72e885822e929ac7ca71e447b25a1c081e88a245ad31e8070",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-environment/model-tests.log": "e29db9e7217b9656c1d57967ebe65cf82394554e992e81e01473476382f85fe5",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-environment/model-tests.xml": "14c729025cea52971f87747b62d3ca355d9cca441cc0e794430fdb87356a991c",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-environment/resolved-conda-linux64.lock": "ad0c13fc510279015441f88c5ad7fc5785e4c1819a7cfe8d4f38b4e0a05996b7",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-environment/resolved-conda-packages.json": "ab0626b6acb1a366a8ef8eecafa7f597d16b6da540b564d276017ae9eb289fbe",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-environment/resolved-packages.json": "4afd4f20b945bf7bcc28da16f149cd09598744501fecf2769b4b834696ab676b",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-environment/resolved-pip-freeze.txt": "4d4a6b9cd7810bd2c974420f2c7b4c85e0ddca28dd7da5d2e5a603cac7e1f3e6",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-environment/runtime.json": "281643b0b6c7752aaa95e013b79dea551ff18c98142064c7ded782e6f1b0ec7c",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-environment/wheel-sha256.json": "b8c660cb8d201cbcb34299610c14f8f861e9d3c7123ae9317828773eea254c7f",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-model-20261108-v1/observables-only.h5": "aa6300c8b7ff4e9cfd1f53f74b79eeb8c79024d92eb786c62c08323a93a3f5d9",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-model-20261108-v1/specification.json": "69cb5cb3dd0ba78a414a5640db95326fdf55503ff73e31dc4646fc7b86d0f2f0",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-model-20261108-v1/training-software-sample.h5": "0322563bb6bb2d630cb4f2867e183136d97538cb742d00bda656c16073a482e0",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-model-20261108-v1/validation.json": "218e061407e255f6e6130ad67c8c566da69d667e55f0afbd5536b027ba0f2e56"
+  },
+  "gpu_execution_tested": false,
+  "implementation_commit": "035bf9d0d75ae6ff21a2b806cd460a0c8786e745",
+  "limitations": [
+    "Untrained CPU software validation only. No optimizer steps, trained physics performance, GPU measurements or training resume claims.",
+    "Native hard argmax uses slot order to break score ties; probability equivariance passed, and every changed hard choice was an exact greedy score tie. Native decoding remains unchanged.",
+    "Extra-b count bins 1 and 3 have no present C2 support. Keep all five logits; no fabricated examples or performance claims for unsupported classes.",
+    "Inference accepts already transformed and standardized C2 observable tensors, not raw NanoAOD. Full raw-input inference packaging remains C8 work.",
+    "C4 still supplies bounded full-dataset loading, sampling, independent supervision masks, nonnegative weighted reductions, empty-task handling, effective-batch/distributed reductions, and optimizer/stage/resume tests.",
+    "Additional-b-jet origin categories, physical yield overlap/stitching and signed-yield validation remain later physics work."
+  ],
+  "memory_scope": "Peak of full CPU check process, including native reference and multiple models; not GPU memory",
+  "models": {
+    "classifier_only": {
+      "manifest_sha256": "427f6ebdff349b74016fecbaa26a3a3c8f6cdcc0cb2ee31c34b73ce6e87d4233",
+      "model_hash": "95f9d12de22522e361c37baf697d5bce9fe651e77db451834d6f2e7abdc3e310",
+      "optimizer_updates": 0,
+      "path": "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-model-20261108-v1/models/classifier_only",
+      "seed": 101,
+      "weights_sha256": "5bdd253e5153c50b207fa301c65bd24944b4fe20ede878449e1a8584942ebfc8"
+    },
+    "frozen_classifier": {
+      "manifest_sha256": "30f7feb9117c83df4cb6473cb78f30fd0d126cd2b1a95b9401b67e8a3a5f9a7c",
+      "model_hash": "c28feccb95e19b1af3f5f631a6516a1c1ac65d43a261f51978faa95906b6c3dc",
+      "optimizer_updates": 0,
+      "path": "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-model-20261108-v1/models/frozen_classifier",
+      "seed": 101,
+      "weights_sha256": "5bdd253e5153c50b207fa301c65bd24944b4fe20ede878449e1a8584942ebfc8"
+    },
+    "joint": {
+      "manifest_sha256": "52afb8d8f134caae1edfc817b4e25b75948ea8d2af7f6939bb3b512ef1cfbec2",
+      "model_hash": "0a330687a11cdae28661618465d876166399f6c082df61f5e375aec416ccd32e",
+      "optimizer_updates": 0,
+      "path": "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-model-20261108-v1/models/joint",
+      "seed": 101,
+      "weights_sha256": "5bdd253e5153c50b207fa301c65bd24944b4fe20ede878449e1a8584942ebfc8"
+    },
+    "reconstruction_only": {
+      "manifest_sha256": "443977c84c7f4dafc80201be9601114d84618cd1c708ab27878e70a1f1d63b0f",
+      "model_hash": "4374d18fc95ab19b29eed3a1d528de5fd8b1ed16313da8b3543dc69af1c84907",
+      "optimizer_updates": 0,
+      "path": "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108/outputs/c3-model-20261108-v1/models/reconstruction_only",
+      "seed": 101,
+      "weights_sha256": "b085c7ba25d2b93938f8c65c7f5cd20fed1add76ee717ca4976401c2edb8ca7f"
+    }
+  },
+  "next_checkpoint": "C4: integrate the model with bounded training data, stage transitions and independently masked weighted losses on BRUX. Training pilot remains C5 on Oscar.",
+  "observed_utc": "2026-11-08T22:40:30.673088+00:00",
+  "optimizer_updates": 0,
+  "process_peak_rss_bytes": 1005289472,
+  "resources": {
+    "classifier_only": {
+      "backward_includes_small_hdf5_target_read": true,
+      "batch": 64,
+      "device": "cpu",
+      "forward_backward_probe_seconds_median": 0.09194203198421746,
+      "forward_seconds_median": 0.02138757100328803,
+      "optimizer_updates": 0,
+      "repetitions": 3,
+      "torch_threads": 1
+    },
+    "frozen_classifier": {
+      "backward_includes_small_hdf5_target_read": true,
+      "batch": 64,
+      "device": "cpu",
+      "forward_backward_probe_seconds_median": 0.05762785900151357,
+      "forward_seconds_median": 0.021477070986293256,
+      "optimizer_updates": 0,
+      "repetitions": 3,
+      "torch_threads": 1
+    },
+    "joint": {
+      "backward_includes_small_hdf5_target_read": true,
+      "batch": 64,
+      "device": "cpu",
+      "forward_backward_probe_seconds_median": 0.3225104699959047,
+      "forward_seconds_median": 0.07795562100363895,
+      "optimizer_updates": 0,
+      "repetitions": 3,
+      "torch_threads": 1
+    },
+    "reconstruction_only": {
+      "backward_includes_small_hdf5_target_read": true,
+      "batch": 64,
+      "device": "cpu",
+      "forward_backward_probe_seconds_median": 0.25004049204289913,
+      "forward_seconds_median": 0.0744744940311648,
+      "optimizer_updates": 0,
+      "repetitions": 3,
+      "torch_threads": 1
+    }
+  },
+  "sample": {
+    "count_bins_present": [
+      -1,
+      0,
+      2,
+      4
+    ],
+    "fully_matched": 87,
+    "jet_multiplicities": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "no_validation_or_test_model_scores": true,
+    "observables_sha256": "aa6300c8b7ff4e9cfd1f53f74b79eeb8c79024d92eb786c62c08323a93a3f5d9",
+    "optimizer_updates": 0,
+    "readback_rows": [
+      0,
+      6624,
+      6936,
+      1,
+      6625,
+      6937,
+      2,
+      6626,
+      6938,
+      3,
+      6627,
+      6939,
+      4,
+      6628,
+      6940,
+      5,
+      6629,
+      6941,
+      6,
+      6630,
+      6942,
+      7,
+      6631,
+      6943,
+      8,
+      6632,
+      6944,
+      9,
+      6633,
+      6945,
+      10,
+      6634,
+      6946,
+      11,
+      6635,
+      6947,
+      12,
+      6636,
+      6948,
+      13,
+      6637,
+      6949,
+      14,
+      6638,
+      6950,
+      15,
+      6639,
+      6951,
+      16,
+      6640,
+      6952,
+      17,
+      6641,
+      6953,
+      18,
+      6642,
+      6954,
+      19,
+      6643,
+      6955,
+      20,
+      6644,
+      6956,
+      21,
+      6645,
+      6957,
+      22,
+      6646,
+      6958,
+      23,
+      6647,
+      6959,
+      24,
+      6648,
+      6960,
+      25,
+      6649,
+      6961,
+      26,
+      6650,
+      6962,
+      27,
+      6651,
+      6963,
+      28,
+      6652,
+      6964,
+      29,
+      6653,
+      6965,
+      30,
+      6654,
+      6966,
+      31,
+      6655,
+      6967,
+      32,
+      6656,
+      6968,
+      33,
+      6657,
+      6969,
+      34,
+      6658,
+      6970,
+      35,
+      6659,
+      6971,
+      36,
+      6660,
+      6972,
+      37,
+      6661,
+      6973,
+      38,
+      6662,
+      6974,
+      39,
+      6663,
+      6975,
+      40,
+      6664,
+      6976,
+      41,
+      6665,
+      6977,
+      42,
+      6666,
+      6978,
+      43,
+      6667,
+      6979,
+      44,
+      6668,
+      6980,
+      45,
+      6669,
+      6981,
+      46,
+      6670,
+      6982,
+      47,
+      6671,
+      6983,
+      48,
+      6672,
+      6984,
+      49,
+      6673,
+      6985,
+      50,
+      6674,
+      6986,
+      51,
+      6675,
+      6987,
+      52,
+      6676,
+      6988,
+      53,
+      6677,
+      6989,
+      54,
+      6678,
+      6990,
+      55,
+      6679,
+      6991,
+      56,
+      6680,
+      6992,
+      57,
+      6681,
+      6993,
+      58,
+      6682,
+      6994,
+      59,
+      6683,
+      6995,
+      60,
+      6684,
+      6996,
+      61,
+      6685,
+      6997,
+      62,
+      6686,
+      6998,
+      63,
+      6687,
+      6999,
+      192,
+      6735,
+      7003,
+      237,
+      6785,
+      7205,
+      292,
+      6849,
+      7247,
+      373,
+      501,
+      652,
+      659,
+      3167,
+      3702
+    ],
+    "readback_sha256": "754b9d7c329d38f59f7573e75cba03b301557808ac21070664de51eb6e3d2adf",
+    "rows": 207,
+    "sample_sha256": "0322563bb6bb2d630cb4f2867e183136d97538cb742d00bda656c16073a482e0",
+    "source_counts": {
+      "TT2Q": 73,
+      "TTBB": 67,
+      "TTCB": 67
+    },
+    "split": "train"
+  },
+  "state": "complete",
+  "tests": {
+    "git_diff_check": "passed",
+    "isolated_model_environment": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 19
+    },
+    "repository": {
+      "notes": "C3 model module lacked Torch in the data-builder environment and was tested separately below; optional legacy mass-loss check was not run.",
+      "passed": 108,
+      "skipped": 2
+    },
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "unique_unit_tests_passed": 127
+  },
+  "training_jobs_submitted": false,
+  "training_started": false,
+  "upstream_commit": "46c68051fbc6178b932b8eec562c792886769511",
+  "upstream_local_patches": [],
+  "upstream_worktree": "/isilon/export/home/jhuan166/Vcb/external/SPANet-c3-46c6805",
+  "validated_code_files": {
+    "scripts/check_c3_model.py": "a3086b20a54b33335183788d1377b0b08c1cd93a2a6092d328f2ce5f425077b8",
+    "src/spanet_reco/grand/__init__.py": "d6418d467a36f161275487fab1c1b429f9209f1bdc8fb74b39b018287f7d8ca6",
+    "src/spanet_reco/grand/artifact.py": "de616043cf52692137be1367744f2f15707f90f59e49d3977766e68d0a7911e7",
+    "src/spanet_reco/grand/model.py": "1a1221e0e9dc91146cb635fa8749226d5c838d9f3dbd31d926a4dce9d19cf467",
+    "src/spanet_reco/grand/observables.py": "5280a10e7354c334d8b925c889b48fb75c975a8195e84ac7aac2b62b2b6a8125",
+    "src/spanet_reco/grand/schema.py": "998ef10b4ce230ef301126bc57ffb53f59af24557e237c5606540ac5baff9909"
+  },
+  "worktree": "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c3-20261108"
+}

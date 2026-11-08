@@ -7,11 +7,15 @@ b-tagging of those jets is applied afterwards, outside SPANet.
 
 ## Status
 
-The Grand Network's C2 dataset preparation is in
-[the C2 guide](docs/grand-network/c2-dataset.md). **C2 is complete:** the 2024
+**The Grand Network's C3 model checkpoint is complete.** The native joint model
+and three controls passed model, gradient-routing and save/load checks on BRUX;
+see [the C3 guide](docs/grand-network/c3-model.md). C4 training-data and loss
+integration is next. No network has been trained.
+
+The [C2 dataset](docs/grand-network/c2-dataset.md) is complete: the 2024
 TT2Q/TTCB/TTBB dataset retains 82,734,098 events in protected splits, including
 32,626,960 events with full reconstruction truth. Full integrity, source readback
-and native SPANet loading passed. C3 model checks are next; training has not started.
+and native SPANet loading passed.
 The seven-jet workflow below describes the earlier model.
 
 2026-09-23
@@ -64,6 +68,7 @@ W mass chi-square: `alpha * L_SPANet + (1 - alpha) * <chi2>`.
 | [Grand network: C0](docs/grand-network/c0-specification.md) | 2024 joint-model contract, native SPANet first baseline, two truth labels, fresh TTBB/TTtoLNu2Q pretraining and acceptance criteria |
 | [B0: native joint SPANet](docs/grand-network/b0-native-joint.md) | First-baseline architecture, output/options fragments, dataset interface and implementation checkpoints; candidate-summary extension deferred |
 | [C2: common B0 dataset](docs/grand-network/c2-dataset.md) | Five count bins, ten-jet inputs, protected splits, masks, train-only scaling and BRUX conversion |
+| [C3: native model and controls](docs/grand-network/c3-model.md) | Implemented B0, three controls, fixed vocabulary, truth-free model interface, validated environment and model checks |
 
 ## Repository layout
 

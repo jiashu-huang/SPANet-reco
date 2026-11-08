@@ -3,8 +3,8 @@
 Decision: 2026-10-28, `grand-network-v7`. B0 is the first joint-model baseline.
 The user selected SPANet's native assignment and event-classification heads.
 This records the design and configuration fragments; no model has been trained.
-C1 and the [C2 common dataset](c2-dataset.md) are complete. C3 model and control
-checks are next; the runtime supervision adapter remains C4 work.
+C1, the [C2 common dataset](c2-dataset.md), and the [C3 model and control
+checks](c3-model.md) are complete. The runtime supervision adapter remains C4 work.
 The [B0 processor profile](../../../../Calib_ChargeTagger_JH/docs/b0-input-profile.md)
 is ready at release `b0-processor-20261028-v1`; three-source pilots validate
 the observable features, zero-charge decoding, truth labels and matching.
