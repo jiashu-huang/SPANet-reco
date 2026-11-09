@@ -10,7 +10,7 @@ from spanet_reco.c2.common import content_digest, digest, read_json, write_json
 from spanet_reco.grand.artifact import runtime_versions
 from spanet_reco.grand.schema import validate_specification, verify_c2
 from spanet_reco.training.data import PhysicalReader, load_index
-from spanet_reco.training.sampling import PoolCycle, derived_seed
+from spanet_reco.training.sampling import SAMPLING_POLICY, PoolCycle, derived_seed
 
 
 def validation_references(index, sample, count, seed):
@@ -68,7 +68,8 @@ def prepare(dataset, index_directory, specification, output, *, tiny_per_source=
     np.random.default_rng(derived_seed(101, "C5 tiny ordering")).shuffle(tiny)
     batch = reader.read(tiny)
     plan = {
-        "format": "grand-network-c5-plan-v1",
+        "format": "grand-network-c5-plan-v2",
+        "sampling_policy": SAMPLING_POLICY,
         "purpose": "Oscar engineering pilot; no C6 or physics acceptance claim",
         "index_hash": index["index_hash"],
         "specification_sha256": digest(specification),
@@ -124,13 +125,15 @@ def load_plan(directory, index):
     directory = Path(directory)
     plan = read_json(directory / "plan.json")
     if (
-        plan["format"] != "grand-network-c5-plan-v1"
+        plan["format"] != "grand-network-c5-plan-v2"
+        or plan.get("sampling_policy") != SAMPLING_POLICY
         or plan["plan_hash"] != content_digest({k: v for k, v in plan.items() if k != "plan_hash"})
         or plan["index_hash"] != index["index_hash"]
+        or plan.get("pool_counts") != {k: p["count"] for k, p in index["pools"].items()}
         or plan["specification_sha256"] != digest(directory / "specification.json")
         or plan["runtime"] != runtime_versions()
     ):
-        raise ValueError("Changed C5 plan, specification, index or runtime")
+        raise ValueError("Changed C5 plan, sampling policy, specification, index or runtime")
     spec = read_json(directory / "specification.json")
     validate_specification(spec)
     shards = index["definition"]["catalog"]["shards"]

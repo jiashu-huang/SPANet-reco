@@ -145,6 +145,7 @@ def main():
                     k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()
                 },
                 "index_hash": index["index_hash"],
+                "initial_sampler": sampler.state_dict(),
                 "purpose": "C5 pilot; no automatic C6 production or physics model selection",
             },
         )

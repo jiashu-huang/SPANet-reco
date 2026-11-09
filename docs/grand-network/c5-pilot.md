@@ -1,5 +1,10 @@
 # C5: a bounded training pilot on Oscar
 
+**Historical run:** C5 used the original four equal quotas. The subsequent
+[sampling correction](sampling-v2.md) changes future runs, without revising the
+measurements below. Reproduce C5's evidence audit from its preserved `fc22e49`
+checkout; current code requires a new versioned sampling plan.
+
 **Status, 2026-11-08: C5 complete. All engineering gates passed.**
 Job 8652037 completed the single-GPU checks; 8652200 passed the tiny-set gate
 after 300 updates. Many library files disappeared from the scratch environment

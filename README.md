@@ -11,8 +11,10 @@ b-tagging of those jets is applied afterwards, outside SPANet.
 learning test, all four training stages, paired controls, and one-/two-GPU restart
 and inference checks. All 32 accepted checkpoint artifacts verified on BRUX; see
 [the C5 report](docs/grand-network/c5-pilot.md). This establishes that the pipeline
-works, not physics performance. C6 remains separate: review the small
-unknown-count pool's sampling quota and freeze production budgets first.
+works, not physics performance. The [sampling correction](docs/grand-network/sampling-v2.md)
+now draws unknown-count backgrounds at their observed background frequency,
+removing their excessive reuse. C6 remains separate: freeze production budgets
+and model-selection rules before full training.
 
 The [C2 dataset](docs/grand-network/c2-dataset.md) is complete: the 2024
 TT2Q/TTCB/TTBB dataset retains 82,734,098 events in protected splits, including
@@ -73,6 +75,7 @@ W mass chi-square: `alpha * L_SPANet + (1 - alpha) * <chi2>`.
 | [C3: native model and controls](docs/grand-network/c3-model.md) | Implemented B0, three controls, fixed vocabulary, truth-free model interface, validated environment and model checks |
 | [C4: data and training integration](docs/grand-network/c4-training.md) | Bounded physical loading, stage sampling, independent weighted losses, distributed metrics and exact CPU restart |
 | [C5: Oscar training pilot](docs/grand-network/c5-pilot.md) | Fixed tiny/validation samples, bounded stage experiments, GPU/AMP/NCCL checks and resource measurements |
+| [Sampling correction after C5](docs/grand-network/sampling-v2.md) | Current stage-2/3 mixture, rare unknown-count retention, exact integer allocation and versioned restart |
 
 ## Repository layout
 

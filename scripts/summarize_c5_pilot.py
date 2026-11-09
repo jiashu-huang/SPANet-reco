@@ -8,6 +8,7 @@ from pathlib import Path
 
 from spanet_reco.c2.common import content_digest, digest
 from spanet_reco.training.checkpoint import inspect_checkpoint
+from spanet_reco.training.sampling import SAMPLING_POLICY
 
 
 def read(path):
@@ -44,6 +45,8 @@ def summarize(root, plan_directory):
         raise ValueError("Changed pilot plan")
     if digest(plan_directory / "specification.json") != plan["specification_sha256"]:
         raise ValueError("Changed pilot specification")
+    if plan.get("sampling_policy") != SAMPLING_POLICY:
+        raise ValueError("Changed pilot sampling policy; audit historical runs in their checkout")
     verified = {}
 
     def check_artifact(directory, expected_hash, world):

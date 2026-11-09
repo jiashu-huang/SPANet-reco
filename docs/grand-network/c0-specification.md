@@ -280,12 +280,17 @@ prevent valid reconstruction supervision.
 
 Then adapt reconstruction using fully matched signal plus both background sources.
 During joint training, stratify by the two truth attributes and log source
-composition. Proposed effective batch: 128 TTCB (all multiplicities) + 128 TT2Q
-with zero extra quarks + 128 TT2Q with at least one extra quark + 128 TT2Q with
-unknown count. Log the TTCB count distribution too; its known counts train the
-same count head. Cycle through the full background pool. If the unknown stratum
-is empty, redistribute its allocation over the other three strata and record it.
-Sampling proportions are learning choices, not expected event rates.
+composition. The original four equal quotas used in C4/C5 were superseded on
+November 9, 2026 by [sampling policy v2](sampling-v2.md), following the user's
+request to fix excessive unknown-count reuse. Reserve one third of exposure for
+TTCB and two thirds for background. Within background, draw unknown counts at
+their unweighted frequency in the complete background training population;
+split the remaining exposure equally between known-zero and known-positive
+extra counts. Carry fractional allocations across batches using integer prefix
+counts. Log the TTCB count distribution too; its known counts train the same
+count head. Visit every row of each pool before cycling. An empty unknown pool
+leaves three equally sampled groups. Sampling proportions are learning choices,
+not expected event rates. The original C0 machine record remains historical.
 
 Inclusive and dedicated samples can overlap in physical phase space even when
 events are distinct. Keep predictions per source until C7 has an explicit

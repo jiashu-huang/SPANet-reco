@@ -8,6 +8,8 @@ from pathlib import Path
 
 import numpy as np
 
+SAMPLING_POLICY = "grand-network-sampling-v2"
+
 
 def derived_seed(*parts):
     return int.from_bytes(hashlib.sha256(repr(parts).encode()).digest()[:8], "little")
@@ -101,14 +103,17 @@ class StageSampler:
                 raise ValueError("Unknown-W sampling needs a versioned policy; frozen C2 has none")
             names = [f"train/stratum{i}" for i in range(4)]
             if not pools.get(names[-1], {}).get("count", 0):
-                names.pop()  # C0: redistribute empty unknown-count quota equally.
+                names.pop()
         self.names = names
         if any(pools.get(name, {}).get("count", 0) <= 0 for name in names):
             raise ValueError("A required stage sampling pool is empty")
         self.pools = {name: PoolCycle(directory, pools[name], seed, name) for name in names}
+        self.pool_counts = {name: pools[name]["count"] for name in names}
 
     def state_dict(self):
         return {
+            "policy": SAMPLING_POLICY,
+            "pool_counts": self.pool_counts.copy(),
             "index_hash": self.index_hash,
             "stage": self.stage,
             "seed": self.seed,
@@ -119,7 +124,9 @@ class StageSampler:
 
     def load_state_dict(self, state):
         own = self.state_dict()
-        for key in ("index_hash", "stage", "seed", "effective_batch"):
+        if set(state) != set(own):
+            raise ValueError("Sampler restart changed sampling policy or state schema")
+        for key in ("policy", "pool_counts", "index_hash", "stage", "seed", "effective_batch"):
             if state[key] != own[key]:
                 raise ValueError(f"Sampler restart changed {key}")
         if (
@@ -128,18 +135,49 @@ class StageSampler:
             or state["step"] < 0
         ):
             raise ValueError("Changed sampler pool set or cursor")
+        expected = self.draw_counts(state["step"])
+        if any(state["pools"][name]["draws"] != count for name, count in expected.items()):
+            raise ValueError("Sampler cursor disagrees with sampling policy")
         for name, pool in self.pools.items():
             pool.load_state_dict(state["pools"][name])
         self.step = state["step"]
 
+    def draw_counts(self, steps):
+        """Exact cumulative exposure after ``steps`` batches, without reading events.
+
+        Stage 0/1 retain their rotating equal quotas. Stage 2/3 reserve one third
+        for TTCB. Background slots include unknown counts at their unweighted
+        frequency in the complete TT2Q background population; remaining slots
+        balance known-zero and known-positive counts. Integer prefix differences
+        carry rare fractional allocations across batches without drift or a
+        minimum-per-batch quota. These are learning proportions, not yields.
+        """
+        if type(steps) is not int or steps < 0:
+            raise ValueError("Sampling exposure requires a nonnegative integer batch count")
+        if self.stage < 2:
+            n = len(self.names)
+            base, remainder = divmod(self.effective_batch, n)
+            cycles, tail = divmod(steps, n)
+            quota = [steps * base + cycles * remainder] * n
+            for step in range(tail):
+                for i in range(remainder):
+                    quota[(step + i) % n] += 1
+        else:
+            total = steps * self.effective_batch
+            signal = total // 3
+            background = total - signal
+            unknown_count = self.pool_counts.get("train/stratum3", 0)
+            background_count = sum(self.pool_counts[name] for name in self.names[1:])
+            unknown = background * unknown_count // background_count
+            known = background - unknown
+            quota = [signal, known // 2, known - known // 2]
+            if "train/stratum3" in self.pools:
+                quota.append(unknown)
+        return dict(zip(self.names, quota, strict=True))
+
     def next_batch(self):
-        n = len(self.names)
-        quota = np.full(n, self.effective_batch // n, dtype=int)
-        for i in range(self.effective_batch % n):
-            quota[(self.step + i) % n] += 1
-        parts = [
-            self.pools[name].take(int(count)) for name, count in zip(self.names, quota, strict=True)
-        ]
+        before, after = self.draw_counts(self.step), self.draw_counts(self.step + 1)
+        parts = [self.pools[name].take(after[name] - before[name]) for name in self.names]
         result = np.concatenate(parts)
         np.random.default_rng(derived_seed(self.seed, self.stage, self.step, "batch")).shuffle(
             result

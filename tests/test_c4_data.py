@@ -75,7 +75,9 @@ def test_sampling_quotas_cycles_and_restart(c4_data, c4_specification, stage):
         assert np.bincount(batch.metadata["source_id"], minlength=3).tolist() == [4, 4, 4]
         assert batch.masks["had_top"].all()
     else:
-        assert np.bincount(batch.metadata["stratum"], minlength=4).tolist() == [3] * 4
+        # Synthetic background has 9 unknown rows out of 54. The first
+        # 12-event batch reserves four signal slots and one unknown slot.
+        assert np.bincount(batch.metadata["stratum"], minlength=4).tolist() == [4, 3, 4, 1]
     state = copy.deepcopy(sampler.state_dict())
     expected = np.concatenate([sampler.next_batch() for _ in range(20)])
     restored = StageSampler(directory, index, stage, 101, effective_batch=12)

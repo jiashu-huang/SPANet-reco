@@ -1,0 +1,273 @@
+{
+  "audit": {
+    "background_unknown_frequency": {
+      "denominator": 65215476,
+      "numerator": 3250
+    },
+    "batch_allocation_checks": 50000,
+    "effective_batch": 512,
+    "first_unknown_batch": 59,
+    "index_hash": "88f3bacf2a2b59d9b1d44f77b738d8a85750b68936d9d32ee23112c8eced0dc9",
+    "mean_batches_per_unknown_draw": 58.787989182692314,
+    "mean_unknown_draws_per_batch": 0.017010277335602567,
+    "optimizer_updates": 0,
+    "pool_counts": {
+      "train/stratum0": 2340982,
+      "train/stratum1": 54483098,
+      "train/stratum2": 10729128,
+      "train/stratum3": 3250
+    },
+    "projections": {
+      "2000": {
+        "draws": {
+          "train/stratum0": 341333,
+          "train/stratum1": 341316,
+          "train/stratum2": 341317,
+          "train/stratum3": 34
+        },
+        "draws_per_pool_event": {
+          "train/stratum0": 0.14580761406965112,
+          "train/stratum1": 0.006264621736451184,
+          "train/stratum2": 0.031812184550319464,
+          "train/stratum3": 0.010461538461538461
+        },
+        "previous_equal_quota_unknown_draws": 256000
+      },
+      "50000": {
+        "draws": {
+          "train/stratum0": 8533333,
+          "train/stratum1": 8532908,
+          "train/stratum2": 8532909,
+          "train/stratum3": 850
+        },
+        "draws_per_pool_event": {
+          "train/stratum0": 3.64519376911057,
+          "train/stratum1": 0.156615690245808,
+          "train/stratum2": 0.7953031224904764,
+          "train/stratum3": 0.26153846153846155
+        },
+        "previous_equal_quota_unknown_draws": 6400000
+      }
+    },
+    "reader": {
+      "array_bytes": 17771096,
+      "blocks_cached": 4,
+      "max_rows_per_read": 4096,
+      "physical_blocks_read": 22,
+      "rare_cache_hits": 0,
+      "rare_rows_cached": 10
+    },
+    "real_training_row_probes": {
+      "101": {
+        "1": {
+          "assignment_eligible": 187,
+          "rows": 512,
+          "source_counts": [
+            342,
+            170,
+            0
+          ],
+          "strata": [
+            170,
+            171,
+            171,
+            0,
+            0
+          ],
+          "unknown_W_eligible": 0,
+          "unknown_assignment_eligible": 0,
+          "unknown_count_eligible": 0,
+          "unknown_references": []
+        },
+        "59": {
+          "assignment_eligible": 178,
+          "rows": 512,
+          "source_counts": [
+            171,
+            171,
+            170
+          ],
+          "strata": [
+            171,
+            170,
+            170,
+            1,
+            0
+          ],
+          "unknown_W_eligible": 1,
+          "unknown_assignment_eligible": 1,
+          "unknown_count_eligible": 0,
+          "unknown_references": [
+            206158658206
+          ]
+        }
+      },
+      "202": {
+        "1": {
+          "assignment_eligible": 189,
+          "rows": 512,
+          "source_counts": [
+            342,
+            170,
+            0
+          ],
+          "strata": [
+            170,
+            171,
+            171,
+            0,
+            0
+          ],
+          "unknown_W_eligible": 0,
+          "unknown_assignment_eligible": 0,
+          "unknown_count_eligible": 0,
+          "unknown_references": []
+        },
+        "59": {
+          "assignment_eligible": 196,
+          "rows": 512,
+          "source_counts": [
+            340,
+            171,
+            1
+          ],
+          "strata": [
+            171,
+            170,
+            170,
+            1,
+            0
+          ],
+          "unknown_W_eligible": 1,
+          "unknown_assignment_eligible": 1,
+          "unknown_count_eligible": 0,
+          "unknown_references": [
+            1391569501233
+          ]
+        }
+      },
+      "303": {
+        "1": {
+          "assignment_eligible": 181,
+          "rows": 512,
+          "source_counts": [
+            342,
+            170,
+            0
+          ],
+          "strata": [
+            170,
+            171,
+            171,
+            0,
+            0
+          ],
+          "unknown_W_eligible": 0,
+          "unknown_assignment_eligible": 0,
+          "unknown_count_eligible": 0,
+          "unknown_references": []
+        },
+        "59": {
+          "assignment_eligible": 192,
+          "rows": 512,
+          "source_counts": [
+            171,
+            171,
+            170
+          ],
+          "strata": [
+            171,
+            170,
+            170,
+            1,
+            0
+          ],
+          "unknown_W_eligible": 1,
+          "unknown_assignment_eligible": 1,
+          "unknown_count_eligible": 0,
+          "unknown_references": [
+            231928360878
+          ]
+        }
+      }
+    },
+    "sampler_python_sha256": "d9761e3a16f5236239b21c6e0b3338c5215b06052a5772b6aa45a8c93747cd89",
+    "sampling_policy": "grand-network-sampling-v2",
+    "scope": "Sampling/readback audit only. Budgets are projections, not production launches. AMP skips consume additional batch attempts.",
+    "specification_sha256": "69cb5cb3dd0ba78a414a5640db95326fdf55503ff73e31dc4646fc7b86d0f2f0",
+    "state": "passed",
+    "test_rows_read": 0,
+    "validation_rows_read": 0
+  },
+  "base_commit": "fc22e492693ebf45272eb60ef0a9640cbf2a1612",
+  "branch": "codex/grand-network-sampling",
+  "c6_started": false,
+  "checks": {
+    "changed_or_missing_policy_and_population": "rejected",
+    "empty_unknown_pool": "balanced known groups",
+    "git_diff_check": "passed",
+    "integer_exposure_and_batch_sizes": "50000 consecutive prefixes passed; large-integer rounding tested",
+    "known_background_balance": "cumulative difference at most one event",
+    "native_restart": "single-process boundary/mid-accumulation/final-backward and two-process synthetic checks passed",
+    "old_or_changed_pilot_plan": "rejected even after recomputing its hash",
+    "paired_controls": "identical event sequences",
+    "rare_event_retention_before_reuse": "passed",
+    "real_rows": "3072 training rows across seeds 101, 202, 303 passed; all three probed unknown backgrounds retain W and reconstruction masks",
+    "ruff_check": "passed",
+    "ruff_format": "18 files passed",
+    "sampler_restart_before_first_unknown_draw": "exact"
+  },
+  "evidence": {
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-sampling-20261109/outputs/sampling-v2-20261109/final-sampler-tests.log": "66be8d60bd70c87d65639f475ceafc9f50df761213bcc0d5a8b24ed419aa831f",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-sampling-20261109/outputs/sampling-v2-20261109/final-sampler-tests.xml": "4635b0e51c9165bd0fa558a484d87090f3be696969805089aa0a78087650ca71",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-sampling-20261109/outputs/sampling-v2-20261109/real-data-audit.json": "4a1eeeaf769c6ee38147342a50e8a65ec1f56c0f787040aad45ec13ce5f5b342",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-sampling-20261109/outputs/sampling-v2-20261109/real-data-audit.log": "2043b85a1a0af54c4fb18a88d2709dd53cb003b4683642a4c450ce49ad51681a",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-sampling-20261109/outputs/sampling-v2-20261109/tests.log": "82ac2ff70e6c992c16e549fd46873e3828f00fc004527b02596bcaa5b8100857",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-sampling-20261109/outputs/sampling-v2-20261109/tests.xml": "60bc959cb5c84d3d9868ad0336581dddca89ffbb58c4970761b321ab0a2cb023"
+  },
+  "historical_C5_worktree_modified": false,
+  "implementation": "Integer cumulative allocations; one-third TTCB; background-unknown frequency from unweighted background pool counts; equal remaining known-zero and known-positive exposure",
+  "limits": [
+    "No MC optimizer updates or new GPU training performed; previous C5 GPU results describe the archived original policy.",
+    "Exposure projections count batch attempts; safe AMP skips consume additional attempts.",
+    "Sampling frequencies are learning choices, not cross-section-weighted expected yields.",
+    "C6 still needs production budgets and model-selection/stopping rules."
+  ],
+  "model_reader_and_objectives_changed": false,
+  "observed_utc": "2026-11-09T16:36:01.376065+00:00",
+  "sampling_policy": "grand-network-sampling-v2",
+  "stage0_and_stage1_event_order": "unchanged; tested against the original algorithm",
+  "state": "complete",
+  "supersedes": "Provisional stage-2/3 equal-four-stratum quotas used in C0/C4/C5",
+  "supervision": "C2 independent masks and weights unchanged; unknown count does not veto W or fully matched reconstruction labels",
+  "task": "Correct excessive reuse of unknown-extra-b backgrounds after C5",
+  "test_summary": {
+    "final_sampler": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 18
+    },
+    "integration": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 67
+    },
+    "note": "The 18 final sampler checks repeat cases included in the 67-test integration run after a formatting-only cleanup.",
+    "unique_tests_passed": 67
+  },
+  "training_jobs_submitted": false,
+  "validated_files": {
+    "scripts/check_sampling_policy.py": "fdcca66efe2016c460c7089a091b62f918e47dbe9dc15079532c7b6503929b23",
+    "scripts/summarize_c5_pilot.py": "4b7860b5db992d0b695a976357b3a4cca154578e47fb952cfbf504172f283408",
+    "src/spanet_reco/pilot/data.py": "4084fbf32ec51b1ffa7238c4a31b80e31e0c312c46dc227a745db8045c792001",
+    "src/spanet_reco/training/__main__.py": "067d758dc6d42dd7dcd702fac2788d68cf230cbee3eab54573b550717b4bdf4d",
+    "src/spanet_reco/training/engine.py": "abc9f976aebc6ba6326236b21cb679cccc664ee588d9d0a1986858be82001b3a",
+    "src/spanet_reco/training/sampling.py": "d9761e3a16f5236239b21c6e0b3338c5215b06052a5772b6aa45a8c93747cd89",
+    "tests/test_c4_data.py": "940e1682e09fe4c4b174a79a9b5bed79637df512f599d09b428164d500321434",
+    "tests/test_c5_pilot.py": "e0e128e72af0842639b6af82b5d7988af64ed8e06d40cf0d7c2f6e1c85370561",
+    "tests/test_sampling_policy.py": "b55bc6bb382de9627e6cebf2ef9ca2edb655a0be150b8651dcfb86056ccaf207"
+  },
+  "worktree": "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-sampling-20261109"
+}

@@ -1,5 +1,10 @@
 # C4: connect the data, losses and training stages
 
+**Historical checkpoint report.** The stage-2/3 equal quotas below describe C4
+and the original C5 run. The current sampler uses the November 9
+[sampling correction](sampling-v2.md); the archived C4 contract and results
+remain unchanged.
+
 **C4 is complete, 2026-11-08.** B0's data and training runtime passed the BRUX
 checks below. The next checkpoint, C5, runs the small training pilot on Oscar.
 No MC optimizer updates or training jobs have been run.

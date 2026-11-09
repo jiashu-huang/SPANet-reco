@@ -22,6 +22,7 @@ from spanet_reco.pilot.runtime import (  # noqa: E402
 from spanet_reco.training.checkpoint import load_checkpoint, save_checkpoint  # noqa: E402
 from spanet_reco.training.data import PhysicalReader  # noqa: E402
 from spanet_reco.training.engine import Engine, RuntimeConfig, seed_everything  # noqa: E402
+from spanet_reco.training.sampling import SAMPLING_POLICY  # noqa: E402
 
 
 def test_validation_sample_is_unique_reproducible_and_source_split_bound(c4_data):
@@ -49,6 +50,21 @@ def test_preparation_keeps_test_files_out_and_rejects_tampering(
     assert len(plan["tiny_training_references"]) == 12
     loaded, _ = load_plan(output, index)
     assert loaded == plan
+    assert loaded["sampling_policy"] == SAMPLING_POLICY
+    for field, value in (
+        ("format", "grand-network-c5-plan-v1"),
+        ("sampling_policy", None),
+        ("sampling_policy", "equal-four-strata"),
+        ("pool_counts", {}),
+    ):
+        altered = {**plan, field: value}
+        altered["plan_hash"] = content_digest(
+            {k: v for k, v in altered.items() if k != "plan_hash"}
+        )
+        write_json(output / "plan.json", altered)
+        with pytest.raises(ValueError, match="Changed C5.*sampling policy"):
+            load_plan(output, index)
+    write_json(output / "plan.json", plan)
     files = (output / "c2-transfer.list").read_text().splitlines()
     assert not any("test" in name for name in files)
     assert len([f for f in files if f.endswith(".h5")]) == 6

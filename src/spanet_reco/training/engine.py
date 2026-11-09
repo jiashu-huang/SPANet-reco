@@ -181,6 +181,7 @@ class Engine:
                 "seed": seed,
                 "config": asdict(self.config),
                 "index": sampler.index_hash,
+                "sampler": sampler.state_dict(),
             }
         )
         if self.world_size > 1:
