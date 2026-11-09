@@ -1,0 +1,57 @@
+{
+  "C6_complete": false,
+  "base_commit": "6340a56",
+  "baseline": "B0 native SPANet",
+  "checkpoint": "C6",
+  "date": "2026-11-09",
+  "oscar_data_integrity": {
+    "bytes": 51790427799,
+    "data": "/oscar/scratch/jhuan166/grand-network/c5-20261108/data",
+    "elapsed_seconds": 210.1156682781875,
+    "index_hash": "88f3bacf2a2b59d9b1d44f77b738d8a85750b68936d9d32ee23112c8eced0dc9",
+    "physical_shards": 314,
+    "reserved_test_events_read": 0,
+    "state": "passed"
+  },
+  "oscar_environment": "/oscar/home/jhuan166/.conda/envs/grand-network-c5-20261108",
+  "oscar_home_quota_G": {
+    "hard_limit": 125,
+    "soft_limit": 100,
+    "used": 45.64
+  },
+  "oscar_root": "/oscar/home/jhuan166/grand-network/c6-20261109",
+  "physics_acceptance": "Not claimed; C7 remains outstanding",
+  "preserved": [
+    "C2 data and normalization",
+    "C3 model and native SPANet revision",
+    "C4 engine, loss functions and physical reader",
+    "sampling-v2"
+  ],
+  "reserved_test_events_read": 0,
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "software_checks": {
+    "correction": "A fresh log identifier for every segment invocation",
+    "coverage": [
+      "plan/cache integrity and protected splits",
+      "one signal-pool exposure",
+      "exact native CPU resume including optimizer, sampler, RNG and selection",
+      "interruption before checkpoint publication",
+      "early stopping and ties",
+      "all stage transitions and four controls",
+      "paired parent hashes and consumed event streams",
+      "resumable full validation with independent masks and three weight conventions",
+      "source confusion matrices and weighted raw-sum reduction",
+      "submission idempotence, afterok dependencies and uncertain-response stop"
+    ],
+    "initial_run": "37 passed, 1 failed; repeated StageRun invocation reused a log filename",
+    "junit": "outputs/c6-development/combined-tests.xml",
+    "rerun": "All 8 C6 tests passed after correction; 30 unchanged C4/sampling regression cases passed in the first run",
+    "unique_passed": 38
+  },
+  "state": "implementation_validated_preparing_training",
+  "training_started": false
+}
