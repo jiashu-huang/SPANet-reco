@@ -10,8 +10,8 @@ b-tagging of those jets is applied afterwards, outside SPANet.
 **The Grand Network's C4 training integration is complete.** B0 now has bounded
 data loading, stage-specific sampling, independently masked weighted losses,
 and tested stage transitions and checkpoint restart; see
-[the C4 guide](docs/grand-network/c4-training.md). C5 is the training pilot on
-Oscar. No MC training run has started.
+[the C4 guide](docs/grand-network/c4-training.md). The [C5 training pilot](docs/grand-network/c5-pilot.md)
+is prepared and being staged on Oscar. Its GPU execution gates remain open.
 
 The [C2 dataset](docs/grand-network/c2-dataset.md) is complete: the 2024
 TT2Q/TTCB/TTBB dataset retains 82,734,098 events in protected splits, including
@@ -71,6 +71,7 @@ W mass chi-square: `alpha * L_SPANet + (1 - alpha) * <chi2>`.
 | [C2: common B0 dataset](docs/grand-network/c2-dataset.md) | Five count bins, ten-jet inputs, protected splits, masks, train-only scaling and BRUX conversion |
 | [C3: native model and controls](docs/grand-network/c3-model.md) | Implemented B0, three controls, fixed vocabulary, truth-free model interface, validated environment and model checks |
 | [C4: data and training integration](docs/grand-network/c4-training.md) | Bounded physical loading, stage sampling, independent weighted losses, distributed metrics and exact CPU restart |
+| [C5: Oscar training pilot](docs/grand-network/c5-pilot.md) | Fixed tiny/validation samples, bounded stage experiments, GPU/AMP/NCCL checks and resource measurements |
 
 ## Repository layout
 
