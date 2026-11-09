@@ -7,16 +7,17 @@ b-tagging of those jets is applied afterwards, outside SPANet.
 
 ## Status
 
-**The Grand Network's C5 training pilot is complete.** Oscar passed the tiny-set
-learning test, all four training stages, paired controls, and one-/two-GPU restart
-and inference checks. All 32 accepted checkpoint artifacts verified on BRUX; see
-[the C5 report](docs/grand-network/c5-pilot.md). This establishes that the pipeline
-works, not physics performance. The [sampling correction](docs/grand-network/sampling-v2.md)
-now draws unknown-count backgrounds at their observed background frequency,
-removing their excessive reuse. [C6](docs/grand-network/c6-production.md) now fixes
-the full-training budgets and validation-selection rules, with three paired seeds
-and resumable Oscar jobs. Its preparation is in progress; no C6 physics result is
-claimed yet.
+**The Grand Network's C6 campaign has started on Oscar.** Three seeds are submitted
+for fresh TT2Q/TTBB pretraining, signal adaptation, head warmup and four paired
+comparison arms. The [C6 plan](docs/grand-network/c6-production.md) fixes budgets
+and validation selection, with resumable Slurm jobs and the corrected sampler.
+All 38 relevant software checks passed. Full training and physics results remain
+pending; see the [launch record](docs/grand-network/c6-validation-2026-11-09.json).
+
+The [C5 pilot](docs/grand-network/c5-pilot.md) previously passed tiny-set learning,
+all training stages, paired controls, and GPU restart/inference checks. The
+[sampling correction](docs/grand-network/sampling-v2.md) retains unknown-count
+backgrounds at their observed background frequency and removes excessive reuse.
 
 The [C2 dataset](docs/grand-network/c2-dataset.md) is complete: the 2024
 TT2Q/TTCB/TTBB dataset retains 82,734,098 events in protected splits, including

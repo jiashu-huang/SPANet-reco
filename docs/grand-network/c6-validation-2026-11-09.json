@@ -3,7 +3,101 @@
   "base_commit": "6340a56",
   "baseline": "B0 native SPANet",
   "checkpoint": "C6",
+  "code_archive_sha256": "8b95349de0929f6d25bd0bd6784d9e26ce246799cc8a269c4eeef9733edab554",
+  "code_commit": "860cd24a5a9ce77d8aad866feeabd6f0f52fa738",
   "date": "2026-11-09",
+  "execution_hash": "10e4a7e47aa0ba97692cc3c7b12dff3a65a5bab45516a6a3d1f685142534d01e",
+  "launch_evidence": "outputs/c6-deployment-20261109-v1",
+  "launch_status": {
+    "as_of_utc": "2026-11-09T17:47:48.105698+00:00",
+    "plan_hash": "296068b51f60670e3a2c52ffe3b86a912e4bedf4ce6ea6217800228f62fdaa49",
+    "seeds": {
+      "101": {
+        "checkpoint": {
+          "batches": 0,
+          "best_score": 0.09695871732476548,
+          "hash": "1482d1a4533e693a6601fade8655c6a0e27fcd04ddef673cc622f8f63b5f6b27",
+          "path": "/oscar/home/jhuan166/grand-network/c6-20261109/runs/seed-101/stage-0/snapshots/batch-00000000-8d956c3ed21842b6a3bbc482a865d6bd/model",
+          "updates": 0
+        },
+        "error": null,
+        "gpu": {
+          "bytes": 47665709056,
+          "capability": [
+            8,
+            9
+          ],
+          "name": "NVIDIA L40S"
+        },
+        "job_id": "8721280",
+        "live": {
+          "attempts": 830,
+          "elapsed_seconds": 0.8907525707036257,
+          "skipped_empty": 0,
+          "skipped_nonfinite": 0,
+          "updates": 830
+        },
+        "scheduler": "RUNNING|16:20|gpu3002",
+        "segment_status": "running"
+      },
+      "202": {
+        "checkpoint": {
+          "batches": 0,
+          "best_score": 0.05913912269075106,
+          "hash": "b1258df682e55489c1ca68fea6631784efa4a1cbb4d138e7a34a9811fc864311",
+          "path": "/oscar/home/jhuan166/grand-network/c6-20261109/runs/seed-202/stage-0/snapshots/batch-00000000-58d84f6a702e4a749df9b9e285294611/model",
+          "updates": 0
+        },
+        "error": null,
+        "gpu": {
+          "bytes": 47665709056,
+          "capability": [
+            8,
+            9
+          ],
+          "name": "NVIDIA L40S"
+        },
+        "job_id": "8721281",
+        "live": {
+          "attempts": 790,
+          "elapsed_seconds": 0.9139330360339954,
+          "skipped_empty": 0,
+          "skipped_nonfinite": 1,
+          "updates": 789
+        },
+        "scheduler": "RUNNING|15:13|gpu3104",
+        "segment_status": "running"
+      },
+      "303": {
+        "checkpoint": {
+          "batches": 0,
+          "best_score": 0.008982384533993687,
+          "hash": "4087ba7add1506f1346b617e57c9fd5a76d042ed715719438839392cb889dab9",
+          "path": "/oscar/home/jhuan166/grand-network/c6-20261109/runs/seed-303/stage-0/snapshots/batch-00000000-1686c216ae94481b882dd55bdbffee40/model",
+          "updates": 0
+        },
+        "error": null,
+        "gpu": {
+          "bytes": 47665709056,
+          "capability": [
+            8,
+            9
+          ],
+          "name": "NVIDIA L40S"
+        },
+        "job_id": "8721282",
+        "live": {
+          "attempts": 97,
+          "elapsed_seconds": 1.0990142561495304,
+          "skipped_empty": 0,
+          "skipped_nonfinite": 0,
+          "updates": 97
+        },
+        "scheduler": "RUNNING|3:35|gpu3004",
+        "segment_status": "running"
+      }
+    }
+  },
   "oscar_data_integrity": {
     "bytes": 51790427799,
     "data": "/oscar/scratch/jhuan166/grand-network/c5-20261108/data",
@@ -21,18 +115,21 @@
   },
   "oscar_root": "/oscar/home/jhuan166/grand-network/c6-20261109",
   "physics_acceptance": "Not claimed; C7 remains outstanding",
+  "plan_hash": "296068b51f60670e3a2c52ffe3b86a912e4bedf4ce6ea6217800228f62fdaa49",
   "preserved": [
     "C2 data and normalization",
     "C3 model and native SPANet revision",
     "C4 engine, loss functions and physical reader",
     "sampling-v2"
   ],
+  "production_python_sha256": "f2b06b49e10aabcd838632606270401c24a7e0d7b7eeabb8a2131193e54c5974",
   "reserved_test_events_read": 0,
   "seeds": [
     101,
     202,
     303
   ],
+  "slurm_continuation": "Configured after each successful saved segment; failed or cancelled jobs do not retry automatically",
   "software_checks": {
     "correction": "A fresh log identifier for every segment invocation",
     "coverage": [
@@ -52,6 +149,18 @@
     "rerun": "All 8 C6 tests passed after correction; 30 unchanged C4/sampling regression cases passed in the first run",
     "unique_passed": 38
   },
-  "state": "implementation_validated_preparing_training",
-  "training_started": false
+  "stage1_batches": 4938,
+  "stage1_draw_counts": {
+    "train/matched/TT2Q": 842752,
+    "train/matched/TTBB": 842752,
+    "train/matched/TTCB": 842752
+  },
+  "state": "production_training_in_progress",
+  "training_checkpoint_status": "All initial checkpoints written; first 1000-batch production checkpoints still pending at this launch snapshot",
+  "training_started": true,
+  "validation_cache_counts": {
+    "TT2Q": 16384,
+    "TTBB": 16384,
+    "TTCB": 16384
+  }
 }

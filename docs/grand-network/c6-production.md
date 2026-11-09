@@ -1,6 +1,20 @@
 # C6 — full B0 training and paired comparisons
 
-Status: implementation and preparation in progress. No C6 physics result yet.
+Status: **production launched on Oscar on 2026-11-09**. Full training and the
+paired comparisons are in progress. No C6 physics result yet.
+
+The initial jobs are **8721280 / 101**, **8721281 / 202**, and **8721282 / 303**
+(job / seed). All three seeds passed startup on L40S GPUs and began pretraining.
+Later allocation IDs are recorded in each
+seed's submission/segment ledger. The launch uses code commit `860cd24`, plan
+`296068b51f60670e3a2c52ffe3b86a912e4bedf4ce6ea6217800228f62fdaa49`, and execution
+manifest `10e4a7e47aa0ba97692cc3c7b12dff3a65a5bab45516a6a3d1f685142534d01e`.
+
+All **38** relevant software checks passed, including exact synthetic native
+restart, interrupted checkpoint publication, paired event streams, full-validation
+aggregation and idempotent submission. The frozen 49,152-row validation cache and
+runtime were verified again after transfer. See the
+[machine-readable launch record](c6-validation-2026-11-09.json).
 
 C6 trains three new models, using seeds **101, 202, 303**. Each seed has its own
 background pretraining and signal adaptation. Four comparison arms then start
@@ -27,6 +41,11 @@ This freezes two refinements to C0's provisional schedule: stage-3 early stoppin
 is disabled to preserve equal event exposure; its best validation checkpoint is
 still selected. Stages 1 and 2 pass their prescribed exposure endpoint onward,
 without selecting a shorter adaptation or warmup. Stage 0 retains patience eight.
+
+For this index, stage 1 is **4,938 batches**: 842,752 draws from each source's
+matched pool. The matched signal pool contains 842,700 unique rows; the final
+batch crosses its cycle boundary by 52 rows. All pool rows are visited before
+cycling. These exposure counts are training proportions, not cross sections.
 
 ## Validation and selection
 
