@@ -1,8 +1,17 @@
 # C5: a bounded training pilot on Oscar
 
-**Status, 2026-11-08: preparation checked; Oscar staging in progress.**
-C4 remains complete. C5 is not complete until the GPU evidence below passes.
-No C5 job has been submitted and no Grand Network MC optimizer update has run.
+**Status, 2026-11-08: C5 complete. All engineering gates passed.**
+Job 8652037 completed the single-GPU checks; 8652200 passed the tiny-set gate
+after 300 updates. Many library files disappeared from the scratch environment
+after its successful validation. The cause is not established. Job 8652201
+failed at Python startup; stage pilot 8652202 was stopped and preserved. The
+same locked runtime was recreated and validated in a new Oscar home environment.
+Retry 8654183 passed all two-GPU checks; 8654184 completed the stage sequence.
+Existing environments were not overwritten. All 32 accepted checkpoint artifacts
+passed the independent BRUX integrity and consistency audit. The
+[completion record](c5-validation-2026-11-08.json) binds the inputs, jobs, runtime,
+tests and archived evidence. The failed/interrupted attempts remain recorded.
+MC optimizer updates in these jobs are C5 diagnostics, not C6 production.
 
 The user authorized C5 on November 8. Development and data preparation stay on
 BRUX. Actual MC training, including the tiny-set diagnostic, runs on Oscar.
@@ -10,7 +19,8 @@ The implementation is in [`spanet_reco.pilot`](../../src/spanet_reco/pilot).
 It calls the frozen C3 model and C4 training engine without changing either.
 BRUX preparation passed 37 tests: eight pilot tests, ten C4 engine tests and
 nineteen native-model tests. The pilot tests use synthetic optimizer examples;
-their CPU results do not close the GPU gates.
+their CPU results do not close the GPU gates. Six additional report tests reject
+incomplete histories, nonfinite eligible losses and altered input records.
 
 ```mermaid
 flowchart TD
@@ -85,6 +95,55 @@ in their original output directory; retries require a new directory.
 
 ## Measurements and decisions before C6
 
+All accepted jobs ended with scheduler status `COMPLETED`, exit code `0:0`.
+The two earlier unsuccessful attempts remain in the ledger.
+
+| Experiment | Oscar job | Hardware | Elapsed allocation |
+| --- | --- | --- | --- |
+| Single-GPU correctness | 8652037 | One L40S | 80 s |
+| Tiny-set memorization | 8652200 | One L40S | 110 s |
+| Two-GPU correctness, retry | 8654183 | Two L40S | 81 s |
+| Stages and controls, retry | 8654184 | One RTX 3090 | 30 min 48 s |
+
+The tiny sample passed after **300 successful updates**, with two safely skipped
+AMP overflow attempts. Both classifiers and the leptonic assignment reached
+100% C2-weighted accuracy; the hadronic and full assignments reached **95.39%**.
+These are training-set memorization scores on 48 repeated events.
+
+The stage sequence completed all **260 updates with no AMP or empty-task skips**.
+The four controls used the same warmed checkpoint and identical event schedules.
+All eligible training and monitoring losses were finite. The frozen stage-2
+backbone and its buffers remained exactly unchanged. Both GPU correctness jobs
+passed every restart and inference check; their reduction oracles had zero
+maximum absolute gradient difference.
+
+| RTX 3090 stage | Updates | Update-loop seconds | Events/s | Peak allocated GPU MiB |
+| --- | ---: | ---: | ---: | ---: |
+| Background reconstruction | 40 | 58.94 | 347.5 | 167.5 |
+| Signal adaptation | 20 | 46.85 | 218.5 | 167.5 |
+| Frozen-backbone head warmup | 40 | 1,017.53 | 20.1 | 75.1 |
+| Joint | 40 | 62.35 | 328.5 | 170.5 |
+| Classifier only | 40 | 30.50 | 671.5 | 95.9 |
+| Frozen classifier | 40 | 20.36 | 1,005.9 | 75.1 |
+| Reconstruction only | 40 | 55.76 | 367.3 | 167.5 |
+
+These timings include data reads inside updates. The warmup's sparse unknown-count
+pool caused expensive first reads; later controls benefited from its populated
+reader cache. These are not controlled hardware speed comparisons. Loading the
+6,144 validation rows took **341.47 s** before training. The first warmup probe
+took **86.08 s**, its repeat **0.90 s**. The complete allocation also includes
+startup, probes, evaluation, checkpoint writes and shutdown; those remaining
+costs were not individually timed. Peak PyTorch GPU reservation was **190 MiB**;
+this excludes CUDA context and other driver allocations. Scheduler peak process
+memory for the stage job was **3.65 GiB**.
+
+The short joint run's validation full-assignment accuracies were **29.09% TT2Q,
+23.49% TTBB and 8.51% TTCB**, conditional on fully matched truth. These use C2
+learning weights and only 805, 706 and 735 eligible validation events respectively.
+They establish neither convergence nor joint-learning benefit. Classification
+monitoring and every control's before/after metrics are preserved in the results;
+no C7 rejection benchmark or final-test result is claimed.
+
 Record first/repeat reader-cache times, complete update times, events per second,
 peak GPU allocated/reserved memory and process memory. The first read is **not**
 a controlled cold-storage benchmark: operating-system caches are not flushed.
@@ -129,6 +188,19 @@ hashes, install the C3 environment locks with `scripts/setup_c5_oscar.sh`, and
 install native SPANet from its pinned clean revision. Preserve existing Oscar
 environments and historical checkpoints.
 
+Keep the environment, extracted package cache and native SPANet source in home
+or persistent data storage; use scratch for staged event files and run outputs.
+Brown documents home storage as suitable for small files and scratch as subject
+to deletion by last-access time; see [Oscar's filesystem guide](https://docs.ccv.brown.edu/oscar/managing-files/filesystem).
+This policy is a possible explanation for the observed file loss, not proof of
+the cause. The incident record and both setup attempts are retained with C5.
+
+If an original channel archive no longer matches the C3 lock, use the verified
+original package cache instead of disabling verification. The setup helper
+accepts optional archive and wheel directories. The deployment used all 311
+original Conda archives, verified by their locked MD5 and recorded SHA256;
+the ten pinned wheels matched 313 installed C3 files byte for byte.
+
 Commands below are run from the immutable deployed checkout. `DATA`, `INDEX`,
 `PLAN` and `RUN` represent its verified Oscar paths:
 
@@ -144,3 +216,32 @@ sbatch --time=00:45:00 --gres=gpu:2 --export=ALL,C5_WORKERS=2 \
 Submit the later experiments after the relevant first GPU checks pass; record
 the actual jobs and dependency chain in the result ledger. Copy logs, reports
 and checkpoints back to BRUX. No C6 production submission is part of C5.
+
+## Archived evidence
+
+The implementation run used commit `5fd42e4e26d8226ba859938ff562b7be55289ac1`.
+The later setup-helper fallback and report collector did not change that run's
+model, training engine or pilot code. The actual environment-recovery script is
+retained separately in the deployment archive.
+
+BRUX worktree: `/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108`.
+Under it, `outputs/c5-oscar-20261108-v1` contains accepted runs, all scheduler
+logs, environment incidents, the summary and the tiny-learning PNG/PDF.
+`outputs/c5-deployment-20261108-v1` contains the deployment ledger and package
+checksums. These large outputs are not stored in Git; the completion record is.
+
+On Oscar, the root is `/oscar/scratch/jhuan166/grand-network/c5-20261108`.
+The accepted retry directories `runs/nccl-checks-home` and `runs/stages-home`
+were copied to BRUX as `runs/nccl-checks` and `runs/stages`. The interrupted
+original stage output is retained as `attempts/stages-8652202` on BRUX.
+
+To repeat the evidence audit in the pinned C3 environment:
+
+```bash
+PYTHONPATH=src python scripts/summarize_c5_pilot.py \
+  outputs/c5-oscar-20261108-v1/runs outputs/c5-plan-20261108-v1 NEW_SUMMARY.json
+```
+
+The collector refuses altered plans, missing experiments, inconsistent histories,
+changed checkpoint bytes or crossed stage parents. It verifies the complete
+checkpoint state and reports whether AMP skips changed control exposure.

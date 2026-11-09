@@ -7,11 +7,12 @@ b-tagging of those jets is applied afterwards, outside SPANet.
 
 ## Status
 
-**The Grand Network's C4 training integration is complete.** B0 now has bounded
-data loading, stage-specific sampling, independently masked weighted losses,
-and tested stage transitions and checkpoint restart; see
-[the C4 guide](docs/grand-network/c4-training.md). The [C5 training pilot](docs/grand-network/c5-pilot.md)
-is prepared and being staged on Oscar. Its GPU execution gates remain open.
+**The Grand Network's C5 training pilot is complete.** Oscar passed the tiny-set
+learning test, all four training stages, paired controls, and one-/two-GPU restart
+and inference checks. All 32 accepted checkpoint artifacts verified on BRUX; see
+[the C5 report](docs/grand-network/c5-pilot.md). This establishes that the pipeline
+works, not physics performance. C6 remains separate: review the small
+unknown-count pool's sampling quota and freeze production budgets first.
 
 The [C2 dataset](docs/grand-network/c2-dataset.md) is complete: the 2024
 TT2Q/TTCB/TTBB dataset retains 82,734,098 events in protected splits, including

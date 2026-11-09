@@ -1,0 +1,1349 @@
+{
+  "accepted_archive_mapping": {
+    "runs/gpu-checks": "runs/gpu-checks",
+    "runs/nccl-checks-home": "runs/nccl-checks",
+    "runs/stages-home": "runs/stages",
+    "runs/tiny": "runs/tiny"
+  },
+  "branch": "codex/grand-network-c5",
+  "c2_events_modified": false,
+  "c3_model_and_c4_engine_changed": false,
+  "c6_review": {
+    "recommendations": [
+      "Retain 50:50 reconstruction pretraining as the starting pilot default; this short run cannot establish an optimal ratio.",
+      "Revise the dedicated unknown-count quota before long classification training; retain independent supervision masks.",
+      "Choose production update caps, a validation selection rule and the budget definition for paired controls before C6.",
+      "Review sparse-reader startup cost separately from warm-cache update timing."
+    ],
+    "scope": "C6 policy review from frozen pool sizes; no production change or launch",
+    "stage_0_cap_100000": {
+      "TT2Q": 1.0876133751973849,
+      "TTBB": 11.31249212875914
+    },
+    "stage_1_updates_for_one_matched_TTCB_exposure_approximate": 4937.6953125,
+    "stage_2_cap_2000": {
+      "train/stratum0": 0.10935581734502871,
+      "train/stratum1": 0.00469870490844702,
+      "train/stratum2": 0.023860280164427157,
+      "train/stratum3": 78.76923076923077
+    },
+    "stage_3_cap_50000": {
+      "train/stratum0": 2.733895433625718,
+      "train/stratum1": 0.11746762271117549,
+      "train/stratum2": 0.5965070041106789,
+      "train/stratum3": 1969.2307692307693
+    },
+    "units": "draws divided by unique pool events; not physical yields or uniform independent epochs"
+  },
+  "checkpoint": "C5",
+  "checks": {
+    "CUDA_float32_and_AMP_restart_and_inference": "bitwise identical; one and two workers; all three interruption points",
+    "NCCL_gradient_oracle_empty_local_tasks_and_unused_gradients": "passed; maximum absolute oracle difference 0",
+    "accepted_scheduler_jobs": "COMPLETED, exit 0:0",
+    "all_stage_updates_and_parent_transfers": "passed; 260 updates and 133120 event draws",
+    "checkpoint_integrity_and_cross_record_consistency": "32 accepted artifacts passed",
+    "eligible_training_and_validation_losses": "finite",
+    "paired_control_parent_and_event_exposure": "identical; no skipped stage attempts",
+    "stage_2_frozen_backbone_and_buffers": "bitwise unchanged",
+    "tiny_set_learning": "passed after 300 successful updates; two safe AMP skips",
+    "validation_eligible_accuracies": "finite and within [0,1]"
+  },
+  "data_transfer": {
+    "event_file_bytes": 51790427799,
+    "files": 328,
+    "log": "outputs/c5-development/transfer-data.log",
+    "physical_shards": 314,
+    "remote_hash_verification": "passed: 314 physical shards, 51,790,427,799 bytes, 117.90544456243515 seconds",
+    "state": "complete",
+    "total_bytes": 51834455356
+  },
+  "environment_attempts": [
+    {
+      "kind": "remote_channels_with_C3_lock",
+      "log": "logs/environment.log",
+      "reason": "cuda-version-13.3-h87dbc72_3 checksum mismatch; expected 694f606ec6fc4e8a20cf89d29e9f2f4f, downloaded 4f574acc74fbc63e79b6c9aa479c3336",
+      "state": "failed"
+    },
+    {
+      "kind": "offline_exact_cached_archives",
+      "log": "logs/environment-offline.log",
+      "package_bytes": 3228992423,
+      "packages": 311,
+      "state": "passed",
+      "wheel_installed_files_matched": 313,
+      "wheels": 10
+    },
+    {
+      "kind": "offline_exact_archives_in_oscar_home",
+      "log": "logs/environment-home.log",
+      "packages": 311,
+      "runtime": "logs/environment-home-runtime.json",
+      "state": "passed"
+    }
+  ],
+  "environment_incident": {
+    "cause": "unconfirmed file removal after successful validation",
+    "new_native_source": "/oscar/home/jhuan166/.local/share/grand-network-c5-20261108/spanet-46c6805",
+    "new_package_cache": "/oscar/home/jhuan166/.cache/grand-network-c5-20261108/pkgs",
+    "record": "logs/environment-loss.json",
+    "response": "Preserve original installation and all run evidence; recreate identical locked packages and native source in Oscar home, then retry affected experiments"
+  },
+  "environment_prefix": "/oscar/home/jhuan166/.conda/envs/grand-network-c5-20261108",
+  "evidence": {
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-deployment-20261108-v1/SHA256SUMS": "5a33ac6905819130916a95628ddbc84c6c648c69895c136476fdc6b7549de61f",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-deployment-20261108-v1/deployment.json": "bf601721a54c9b88c2ebb50a2a5e4cf440b1537180a210e17081310b72328d09",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-deployment-20261108-v1/package-MD5SUMS": "7df1fa31cdc3f1fc158f31a19a5bad1fcd67fc4d38d916d0c0268d2e30c590fb",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-deployment-20261108-v1/package-SHA256SUMS": "3cde92fc25bf8b4479e4a55ca2543f4845684abb77a103453979fbd2bafbbb7f",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-deployment-20261108-v1/setup-environment-home.sh": "0eb051e87dd02ced4504706acc3fe2b44f7590da413d0036e7ce0f7beb6ddb22",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-deployment-20261108-v1/wheel-SHA256SUMS": "d4a9eaccdd2588b6670e11d82b13b154a2d155782bed3aef5dda256023aa5a1d",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-deployment-20261108-v1/wheel-verification.json": "4ed6b23c2f3447bb714601add1ae2685949523baed3cd3b1000e05d19cebe2e3",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-development/c6-policy-review.json": "45f252335182947b6a0b983324b8875f0560f81a5b6c5a8150fef4180f1515af",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-development/final-evidence-audit.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-development/integration-tests.log": "975d3c5d90b7ed296393099a014fee8e3bfb921650b5c1a36f2b3199d0953b79",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-development/integration-tests.xml": "3542f1fac5f78c74dc2698ff0419745e44683325afa2daaddfedad637d01f6cf",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-development/report-tests.log": "a08a92826947a1205ee9359d1270c8a383c8e4efa10b48b6b62d885e7d9dc6bf",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-development/report-tests.xml": "a1d5bb0ff4d9ab60026c4ee1e2157d46ebf312877d9176a49b0fb4e7b1dd82b7",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-oscar-20261108-v1/artifact-inventory.json": "fe006de733d5d744e6fe17ee0f062daa8ac4d86af8e69188dd73506a3a047552",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-oscar-20261108-v1/initial-artifact-audit.json": "f76b5803d8cb2f5d1d8f7803b5e672ca846caaf873ad38854ca99d12205cd52c",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-oscar-20261108-v1/summary.json": "bfe3d17419726eb29bb87b72d6504bc537cf962de95357a7445055d1f060eeb3",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-oscar-20261108-v1/tiny-learning.pdf": "b14b2758973e068be4d24eb9a026fa24645a9c9180ac11e900ad175ba87ba7f5",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-oscar-20261108-v1/tiny-learning.png": "e16bb774fbd8529b04e6b2f7175716b5ed56d292c6443cafa335927d071056be",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-plan-20261108-v1/plan.json": "882347ec8374ac9ec15344062f4f2d9b8d615806dcb4fa95adc126c4f10784e1",
+    "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108/outputs/c5-plan-20261108-v1/specification.json": "69cb5cb3dd0ba78a414a5640db95326fdf55503ff73e31dc4646fc7b86d0f2f0"
+  },
+  "implementation_commit": "5fd42e4e26d8226ba859938ff562b7be55289ac1",
+  "jobs": [
+    {
+      "dependency": null,
+      "elapsed_seconds": 80,
+      "end_local": "2026-11-08T22:23:16",
+      "exit_code": "0:0",
+      "id": 8652037,
+      "maximum_rss_KiB": 2838340,
+      "node": "gpu3006",
+      "phase": "gpu-checks",
+      "scheduler_state": "COMPLETED",
+      "start_local": "2026-11-08T22:21:56",
+      "state": "completed"
+    },
+    {
+      "dependency": "afterok:8652037",
+      "elapsed_seconds": 110,
+      "end_local": "2026-11-08T22:25:36",
+      "exit_code": "0:0",
+      "id": 8652200,
+      "maximum_rss_KiB": 2549240,
+      "node": "gpu3002",
+      "phase": "tiny",
+      "scheduler_state": "COMPLETED",
+      "start_local": "2026-11-08T22:23:46",
+      "state": "completed"
+    },
+    {
+      "allocation_change": {
+        "evidence": [
+          "logs/nccl-allocation-before.txt",
+          "logs/nccl-allocation-after.txt"
+        ],
+        "from": "l40s-gcondo, 45 minutes",
+        "reason": "Scheduler estimated earlier compatible two-GPU allocation; same job and immutable code/inputs",
+        "to": "gpu / norm-gpu, ampere, 15 minutes"
+      },
+      "dependency": "afterok:8652037",
+      "elapsed_seconds": 4,
+      "end_local": "2026-11-08T22:40:57",
+      "exit_code": "1:0",
+      "id": 8652201,
+      "maximum_rss_KiB": 8368,
+      "node": "gpu2113",
+      "phase": "nccl-checks",
+      "reason": "Python standard-library files missing",
+      "scheduler_state": "FAILED",
+      "start_local": "2026-11-08T22:40:53",
+      "state": "failed_before_training"
+    },
+    {
+      "dependency": "afterok:8652200",
+      "elapsed_seconds": 1238,
+      "end_local": "2026-11-08T22:46:45",
+      "exit_code": "0:0",
+      "id": 8652202,
+      "maximum_rss_KiB": 2702288,
+      "node": "gpu3002",
+      "phase": "stages",
+      "retained": "attempts/stages-8652202",
+      "scheduler_state": "CANCELLED by 140430215",
+      "start_local": "2026-11-08T22:26:07",
+      "state": "cancelled_environment_file_loss"
+    },
+    {
+      "attempt": 2,
+      "cpus": 2,
+      "elapsed_seconds": 81,
+      "end_local": "2026-11-08T23:12:16",
+      "exit_code": "0:0",
+      "gpus": 2,
+      "id": 8654183,
+      "maximum_rss_KiB": 4818444,
+      "memory_GiB": 12,
+      "node": "gpu3006",
+      "partition": "gpu-debug",
+      "phase": "nccl-checks",
+      "remote_output": "runs/nccl-checks-home",
+      "scheduler_state": "COMPLETED",
+      "start_local": "2026-11-08T23:10:55",
+      "state": "completed",
+      "time_limit_minutes": 10
+    },
+    {
+      "attempt": 2,
+      "cpus": 2,
+      "elapsed_seconds": 1848,
+      "end_local": "2026-11-08T23:41:05",
+      "exit_code": "0:0",
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "gpus": 1,
+      "id": 8654184,
+      "maximum_rss_KiB": 3827728,
+      "memory_GiB": 8,
+      "node": "gpu2114",
+      "partition": "gpu-debug",
+      "phase": "stages",
+      "remote_output": "runs/stages-home",
+      "scheduler_state": "COMPLETED",
+      "start_local": "2026-11-08T23:10:17",
+      "state": "completed",
+      "time_limit_minutes": 60
+    }
+  ],
+  "limitations": [
+    "Tiny memorization accuracy is training-only and covers count bins 0 and 2.",
+    "Short one-seed stage diagnostics cannot establish convergence, physics rejection or joint-learning benefit.",
+    "Monitoring uses 2048 validation rows per source with C2 learning weights; C7's physics benchmark uses its separately specified weights and thresholds.",
+    "Count bins 1 and 3 remain in the vocabulary without real C2 support.",
+    "Controls share a reader cache, so update throughput is not a controlled hardware comparison.",
+    "PyTorch allocated/reserved memory excludes CUDA context and driver allocations; startup/evaluation/checkpoint costs are included only in total allocation time.",
+    "Exact restart was checked with worker count, GPU topology, precision and microbatch held fixed.",
+    "Scratch environment file loss remains unexplained; identical locked packages were recovered in Oscar home.",
+    "Reduce unknown-count reuse and freeze budgets, selection and stopping policy before C6."
+  ],
+  "next_checkpoint": "C6: freeze production sampling/budgets, then full training and three-seed paired comparisons when requested",
+  "observed_utc": "2026-11-09T04:46:35.456866+00:00",
+  "phase_runtimes": {
+    "gpu-checks": {
+      "attention_backend": "math",
+      "cublas_workspace_config": ":4096:8",
+      "deterministic_algorithms": true,
+      "driver": "NVIDIA L40S, 575.57.08",
+      "gpu": {
+        "bytes": 47665709056,
+        "capability": [
+          8,
+          9
+        ],
+        "name": "NVIDIA L40S"
+      },
+      "hostname": "gpu3006.oscar.ccv.brown.edu",
+      "nccl": [
+        2,
+        20,
+        5
+      ],
+      "pilot_python_sha256": "c24215f36d91bbce6697d222a88f1a99ac55407ed89ff9991e80bf7faedd7592",
+      "plan_hash": "ed469f51ed533fe7d7450e8f5347e93d37a928c4c1fe03cac5ea4a580ccaea7c",
+      "rank": 0,
+      "runtime": {
+        "packages": {
+          "PyYAML": "6.0.3",
+          "h5py": "3.13.0",
+          "numba": "0.59.1",
+          "numpy": "1.26.4",
+          "pytorch-lightning": "2.4.0",
+          "rich": "13.9.4",
+          "spanet": "2.2.0",
+          "torch": "2.3.1"
+        },
+        "python": "3.11.9",
+        "torch_cuda_build": "12.1"
+      },
+      "slurm_job_id": "8652037",
+      "tf32": false,
+      "training_python_sha256": "a7e7513d12c1999545b1a5d22ef39b1db9941d68b4e0351f57776c71d32b4367",
+      "world_size": 1
+    },
+    "nccl-checks": {
+      "attention_backend": "math",
+      "cublas_workspace_config": ":4096:8",
+      "deterministic_algorithms": true,
+      "driver": "NVIDIA L40S, 575.57.08\nNVIDIA L40S, 575.57.08",
+      "gpu": {
+        "bytes": 47665709056,
+        "capability": [
+          8,
+          9
+        ],
+        "name": "NVIDIA L40S"
+      },
+      "hostname": "gpu3006.oscar.ccv.brown.edu",
+      "nccl": [
+        2,
+        20,
+        5
+      ],
+      "pilot_python_sha256": "c24215f36d91bbce6697d222a88f1a99ac55407ed89ff9991e80bf7faedd7592",
+      "plan_hash": "ed469f51ed533fe7d7450e8f5347e93d37a928c4c1fe03cac5ea4a580ccaea7c",
+      "rank": 0,
+      "runtime": {
+        "packages": {
+          "PyYAML": "6.0.3",
+          "h5py": "3.13.0",
+          "numba": "0.59.1",
+          "numpy": "1.26.4",
+          "pytorch-lightning": "2.4.0",
+          "rich": "13.9.4",
+          "spanet": "2.2.0",
+          "torch": "2.3.1"
+        },
+        "python": "3.11.9",
+        "torch_cuda_build": "12.1"
+      },
+      "slurm_job_id": "8654183",
+      "tf32": false,
+      "training_python_sha256": "a7e7513d12c1999545b1a5d22ef39b1db9941d68b4e0351f57776c71d32b4367",
+      "world_size": 2
+    },
+    "stages": {
+      "attention_backend": "math",
+      "cublas_workspace_config": ":4096:8",
+      "deterministic_algorithms": true,
+      "driver": "NVIDIA GeForce RTX 3090, 575.57.08",
+      "gpu": {
+        "bytes": 25296044032,
+        "capability": [
+          8,
+          6
+        ],
+        "name": "NVIDIA GeForce RTX 3090"
+      },
+      "hostname": "gpu2114.oscar.ccv.brown.edu",
+      "nccl": [
+        2,
+        20,
+        5
+      ],
+      "pilot_python_sha256": "c24215f36d91bbce6697d222a88f1a99ac55407ed89ff9991e80bf7faedd7592",
+      "plan_hash": "ed469f51ed533fe7d7450e8f5347e93d37a928c4c1fe03cac5ea4a580ccaea7c",
+      "rank": 0,
+      "runtime": {
+        "packages": {
+          "PyYAML": "6.0.3",
+          "h5py": "3.13.0",
+          "numba": "0.59.1",
+          "numpy": "1.26.4",
+          "pytorch-lightning": "2.4.0",
+          "rich": "13.9.4",
+          "spanet": "2.2.0",
+          "torch": "2.3.1"
+        },
+        "python": "3.11.9",
+        "torch_cuda_build": "12.1"
+      },
+      "slurm_job_id": "8654184",
+      "tf32": false,
+      "training_python_sha256": "a7e7513d12c1999545b1a5d22ef39b1db9941d68b4e0351f57776c71d32b4367",
+      "world_size": 1
+    },
+    "tiny": {
+      "attention_backend": "math",
+      "cublas_workspace_config": ":4096:8",
+      "deterministic_algorithms": true,
+      "driver": "NVIDIA L40S, 575.57.08",
+      "gpu": {
+        "bytes": 47665709056,
+        "capability": [
+          8,
+          9
+        ],
+        "name": "NVIDIA L40S"
+      },
+      "hostname": "gpu3002.oscar.ccv.brown.edu",
+      "nccl": [
+        2,
+        20,
+        5
+      ],
+      "pilot_python_sha256": "c24215f36d91bbce6697d222a88f1a99ac55407ed89ff9991e80bf7faedd7592",
+      "plan_hash": "ed469f51ed533fe7d7450e8f5347e93d37a928c4c1fe03cac5ea4a580ccaea7c",
+      "rank": 0,
+      "runtime": {
+        "packages": {
+          "PyYAML": "6.0.3",
+          "h5py": "3.13.0",
+          "numba": "0.59.1",
+          "numpy": "1.26.4",
+          "pytorch-lightning": "2.4.0",
+          "rich": "13.9.4",
+          "spanet": "2.2.0",
+          "torch": "2.3.1"
+        },
+        "python": "3.11.9",
+        "torch_cuda_build": "12.1"
+      },
+      "slurm_job_id": "8652200",
+      "tf32": false,
+      "training_python_sha256": "a7e7513d12c1999545b1a5d22ef39b1db9941d68b4e0351f57776c71d32b4367",
+      "world_size": 1
+    }
+  },
+  "production_started": false,
+  "remote_root": "/oscar/scratch/jhuan166/grand-network/c5-20261108",
+  "scope": "Engineering training pilot; no C6 production or physics acceptance",
+  "stage_checkpoint_hashes": {
+    "stage-0-joint": "2c3ce24c5b12731022c98052cea956bcc6c5f021489805a91002fffac94c7808",
+    "stage-1-joint": "59d7ac5d06b36b62dc09e44f1e872d24b52485ca20b1f75dd060b43dd2747cd4",
+    "stage-2-joint": "9f81e31423295d0784f398120cd0d93a7baf3c3d43130de8a67a2c4231bb000c",
+    "stage-3-classifier_only": "249cbbf124a67b95f84105f6c7fc17806ed0bdf3330817ffec210417b966fd6b",
+    "stage-3-frozen_classifier": "d1755f8fd20c69126c81a06e42bd922d44acd8dcff56e9dd8a51589767daa786",
+    "stage-3-joint": "ae9b904362843c788f118b2af58a403e3831b552d3eda84004a3d7d36019aa48",
+    "stage-3-reconstruction_only": "3e16c2d9cee48edfea29b136a6f5f4d31502302a471a7da1350b3d9217bcb50c"
+  },
+  "stage_io": {
+    "stage-0-joint": {
+      "first_read_seconds": 1.4750868659466505,
+      "note": "Reader-cache first/repeat read; operating-system storage cache is not controlled",
+      "reader": {
+        "array_bytes": 18062692,
+        "blocks_cached": 4,
+        "max_rows_per_read": 4096,
+        "physical_blocks_read": 1394,
+        "rare_cache_hits": 0,
+        "rare_rows_cached": 279
+      },
+      "repeat_read_seconds": 0.003495743963867426
+    },
+    "stage-1-joint": {
+      "first_read_seconds": 1.7139075831510127,
+      "note": "Reader-cache first/repeat read; operating-system storage cache is not controlled",
+      "reader": {
+        "array_bytes": 18064860,
+        "blocks_cached": 4,
+        "max_rows_per_read": 4096,
+        "physical_blocks_read": 1410,
+        "rare_cache_hits": 0,
+        "rare_rows_cached": 281
+      },
+      "repeat_read_seconds": 0.003988216165453196
+    },
+    "stage-2-joint": {
+      "first_read_seconds": 86.07789718406275,
+      "note": "Reader-cache first/repeat read; operating-system storage cache is not controlled",
+      "reader": {
+        "array_bytes": 18203612,
+        "blocks_cached": 4,
+        "max_rows_per_read": 4096,
+        "physical_blocks_read": 1614,
+        "rare_cache_hits": 128,
+        "rare_rows_cached": 409
+      },
+      "repeat_read_seconds": 0.8968695709481835
+    },
+    "stage-3-classifier_only": {
+      "first_read_seconds": 0.795529858674854,
+      "note": "Reader-cache first/repeat read; operating-system storage cache is not controlled",
+      "reader": {
+        "array_bytes": 21583524,
+        "blocks_cached": 4,
+        "max_rows_per_read": 4096,
+        "physical_blocks_read": 5008,
+        "rare_cache_hits": 18393,
+        "rare_rows_cached": 3527
+      },
+      "repeat_read_seconds": 0.040215257089585066
+    },
+    "stage-3-frozen_classifier": {
+      "first_read_seconds": 0.7948293592780828,
+      "note": "Reader-cache first/repeat read; operating-system storage cache is not controlled",
+      "reader": {
+        "array_bytes": 21583524,
+        "blocks_cached": 4,
+        "max_rows_per_read": 4096,
+        "physical_blocks_read": 5020,
+        "rare_cache_hits": 28889,
+        "rare_rows_cached": 3527
+      },
+      "repeat_read_seconds": 0.04085325310006738
+    },
+    "stage-3-joint": {
+      "first_read_seconds": 0.837928808759898,
+      "note": "Reader-cache first/repeat read; operating-system storage cache is not controlled",
+      "reader": {
+        "array_bytes": 21583524,
+        "blocks_cached": 4,
+        "max_rows_per_read": 4096,
+        "physical_blocks_read": 4996,
+        "rare_cache_hits": 7897,
+        "rare_rows_cached": 3527
+      },
+      "repeat_read_seconds": 0.041024242993444204
+    },
+    "stage-3-reconstruction_only": {
+      "first_read_seconds": 0.8114593960344791,
+      "note": "Reader-cache first/repeat read; operating-system storage cache is not controlled",
+      "reader": {
+        "array_bytes": 21583524,
+        "blocks_cached": 4,
+        "max_rows_per_read": 4096,
+        "physical_blocks_read": 5032,
+        "rare_cache_hits": 39385,
+        "rare_rows_cached": 3527
+      },
+      "repeat_read_seconds": 0.03962439624592662
+    }
+  },
+  "state": "complete",
+  "summary": {
+    "gpu_restart": "one and two workers; float32 and AMP; all three interruption points",
+    "paired_controls_identical_final_sampler_positions": true,
+    "paired_controls_same_warmed_parent": true,
+    "plan_hash": "ed469f51ed533fe7d7450e8f5347e93d37a928c4c1fe03cac5ea4a580ccaea7c",
+    "production_authorized": false,
+    "review_before_C6": [
+      "Unknown-count background reuse and production sampling mixture",
+      "Production update budgets, validation selection and early stopping"
+    ],
+    "scope": "C5 engineering evidence only; no physics performance acceptance or C6 launch",
+    "stages": {
+      "stage-0-joint": {
+        "attempts": 40,
+        "elapsed_seconds": 58.94316339492798,
+        "events_per_second": 347.4533571057418,
+        "first_attempt_seconds": 2.056086403783411,
+        "median_attempt_seconds": 1.1956208690535277,
+        "peak_gpu_allocated_bytes": 175632896,
+        "peak_gpu_reserved_bytes": 197132288,
+        "peak_process_rss_bytes": 1995325440,
+        "reader": {
+          "array_bytes": 18064860,
+          "blocks_cached": 4,
+          "max_rows_per_read": 4096,
+          "physical_blocks_read": 1407,
+          "rare_cache_hits": 0,
+          "rare_rows_cached": 281
+        },
+        "skipped_empty_total": 0,
+        "skipped_nonfinite_total": 0,
+        "updates": 40
+      },
+      "stage-1-joint": {
+        "attempts": 20,
+        "elapsed_seconds": 46.85476175416261,
+        "events_per_second": 218.54769113387437,
+        "first_attempt_seconds": 1.2267387406900525,
+        "median_attempt_seconds": 1.204069285420701,
+        "peak_gpu_allocated_bytes": 175632896,
+        "peak_gpu_reserved_bytes": 197132288,
+        "peak_process_rss_bytes": 2009358336,
+        "reader": {
+          "array_bytes": 18064860,
+          "blocks_cached": 4,
+          "max_rows_per_read": 4096,
+          "physical_blocks_read": 1495,
+          "rare_cache_hits": 0,
+          "rare_rows_cached": 281
+        },
+        "skipped_empty_total": 0,
+        "skipped_nonfinite_total": 0,
+        "updates": 20
+      },
+      "stage-2-joint": {
+        "attempts": 40,
+        "elapsed_seconds": 1017.53126088297,
+        "events_per_second": 20.127145756906117,
+        "first_attempt_seconds": 0.5316145638935268,
+        "median_attempt_seconds": 35.704259660094976,
+        "peak_gpu_allocated_bytes": 78733824,
+        "peak_gpu_reserved_bytes": 79691776,
+        "peak_process_rss_bytes": 2105618432,
+        "reader": {
+          "array_bytes": 21583524,
+          "blocks_cached": 4,
+          "max_rows_per_read": 4096,
+          "physical_blocks_read": 4993,
+          "rare_cache_hits": 7641,
+          "rare_rows_cached": 3527
+        },
+        "skipped_empty_total": 0,
+        "skipped_nonfinite_total": 0,
+        "updates": 40
+      },
+      "stage-3-classifier_only": {
+        "attempts": 40,
+        "elapsed_seconds": 30.49814627878368,
+        "events_per_second": 671.5162230776991,
+        "first_attempt_seconds": 0.7102411049418151,
+        "median_attempt_seconds": 0.7051267481874675,
+        "peak_gpu_allocated_bytes": 100578816,
+        "peak_gpu_reserved_bytes": 100663296,
+        "peak_process_rss_bytes": 2134462464,
+        "reader": {
+          "array_bytes": 21583524,
+          "blocks_cached": 4,
+          "max_rows_per_read": 4096,
+          "physical_blocks_read": 5017,
+          "rare_cache_hits": 28633,
+          "rare_rows_cached": 3527
+        },
+        "skipped_empty_total": 0,
+        "skipped_nonfinite_total": 0,
+        "updates": 40
+      },
+      "stage-3-frozen_classifier": {
+        "attempts": 40,
+        "elapsed_seconds": 20.360433586873114,
+        "events_per_second": 1005.8724885507337,
+        "first_attempt_seconds": 0.46173061337321997,
+        "median_attempt_seconds": 0.44977527717128396,
+        "peak_gpu_allocated_bytes": 78733824,
+        "peak_gpu_reserved_bytes": 79691776,
+        "peak_process_rss_bytes": 2138779648,
+        "reader": {
+          "array_bytes": 21583524,
+          "blocks_cached": 4,
+          "max_rows_per_read": 4096,
+          "physical_blocks_read": 5029,
+          "rare_cache_hits": 39129,
+          "rare_rows_cached": 3527
+        },
+        "skipped_empty_total": 0,
+        "skipped_nonfinite_total": 0,
+        "updates": 40
+      },
+      "stage-3-joint": {
+        "attempts": 40,
+        "elapsed_seconds": 62.3497219029814,
+        "events_per_second": 328.4697890371938,
+        "first_attempt_seconds": 1.9901405218988657,
+        "median_attempt_seconds": 1.4918377306312323,
+        "peak_gpu_allocated_bytes": 178741248,
+        "peak_gpu_reserved_bytes": 199229440,
+        "peak_process_rss_bytes": 2134462464,
+        "reader": {
+          "array_bytes": 21583524,
+          "blocks_cached": 4,
+          "max_rows_per_read": 4096,
+          "physical_blocks_read": 5005,
+          "rare_cache_hits": 18137,
+          "rare_rows_cached": 3527
+        },
+        "skipped_empty_total": 0,
+        "skipped_nonfinite_total": 0,
+        "updates": 40
+      },
+      "stage-3-reconstruction_only": {
+        "attempts": 40,
+        "elapsed_seconds": 55.7575142942369,
+        "events_per_second": 367.30475271773037,
+        "first_attempt_seconds": 1.3527154265902936,
+        "median_attempt_seconds": 1.33646176639013,
+        "peak_gpu_allocated_bytes": 175632896,
+        "peak_gpu_reserved_bytes": 197132288,
+        "peak_process_rss_bytes": 2141179904,
+        "reader": {
+          "array_bytes": 21583524,
+          "blocks_cached": 4,
+          "max_rows_per_read": 4096,
+          "physical_blocks_read": 5041,
+          "rare_cache_hits": 49625,
+          "rare_rows_cached": 3527
+        },
+        "skipped_empty_total": 0,
+        "skipped_nonfinite_total": 0,
+        "updates": 40
+      }
+    },
+    "state": "engineering_gates_passed",
+    "tiny": {
+      "accuracy": {
+        "EVENT/extra_b_bin": 1.0,
+        "EVENT/w_decay": 1.0,
+        "full_assignment": 0.95391126278404,
+        "had_top": 0.95391126278404,
+        "lep_top": 1.0
+      },
+      "rows": 48,
+      "updates": 300
+    },
+    "verified_checkpoint_artifacts": {
+      "gpu-checks/float16-after_last_backward/roundtrip": "75ee00e31fee7d3bdcbcb3404669a8a0eca255c6d44fd8afffd21dca1901dc21",
+      "gpu-checks/float16-after_last_backward/saved": "7e24a93a7eda5891c57f045a68456a4a7d8e86ba81483cff1cbd5f17cf46d7fa",
+      "gpu-checks/float16-boundary/roundtrip": "75ee00e31fee7d3bdcbcb3404669a8a0eca255c6d44fd8afffd21dca1901dc21",
+      "gpu-checks/float16-boundary/saved": "1503c265258a17be2a7e058e3c13afbd3a3584785ecf1c51b3df93e060ef7cd7",
+      "gpu-checks/float16-mid_accumulation/roundtrip": "75ee00e31fee7d3bdcbcb3404669a8a0eca255c6d44fd8afffd21dca1901dc21",
+      "gpu-checks/float16-mid_accumulation/saved": "810b1bc0b6d5882e1a855c29988d5af1c9df51a0b9243cd77d3577724e7fc704",
+      "gpu-checks/float32-after_last_backward/roundtrip": "c7eaaa7905f9f50999056967ffa266922358070413698d35ba2c009f6a8a4d16",
+      "gpu-checks/float32-after_last_backward/saved": "250f8ac388ea7a8f63842a76ab5b704168603761d69b884f2ef51a8804ad30c2",
+      "gpu-checks/float32-boundary/roundtrip": "c7eaaa7905f9f50999056967ffa266922358070413698d35ba2c009f6a8a4d16",
+      "gpu-checks/float32-boundary/saved": "8012cf4f8b1b8470cfe86d1d0cdca811a882a0d0a566dc256057c6f2f1aa68e3",
+      "gpu-checks/float32-mid_accumulation/roundtrip": "c7eaaa7905f9f50999056967ffa266922358070413698d35ba2c009f6a8a4d16",
+      "gpu-checks/float32-mid_accumulation/saved": "b5f377a168c006d8796dd0f5c7c2520bf8395f8e796dc33bfff536b768d77a6b",
+      "nccl-checks/float16-after_last_backward/roundtrip": "7fa5fc54c9dec6656a6d03f399b130c9dbe25f372d3a226c62e312946cdafd72",
+      "nccl-checks/float16-after_last_backward/saved": "751e7eed6e9483bd958399c9ae4878fd05620d36c029a3793453491bdb947c4e",
+      "nccl-checks/float16-boundary/roundtrip": "7fa5fc54c9dec6656a6d03f399b130c9dbe25f372d3a226c62e312946cdafd72",
+      "nccl-checks/float16-boundary/saved": "72dc09ece5bb0e44c59717f4365bdc4bcfbc491050267f03e614a72da58cfb75",
+      "nccl-checks/float16-mid_accumulation/roundtrip": "7fa5fc54c9dec6656a6d03f399b130c9dbe25f372d3a226c62e312946cdafd72",
+      "nccl-checks/float16-mid_accumulation/saved": "3c4fe2897c29ac6ea7bdac2046d2bf1cb3a3663a6c4902396739519a0d30d021",
+      "nccl-checks/float32-after_last_backward/roundtrip": "0f8a7a659f6d2e0ed2666b0a881132bf3e0c37b2eab87ae94e891a5d84faec37",
+      "nccl-checks/float32-after_last_backward/saved": "bd759c1e5fce6549445685717b9783c42b82bfc6b5fab91334f4fab4152a9819",
+      "nccl-checks/float32-boundary/roundtrip": "0f8a7a659f6d2e0ed2666b0a881132bf3e0c37b2eab87ae94e891a5d84faec37",
+      "nccl-checks/float32-boundary/saved": "f3d1e0a65b6e3e56654ec05a320f20dd60e3c68624fc8290a00e86e670821b3e",
+      "nccl-checks/float32-mid_accumulation/roundtrip": "0f8a7a659f6d2e0ed2666b0a881132bf3e0c37b2eab87ae94e891a5d84faec37",
+      "nccl-checks/float32-mid_accumulation/saved": "8ce02a60e1502eb3097effa0e77319e785c38d1a2c124bc5be443ebee5ab6f75",
+      "stages/stage-0-joint/final": "2c3ce24c5b12731022c98052cea956bcc6c5f021489805a91002fffac94c7808",
+      "stages/stage-1-joint/final": "59d7ac5d06b36b62dc09e44f1e872d24b52485ca20b1f75dd060b43dd2747cd4",
+      "stages/stage-2-joint/final": "9f81e31423295d0784f398120cd0d93a7baf3c3d43130de8a67a2c4231bb000c",
+      "stages/stage-3-classifier_only/final": "249cbbf124a67b95f84105f6c7fc17806ed0bdf3330817ffec210417b966fd6b",
+      "stages/stage-3-frozen_classifier/final": "d1755f8fd20c69126c81a06e42bd922d44acd8dcff56e9dd8a51589767daa786",
+      "stages/stage-3-joint/final": "ae9b904362843c788f118b2af58a403e3831b552d3eda84004a3d7d36019aa48",
+      "stages/stage-3-reconstruction_only/final": "3e16c2d9cee48edfea29b136a6f5f4d31502302a471a7da1350b3d9217bcb50c",
+      "tiny/final": "0a660fd539e8227e8a21b3ce54471c24fa5a96564b3465b1ca69542cb4617af4"
+    }
+  },
+  "test_rows_read": 0,
+  "tests": {
+    "final_evidence_audit_exit_code": 0,
+    "git_diff_check": "passed",
+    "integration-tests": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 37
+    },
+    "report-tests": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "ruff_check": "passed",
+    "ruff_format": "8 files passed",
+    "shell_syntax": "passed",
+    "unique_tests_passed": 43
+  },
+  "upstream_commit": "46c68051fbc6178b932b8eec562c792886769511",
+  "validation_after": {
+    "stage-0-joint": {
+      "TT2Q": {
+        "full_assignment": {
+          "accuracy": 0.27611156644066887,
+          "correct_weight_sum": 216.3708837373463,
+          "eligible": 805,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 783.6357111966198
+        },
+        "had_top": {
+          "accuracy": 0.2782535217780207,
+          "correct_weight_sum": 218.04939643148342,
+          "eligible": 805,
+          "loss": 3.1408230000193322,
+          "loss_sum": 2461.2610653628503,
+          "weight_sum": 783.6357111966198
+        },
+        "lep_top": {
+          "accuracy": 0.572226691661387,
+          "correct_weight_sum": 448.41727048575984,
+          "eligible": 805,
+          "loss": 1.029634746748182,
+          "loss_sum": 806.8585570407631,
+          "weight_sum": 783.6357111966198
+        }
+      },
+      "TTBB": {
+        "full_assignment": {
+          "accuracy": 0.23394782778825665,
+          "correct_weight_sum": 173.3480880494775,
+          "eligible": 706,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 740.9690001754269
+        },
+        "had_top": {
+          "accuracy": 0.2623669118509136,
+          "correct_weight_sum": 194.40574835328582,
+          "eligible": 706,
+          "loss": 3.421032310448651,
+          "loss_sum": 2534.8788906409677,
+          "weight_sum": 740.9690001754269
+        },
+        "lep_top": {
+          "accuracy": 0.5375982763280928,
+          "correct_weight_sum": 398.34365730685977,
+          "eligible": 706,
+          "loss": 1.145537988120861,
+          "loss_sum": 848.8081377208844,
+          "weight_sum": 740.9690001754269
+        }
+      },
+      "TTCB": {
+        "full_assignment": {
+          "accuracy": 0.08594402144609015,
+          "correct_weight_sum": 63.209144858695296,
+          "eligible": 735,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 735.4687829955026
+        },
+        "had_top": {
+          "accuracy": 0.08594402144609015,
+          "correct_weight_sum": 63.209144858695296,
+          "eligible": 735,
+          "loss": 3.1348088721469196,
+          "loss_sum": 2305.554066121399,
+          "weight_sum": 735.4687829955026
+        },
+        "lep_top": {
+          "accuracy": 0.37938047473146524,
+          "correct_weight_sum": 279.02249604300675,
+          "eligible": 735,
+          "loss": 1.3476254926638103,
+          "loss_sum": 991.1364810231671,
+          "weight_sum": 735.4687829955026
+        }
+      }
+    },
+    "stage-1-joint": {
+      "TT2Q": {
+        "full_assignment": {
+          "accuracy": 0.28379363445531486,
+          "correct_weight_sum": 222.39082656946422,
+          "eligible": 805,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 783.6357111966198
+        },
+        "had_top": {
+          "accuracy": 0.28593558979266676,
+          "correct_weight_sum": 224.06933926360134,
+          "eligible": 805,
+          "loss": 3.1336794515409903,
+          "loss_sum": 2455.6631256705573,
+          "weight_sum": 783.6357111966198
+        },
+        "lep_top": {
+          "accuracy": 0.574179006931875,
+          "correct_weight_sum": 449.94717445122876,
+          "eligible": 805,
+          "loss": 1.0190925898367242,
+          "loss_sum": 798.5973464119066,
+          "weight_sum": 783.6357111966198
+        }
+      },
+      "TTBB": {
+        "full_assignment": {
+          "accuracy": 0.22458991744857237,
+          "correct_weight_sum": 166.41416658135034,
+          "eligible": 706,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 740.9690001754269
+        },
+        "had_top": {
+          "accuracy": 0.25309078149116204,
+          "correct_weight_sum": 187.53242331512376,
+          "eligible": 706,
+          "loss": 3.4139493981716633,
+          "loss_sum": 2529.630672212758,
+          "weight_sum": 740.9690001754269
+        },
+        "lep_top": {
+          "accuracy": 0.5362622708360403,
+          "correct_weight_sum": 397.3537186531848,
+          "eligible": 706,
+          "loss": 1.1374062402464478,
+          "loss_sum": 842.7827646287019,
+          "weight_sum": 740.9690001754269
+        }
+      },
+      "TTCB": {
+        "full_assignment": {
+          "accuracy": 0.08676810391972602,
+          "correct_weight_sum": 63.815231792668186,
+          "eligible": 735,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 735.4687829955026
+        },
+        "had_top": {
+          "accuracy": 0.08676810391972602,
+          "correct_weight_sum": 63.815231792668186,
+          "eligible": 735,
+          "loss": 3.1333522239605087,
+          "loss_sum": 2304.482746852487,
+          "weight_sum": 735.4687829955026
+        },
+        "lep_top": {
+          "accuracy": 0.38226912287137377,
+          "correct_weight_sum": 281.1470065749675,
+          "eligible": 735,
+          "loss": 1.3384216840768177,
+          "loss_sum": 984.3673671227681,
+          "weight_sum": 735.4687829955026
+        }
+      }
+    },
+    "stage-2-joint": {
+      "TT2Q": {
+        "EVENT/extra_b_bin": {
+          "accuracy": 0.09400393915548914,
+          "correct_weight_sum": 191.08246806390198,
+          "eligible": 2048,
+          "loss": 1.7298507758241777,
+          "loss_sum": 3516.2798346141235,
+          "weight_sum": 2032.7070310089678
+        },
+        "EVENT/w_decay": {
+          "accuracy": 0.8138772498524937,
+          "correct_weight_sum": 1654.3740081534063,
+          "eligible": 2048,
+          "loss": 0.5319220528318345,
+          "loss_sum": 1081.2416967399936,
+          "weight_sum": 2032.7070310089678
+        },
+        "full_assignment": {
+          "accuracy": null,
+          "correct_weight_sum": 0.0,
+          "eligible": 0,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 0.0
+        }
+      },
+      "TTBB": {
+        "EVENT/extra_b_bin": {
+          "accuracy": 0.3798490552315299,
+          "correct_weight_sum": 798.2363897088604,
+          "eligible": 2048,
+          "loss": 1.5339111768219313,
+          "loss_sum": 3223.4481119719603,
+          "weight_sum": 2101.456825323181
+        },
+        "EVENT/w_decay": {
+          "accuracy": 0.7233445879411197,
+          "correct_weight_sum": 1520.07742138945,
+          "eligible": 2048,
+          "loss": 0.5899048441454421,
+          "loss_sum": 1239.6595610206466,
+          "weight_sum": 2101.456825323181
+        },
+        "full_assignment": {
+          "accuracy": null,
+          "correct_weight_sum": 0.0,
+          "eligible": 0,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 0.0
+        }
+      },
+      "TTCB": {
+        "EVENT/extra_b_bin": {
+          "accuracy": 0.1717385910193982,
+          "correct_weight_sum": 347.5227124075792,
+          "eligible": 2048,
+          "loss": 1.6778684093757632,
+          "loss_sum": 3395.2612352770134,
+          "weight_sum": 2023.5563267683142
+        },
+        "EVENT/w_decay": {
+          "accuracy": 0.47902508917612446,
+          "correct_weight_sum": 969.3342498831025,
+          "eligible": 2048,
+          "loss": 0.7441067791312254,
+          "loss_sum": 1505.7419807021836,
+          "weight_sum": 2023.5563267683142
+        },
+        "full_assignment": {
+          "accuracy": null,
+          "correct_weight_sum": 0.0,
+          "eligible": 0,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 0.0
+        }
+      }
+    },
+    "stage-3-classifier_only": {
+      "TT2Q": {
+        "EVENT/extra_b_bin": {
+          "accuracy": 0.4001730933443679,
+          "correct_weight_sum": 813.4346604617047,
+          "eligible": 2048,
+          "loss": 1.5947914958099496,
+          "loss_sum": 3241.7438865261934,
+          "weight_sum": 2032.7070310089678
+        },
+        "EVENT/w_decay": {
+          "accuracy": 0.8948185357151985,
+          "correct_weight_sum": 1818.9039290254332,
+          "eligible": 2048,
+          "loss": 0.5039347971500241,
+          "loss_sum": 1024.3518053369319,
+          "weight_sum": 2032.7070310089678
+        },
+        "full_assignment": {
+          "accuracy": null,
+          "correct_weight_sum": 0.0,
+          "eligible": 0,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 0.0
+        }
+      },
+      "TTBB": {
+        "EVENT/extra_b_bin": {
+          "accuracy": 0.4672965069119853,
+          "correct_weight_sum": 982.0034338998726,
+          "eligible": 2048,
+          "loss": 1.5377206570259312,
+          "loss_sum": 3231.4535701475893,
+          "weight_sum": 2101.456825323181
+        },
+        "EVENT/w_decay": {
+          "accuracy": 0.7909872923809846,
+          "correct_weight_sum": 1662.2256443179226,
+          "eligible": 2048,
+          "loss": 0.5681990807304617,
+          "loss_sum": 1194.0458363433859,
+          "weight_sum": 2101.456825323181
+        },
+        "full_assignment": {
+          "accuracy": null,
+          "correct_weight_sum": 0.0,
+          "eligible": 0,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 0.0
+        }
+      },
+      "TTCB": {
+        "EVENT/extra_b_bin": {
+          "accuracy": 0.4692726196625401,
+          "correct_weight_sum": 949.5995784972738,
+          "eligible": 2048,
+          "loss": 1.5501796702208686,
+          "loss_sum": 3136.8758793030574,
+          "weight_sum": 2023.5563267683142
+        },
+        "EVENT/w_decay": {
+          "accuracy": 0.4427411492683138,
+          "correct_weight_sum": 895.911653722571,
+          "eligible": 2048,
+          "loss": 0.7477854761324153,
+          "loss_sum": 1513.1860312932051,
+          "weight_sum": 2023.5563267683142
+        },
+        "full_assignment": {
+          "accuracy": null,
+          "correct_weight_sum": 0.0,
+          "eligible": 0,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 0.0
+        }
+      }
+    },
+    "stage-3-frozen_classifier": {
+      "TT2Q": {
+        "EVENT/extra_b_bin": {
+          "accuracy": 0.3101412862055678,
+          "correct_weight_sum": 630.4263730762223,
+          "eligible": 2048,
+          "loss": 1.6263084990643712,
+          "loss_sum": 3305.8087206377886,
+          "weight_sum": 2032.7070310089678
+        },
+        "EVENT/w_decay": {
+          "accuracy": 0.8581224816753601,
+          "correct_weight_sum": 1744.3116019683684,
+          "eligible": 2048,
+          "loss": 0.5128926260252012,
+          "loss_sum": 1042.5604470740795,
+          "weight_sum": 2032.7070310089678
+        },
+        "full_assignment": {
+          "accuracy": null,
+          "correct_weight_sum": 0.0,
+          "eligible": 0,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 0.0
+        }
+      },
+      "TTBB": {
+        "EVENT/extra_b_bin": {
+          "accuracy": 0.4126009882212191,
+          "correct_weight_sum": 867.0631628325702,
+          "eligible": 2048,
+          "loss": 1.5397623078582594,
+          "loss_sum": 3235.7440112241125,
+          "weight_sum": 2101.456825323181
+        },
+        "EVENT/w_decay": {
+          "accuracy": 0.760981741478421,
+          "correct_weight_sum": 1599.1702745761481,
+          "eligible": 2048,
+          "loss": 0.5754959690152163,
+          "loss_sum": 1209.379932033004,
+          "weight_sum": 2101.456825323181
+        },
+        "full_assignment": {
+          "accuracy": null,
+          "correct_weight_sum": 0.0,
+          "eligible": 0,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 0.0
+        }
+      },
+      "TTCB": {
+        "EVENT/extra_b_bin": {
+          "accuracy": 0.36909246159775505,
+          "correct_weight_sum": 746.8793858286283,
+          "eligible": 2048,
+          "loss": 1.5826452821610986,
+          "loss_sum": 3202.5718737471148,
+          "weight_sum": 2023.5563267683142
+        },
+        "EVENT/w_decay": {
+          "accuracy": 0.46468915975152963,
+          "correct_weight_sum": 940.3246891958596,
+          "eligible": 2048,
+          "loss": 0.7454184253638355,
+          "loss_sum": 1508.3961707346637,
+          "weight_sum": 2023.5563267683142
+        },
+        "full_assignment": {
+          "accuracy": null,
+          "correct_weight_sum": 0.0,
+          "eligible": 0,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 0.0
+        }
+      }
+    },
+    "stage-3-joint": {
+      "TT2Q": {
+        "EVENT/extra_b_bin": {
+          "accuracy": 0.3896487426286494,
+          "correct_weight_sum": 792.0417387650593,
+          "eligible": 2048,
+          "loss": 1.603283866050794,
+          "loss_sum": 3259.006387224689,
+          "weight_sum": 2032.7070310089678
+        },
+        "EVENT/w_decay": {
+          "accuracy": 0.8785288517025275,
+          "correct_weight_sum": 1785.7917737999624,
+          "eligible": 2048,
+          "loss": 0.5192637072385081,
+          "loss_sum": 1055.5109886514977,
+          "weight_sum": 2032.7070310089678
+        },
+        "full_assignment": {
+          "accuracy": 0.29094707921734725,
+          "correct_weight_sum": 227.99652134306518,
+          "eligible": 805,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 783.6357111966198
+        },
+        "had_top": {
+          "accuracy": 0.2930890345546991,
+          "correct_weight_sum": 229.6750340372023,
+          "eligible": 805,
+          "loss": 3.1095771184406544,
+          "loss_sum": 2436.775676729978,
+          "weight_sum": 783.6357111966198
+        },
+        "lep_top": {
+          "accuracy": 0.5867436213443463,
+          "correct_weight_sum": 459.793255002257,
+          "eligible": 805,
+          "loss": 1.0057436627446206,
+          "loss_sum": 788.136650436374,
+          "weight_sum": 783.6357111966198
+        }
+      },
+      "TTBB": {
+        "EVENT/extra_b_bin": {
+          "accuracy": 0.4515364487124927,
+          "correct_weight_sum": 948.8843520290583,
+          "eligible": 2048,
+          "loss": 1.5447491337539838,
+          "loss_sum": 3246.223610539381,
+          "weight_sum": 2101.456825323181
+        },
+        "EVENT/w_decay": {
+          "accuracy": 0.7653447033480336,
+          "correct_weight_sum": 1608.3388505756704,
+          "eligible": 2048,
+          "loss": 0.5817906903116279,
+          "loss_sum": 1222.6080170648554,
+          "weight_sum": 2101.456825323181
+        },
+        "full_assignment": {
+          "accuracy": 0.23491507480100948,
+          "correct_weight_sum": 174.06478810143963,
+          "eligible": 706,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 740.9690001754269
+        },
+        "had_top": {
+          "accuracy": 0.26728237259559495,
+          "correct_weight_sum": 198.04795238667393,
+          "eligible": 706,
+          "loss": 3.3900441542250004,
+          "loss_sum": 2511.9176275066493,
+          "weight_sum": 740.9690001754269
+        },
+        "lep_top": {
+          "accuracy": 0.550583562210228,
+          "correct_weight_sum": 407.96535160393756,
+          "eligible": 706,
+          "loss": 1.1249741147799641,
+          "loss_sum": 833.570945051746,
+          "weight_sum": 740.9690001754269
+        }
+      },
+      "TTCB": {
+        "EVENT/extra_b_bin": {
+          "accuracy": 0.494158123345386,
+          "correct_weight_sum": 999.9567969195128,
+          "eligible": 2048,
+          "loss": 1.5402286018328237,
+          "loss_sum": 3116.7393319083253,
+          "weight_sum": 2023.5563267683142
+        },
+        "EVENT/w_decay": {
+          "accuracy": 0.467075609753053,
+          "correct_weight_sum": 945.1538051949585,
+          "eligible": 2048,
+          "loss": 0.731325001839168,
+          "loss_sum": 1479.8773343954974,
+          "weight_sum": 2023.5563267683142
+        },
+        "full_assignment": {
+          "accuracy": 0.08505355658936337,
+          "correct_weight_sum": 62.55423575421818,
+          "eligible": 735,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 735.4687829955026
+        },
+        "had_top": {
+          "accuracy": 0.08505355658936337,
+          "correct_weight_sum": 62.55423575421818,
+          "eligible": 735,
+          "loss": 3.1312211328954347,
+          "loss_sum": 2302.9153959004043,
+          "weight_sum": 735.4687829955026
+        },
+        "lep_top": {
+          "accuracy": 0.3770767457699437,
+          "correct_weight_sum": 277.328175307325,
+          "eligible": 735,
+          "loss": 1.3403013480540902,
+          "loss_sum": 985.7498013005733,
+          "weight_sum": 735.4687829955026
+        }
+      }
+    },
+    "stage-3-reconstruction_only": {
+      "TT2Q": {
+        "full_assignment": {
+          "accuracy": 0.2942548347693297,
+          "correct_weight_sum": 230.58859671750753,
+          "eligible": 805,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 783.6357111966198
+        },
+        "had_top": {
+          "accuracy": 0.2963967901066816,
+          "correct_weight_sum": 232.26710941164464,
+          "eligible": 805,
+          "loss": 3.109823747249199,
+          "loss_sum": 2436.9689438717633,
+          "weight_sum": 783.6357111966198
+        },
+        "lep_top": {
+          "accuracy": 0.5940447753683405,
+          "correct_weight_sum": 465.5147000284058,
+          "eligible": 805,
+          "loss": 1.0013639698476515,
+          "loss_sum": 784.704566678235,
+          "weight_sum": 783.6357111966198
+        }
+      },
+      "TTBB": {
+        "full_assignment": {
+          "accuracy": 0.2357236548814011,
+          "correct_weight_sum": 174.66392087516917,
+          "eligible": 706,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 740.9690001754269
+        },
+        "had_top": {
+          "accuracy": 0.2690255194718722,
+          "correct_weight_sum": 199.339570184748,
+          "eligible": 706,
+          "loss": 3.390320694429051,
+          "loss_sum": 2512.122535225153,
+          "weight_sum": 740.9690001754269
+        },
+        "lep_top": {
+          "accuracy": 0.5570892411898262,
+          "correct_weight_sum": 412.7858580529127,
+          "eligible": 706,
+          "loss": 1.1201839611426743,
+          "loss_sum": 830.0215897004366,
+          "weight_sum": 740.9690001754269
+        }
+      },
+      "TTCB": {
+        "full_assignment": {
+          "accuracy": 0.08388418349035098,
+          "correct_weight_sum": 61.69419834421987,
+          "eligible": 735,
+          "loss": null,
+          "loss_sum": 0.0,
+          "weight_sum": 735.4687829955026
+        },
+        "had_top": {
+          "accuracy": 0.08388418349035098,
+          "correct_weight_sum": 61.69419834421987,
+          "eligible": 735,
+          "loss": 3.1309662027050065,
+          "loss_sum": 2302.727902703501,
+          "weight_sum": 735.4687829955026
+        },
+        "lep_top": {
+          "accuracy": 0.38092551079778353,
+          "correct_weight_sum": 280.158821838386,
+          "eligible": 735,
+          "loss": 1.337964179935442,
+          "loss_sum": 984.0308871086952,
+          "weight_sum": 735.4687829955026
+        }
+      }
+    }
+  },
+  "validation_cache": {
+    "loading_seconds": 341.47065621893853,
+    "note": "Fixed, checksum-verified C2 observables and supervision cached in CPU memory",
+    "rows": 6144
+  },
+  "worktree": "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c5-20261108"
+}
