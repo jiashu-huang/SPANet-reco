@@ -16,6 +16,11 @@ aggregation and idempotent submission. The frozen 49,152-row validation cache an
 runtime were verified again after transfer. See the
 [machine-readable launch record](c6-validation-2026-11-09.json).
 
+The first **1,000-batch trained checkpoints** from seeds 101 and 202 were copied
+to BRUX and verified against their Oscar hashes, runtime, model specification,
+sampler and selection state. Seed 101 had 1,000 optimizer updates; seed 202 had
+999 after one safe AMP overflow skip. Full C6 training remains in progress.
+
 C6 trains three new models, using seeds **101, 202, 303**. Each seed has its own
 background pretraining and signal adaptation. Four comparison arms then start
 from that seed's identical warmed weights. C3 architecture, C4 losses, C2 data

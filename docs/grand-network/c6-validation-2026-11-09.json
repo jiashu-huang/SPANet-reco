@@ -1,5 +1,25 @@
 {
   "C6_complete": false,
+  "archived_trained_checkpoints": [
+    {
+      "batches": 1000,
+      "checkpoint_hash": "9059fc86ca54ef787bcf7a4e307f113b886c36f256e24ee2ccd1b4da811d1231",
+      "cpu_MC_optimizer_updates": 0,
+      "local_path": "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c6-20261109/outputs/c6-oscar-20261109-v1/seed-101/stage-0/snapshots/batch-00001000-c777d3cda82f4192a4e12d5cf7a9801d",
+      "seed": 101,
+      "state": "verified",
+      "updates": 1000
+    },
+    {
+      "batches": 1000,
+      "checkpoint_hash": "102e817a60b5c5bb937f634075b9d51d6cf93eec0bf3a294b2c3a4f9096d3d34",
+      "cpu_MC_optimizer_updates": 0,
+      "local_path": "/isilon/export/home/jhuan166/Vcb/worktrees/grand-network-c6-20261109/outputs/c6-oscar-20261109-v1/seed-202/stage-0/snapshots/batch-00001000-84fde20b39214ba49a0b82bc27220422",
+      "seed": 202,
+      "state": "verified",
+      "updates": 999
+    }
+  ],
   "base_commit": "6340a56",
   "baseline": "B0 native SPANet",
   "checkpoint": "C6",
@@ -156,7 +176,7 @@
     "train/matched/TTCB": 842752
   },
   "state": "production_training_in_progress",
-  "training_checkpoint_status": "All initial checkpoints written; first 1000-batch production checkpoints still pending at this launch snapshot",
+  "training_checkpoint_status": "The first 1000-batch checkpoints from seeds 101 and 202 were copied to BRUX and verified against the Oscar hashes, runtime, specification, sampler and controller state. Seed 202 has 999 optimizer updates after one safe AMP skip.",
   "training_started": true,
   "validation_cache_counts": {
     "TT2Q": 16384,
