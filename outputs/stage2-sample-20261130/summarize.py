@@ -10,7 +10,7 @@ DIR/<source>/labels.npz, one row per selected event in part order:
                 3 TT2Q with at most 2 jets carrying a b hadron
                 4 TT2Q with 3 or more such jets (the part that overlaps the TTBB sample)
                 5 TTBB
-    expected    expected events at 124/fb carried by the row (finalWeight scaled to the
+    expected    expected events at 109.82/fb carried by the row (finalWeight scaled to the
                 whole selected sample); 0 for fake events, which are not a physical sample
     m_w, m_top  W-pair and hadronic-top mass from the constrained assignment
     cand        slot of the charm candidate, the top-scoring jet's partner in the W pair
@@ -18,7 +18,8 @@ DIR/<source>/labels.npz, one row per selected event in part order:
     full_correct_free, stage1_set (real TTCB: the fully matched biased events stage 1 was
     validated on), top_is_w_charm (TT2Q: the top-scoring jet is the W's own charm jet),
     n_b_hadron_jets (-1 where the source does not store it)
-and DIR/summary.json.
+and DIR/summary.json. Its keys `expected_at_124fb` and `expected_selected_at_124fb` keep the
+luminosity label the script was written with; the values are at 109.82/fb.
 """
 
 from __future__ import annotations
@@ -205,7 +206,7 @@ def main() -> int:
         json.dump(summary, handle, indent=1)
     for source, s in summary["sources"].items():
         print(f"{source:14s} read {s['rows_read']:>9,}  selected {s['selected']:>9,} ({100 * s['selected'] / s['rows_read']:.1f}%)"
-              + (f"  expected at 124/fb {s['expected_selected_at_124fb']:,.0f}" if s["expected_selected_at_124fb"] is not None else ""))
+              + (f"  expected at 109.82/fb {s['expected_selected_at_124fb']:,.0f}" if s["expected_selected_at_124fb"] is not None else ""))
     for name, e in summary["by_kind"].items():
         print(f"{name:48s} {e['raw_events']:>9,} raw  {e['expected_at_124fb']:>12,.0f} expected  free has top in pair "
               f"{100 * e['free_has_top_in_pair']['value']:.1f}%  m_W median {e['m_w_median']:.1f}  in 62-95 {100 * e['m_w_in_62_95']['value']:.1f}%")

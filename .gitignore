@@ -9,9 +9,23 @@ __pycache__/
 
 # Local datasets and generated artifacts
 /data/
-# Study folders: results are ignored; the scripts listed in outputs/README.md are tracked
-# by name (git add -f).
-/outputs/
+# Study folders: results are ignored; the scripts listed in outputs/README.md are tracked.
+/outputs/*
+!/outputs/README.md
+!/outputs/stage1-background-survival-20261117/
+/outputs/stage1-background-survival-20261117/*
+!/outputs/stage1-background-survival-20261117/extract.py
+!/outputs/stage2-sample-20261130/
+/outputs/stage2-sample-20261130/*
+!/outputs/stage2-sample-20261130/make_sample.py
+!/outputs/stage2-sample-20261130/summarize.py
+!/outputs/stage2-baseline-20261130/
+/outputs/stage2-baseline-20261130/*
+!/outputs/stage2-baseline-20261130/features.py
+!/outputs/stage2-baseline-20261130/baseline.py
+!/outputs/stage2-network-20261130/
+/outputs/stage2-network-20261130/*
+!/outputs/stage2-network-20261130/compare.py
 /checkpoints/
 /runs/
 /wandb/

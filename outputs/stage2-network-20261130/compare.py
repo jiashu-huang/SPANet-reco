@@ -92,7 +92,7 @@ def main() -> int:
     }
     path = args.out or args.runs / "comparison.json"
     path.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
-    print("Background events per target event (124/fb); target kept = share of the real target TTCB above the cut")
+    print("Background events per target event (109.82/fb); target kept = share of the real target TTCB above the cut")
     print("kept  " + "  ".join(f"seed {seed:>4}" for seed in seeds) + "       mean    trees   trees/network")
     for k in POINTS:
         s = out["summary"][k]

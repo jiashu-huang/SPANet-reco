@@ -1,11 +1,14 @@
 # Study scripts under `outputs/`
 
 Each study has a folder `outputs/<study>-<date>/` that holds its scripts beside their
-results. Git ignores the folder (`/outputs/` in `.gitignore`). The scripts below are tracked
-by name (`git add -f`) because the stage-2 training files and the numbers stage 2 is compared
-with are built by them. Their results, logs and figures stay out of the repository.
+results. Git ignores what is in these folders, except the scripts below, which `.gitignore`
+lists by name: the stage-2 training files and the numbers stage 2 is compared with are built
+by them. Their results, logs and figures stay out of the repository. To track another script,
+add its line to `.gitignore`.
 
-The scripts were first committed exactly as they ran between 2026-11-17 and 2026-12-01. Each
+The scripts were first committed exactly as they ran between 2026-11-17 and 2026-12-01
+(commit `a57aa4c`); the only change since is the luminosity label in the text and printouts
+of `summarize.py` and `compare.py`. Each
 `source.json` of the stage-2 sample records the sha256 of `make_sample.py`
 (`26b1b60ec3cd2f5ead30f867bbb670e2155c8861e13f279fce995633af9ced06`), so that file must not
 be edited; a changed selection or reconstruction belongs in a new study folder.
@@ -65,6 +68,7 @@ PYTHONPATH=src $TORCH outputs/stage2-network-20261130/compare.py outputs/stage2-
 ## Luminosity label
 
 The expected events are sums of `finalWeight` and correspond to 109.82 fb-1. The scripts were
-written when the label was 124 fb-1. `summarize.py` therefore writes the keys
-`expected_at_124fb` and `expected_selected_at_124fb` to `summary.json`; the key names are kept
-so that the existing files stay readable. See `docs/stage2/PLAN.md`.
+written when the label was 124 fb-1. Their text and printouts now say 109.82. `summarize.py`
+still writes the keys `expected_at_124fb` and `expected_selected_at_124fb` to `summary.json`:
+the key names are kept so that the existing files and a rerun agree. See
+`docs/stage2/PLAN.md`.
