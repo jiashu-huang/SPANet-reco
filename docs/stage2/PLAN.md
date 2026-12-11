@@ -13,7 +13,7 @@ is applied. Stage 1 is the version 2 network, seed 101, batch 29,000. Its assign
 with the top-scoring jet forced into the W pair: that jet is called the W's b jet and the
 other jet of the pair is the charm candidate.
 
-| Kind | Source file | Events | Expected at 124 fb-1 | Role |
+| Kind | Source file | Events | Expected at 109.82 fb-1 | Role |
 | --- | --- | --- | --- | --- |
 | Fake TTCB version 2, training files | `fake-v2-train.h5` | 5,030,565 | | trains the TTCB output |
 | Fake TTCB version 2, held-out files | `fake-holdout.h5` | 265,674 | | scored only |
@@ -25,6 +25,16 @@ other jet of the pair is the charm candidate.
 
 Real TTCB is never used for training or for choosing a checkpoint. TT2Q is every 9th file of
 its sample and TTBB every 3rd, as in the baseline.
+
+### Correction on 2026-12-11: the luminosity is 109.82 fb-1, not 124
+
+The expected events are sums of `finalWeight`, scaled up from the files read to the whole
+selected sample and by nothing else. The skims are those of the C1 campaign of 2026-11-04,
+and the processor has normalised 2024 MC to 109.82 fb-1 since 2026-09-12. Until this
+correction the column above and the `combine` printout said 124 fb-1. Only the label was
+wrong; no number in this plan changed. The stage-2 sample keeps the old name in its files
+(`expected_at_124fb` in `summary.json`, written by
+`outputs/stage2-sample-20261130/summarize.py`), and the figures made from it carry it too.
 
 ## Outputs
 

@@ -380,7 +380,7 @@ def combine(args):
     output = args.output or args.runs[0].parent / f"combined-seed-{records[0]['seed']}.json"
     write_json(output, result)
     reference = read_json(args.reference)["at_target_kept"] if args.reference else None
-    print(f"seed {result['seed']}: expected events at 124/fb; target kept = share of the real target TTCB above the cut")
+    print(f"seed {result['seed']}: expected events at 109.82/fb; target kept = share of the real target TTCB above the cut")
     print("kept  target   TT2Q    TTBB   other  bkg/target" + ("   trees bkg/target" if reference else ""))
     for k, row in result["at_target_kept"].items():
         line = (f"{k:>3}%  {row[exam.TARGET]['expected']:6.1f}  {row['TT2Q, at most 2 b-hadron jets']['expected']:7.1f}  "
