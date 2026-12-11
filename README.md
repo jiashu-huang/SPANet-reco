@@ -1,11 +1,46 @@
 # SPANet-reco
 
-Event reconstruction for the Vcb analysis with SPANet, in semileptonic ttbar
-signal (TTtoLNuCB, W to cb) and background (TTtoLNu2Q) MC. The immediate goal is
-to select the two hadronic-W daughter jets in each event, as an unordered pair;
-b-tagging of those jets is applied afterwards, outside SPANet.
+Event reconstruction and event selection for the Vcb analysis with SPANet, in
+semileptonic ttbar MC: signal TTtoLNuCB (W to cb), and backgrounds TTtoLNu2Q and
+TTBB. The goal is to find the two jets of the hadronic W, as an unordered pair,
+and to select W to cb events. In a selected event the jet with the highest b
+score is taken as the W's b jet, and its partner in the W pair is the charm
+candidate.
 
 ## Status
+
+2026-12-11
+
+**The current approach has two stages.** Both are implemented, tested and
+trained on Oscar.
+
+| Stage | What it does | Plan | Code |
+| --- | --- | --- | --- |
+| 1 | A SPANet that learns the jet assignment only. It trains on fake TTCB (TT2Q events in which the jet of the W's down-type quark is given a drawn b score) and is judged on real TTCB. | [docs/stage1/PLAN.md](docs/stage1/PLAN.md) | `src/spanet_reco/stage1/` |
+| 2 | A second network that runs on the events passing the stage-1 selection and says which kind of event it is: TTCB, TT2Q or TTBB. It is compared with a boosted-tree baseline. | [docs/stage2/PLAN.md](docs/stage2/PLAN.md) | `src/spanet_reco/stage2/` |
+
+Per jet, both stages see the kinematics and the raw UParT b score, and stage 2
+also sees stage 1's answer. The PNet b score, the charm tags, the charge inputs
+and the lepton charge are hidden from both. A fake b jet's other tagger outputs
+are still those of a light jet, so they are not written to the training files.
+
+Six stage-1 runs (fake TTCB version 1 and version 2, three seeds each) and six
+stage-2 runs (three seeds, two folds each) have been trained. Run folders and
+checkpoints are under `outputs/`, which Git ignores. So are the scripts that
+made the stage-2 sample and the boosted-tree baseline; they are not in the
+repository yet.
+
+**The Grand Network is retired.** The joint model of C0 to C6, which
+reconstructed and classified events in one network, is no longer pursued. Its
+code is still in use: stage 1 trains the Grand Network's reconstruction part
+with the same input schema (`grand`), dataset code (`c2`) and training engine
+(`training`), and stage 2 uses the same dataset helpers and encoder settings.
+The C5 pilot and C6 campaign code (`pilot`, `production`) and the documents in
+`docs/grand-network/` are kept as a record. The two status notes below are
+historical, and the Pipeline and Model sections further down describe the
+September seven-jet model.
+
+### Grand Network, as of 2026-11-09
 
 **The Grand Network's C6 campaign has started on Oscar.** Three seeds are submitted
 for fresh TT2Q/TTBB pretraining, signal adaptation, head warmup and four paired
@@ -23,9 +58,8 @@ The [C2 dataset](docs/grand-network/c2-dataset.md) is complete: the 2024
 TT2Q/TTCB/TTBB dataset retains 82,734,098 events in protected splits, including
 32,626,960 events with full reconstruction truth. Full integrity, source readback
 and native SPANet loading passed.
-The seven-jet workflow below describes the earlier model.
 
-2026-09-23
+### Seven-jet SPANet, as of 2026-09-23
 
 - The September 8 Summer24 MC is extracted and built into training, validation,
   and test files (`data/datasets/mc20260908-v1`, not in Git); see
@@ -63,7 +97,9 @@ W mass chi-square: `alpha * L_SPANet + (1 - alpha) * <chi2>`.
 
 | Document | Contents |
 | --- | --- |
-| [README-extraction.md](README-extraction.md) | How the current dataset was made, with event counts |
+| [Stage 1 plan](docs/stage1/PLAN.md) | Assignment-only training on fake TTCB: runs, sets, inputs, targets and what to report |
+| [Stage 2 plan](docs/stage2/PLAN.md) | The TTCB / TT2Q / TTBB classifier after stage 1: events, inputs, model, split, training and what to report |
+| [README-extraction.md](README-extraction.md) | How the September dataset was made, with event counts |
 | [docs/running.md](docs/running.md) | Commands for every step, including the transfer to Oscar and Slurm |
 | [docs/oscar.md](docs/oscar.md) | Command-line route on Oscar: setup, transfer, submission, monitoring, results, and comparison |
 | [docs/features.md](docs/features.md) | Choosing training features: the extraction mapping and the SPANet event file |
@@ -86,7 +122,10 @@ W mass chi-square: `alpha * L_SPANet + (1 - alpha) * <chi2>`.
 | Path | Contents |
 | --- | --- |
 | `configs/` | Extraction mapping, SPANet event file, and SPANet options |
-| `src/spanet_reco/` | Target reading (`root_io`, `targets`), dataset build (`build_dataset`, `features`), and training (`model`, `train`) |
+| `src/spanet_reco/` | September model: target reading (`root_io`, `targets`), dataset build (`build_dataset`, `features`), and training (`model`, `train`) |
+| `src/spanet_reco/stage1/`, `stage2/` | The two stages: converters, data, models, and the training and evaluation commands |
+| `src/spanet_reco/c2/`, `grand/`, `training/` | C2 dataset code, Grand Network schema and model, and the training engine; used by the two stages |
+| `src/spanet_reco/pilot/`, `production/` | C5 pilot and C6 campaign of the retired Grand Network |
 | `scripts/` | Extraction, training, Slurm, comparison, and fixture preparation |
 | `tests/` | Tests with synthetic ROOT and HDF5 files; `spanet_model_checks.py` needs SPANet |
 | `environment.yml`, `environment-spanet-gpu.yml` | Development environment, and the SPANet training environment for a GPU node |
