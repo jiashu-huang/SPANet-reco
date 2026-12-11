@@ -9,6 +9,8 @@ __pycache__/
 
 # Local datasets and generated artifacts
 /data/
+# Study folders: results are ignored; the scripts listed in outputs/README.md are tracked
+# by name (git add -f).
 /outputs/
 /checkpoints/
 /runs/

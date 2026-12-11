@@ -1,0 +1,70 @@
+# Study scripts under `outputs/`
+
+Each study has a folder `outputs/<study>-<date>/` that holds its scripts beside their
+results. Git ignores the folder (`/outputs/` in `.gitignore`). The scripts below are tracked
+by name (`git add -f`) because the stage-2 training files and the numbers stage 2 is compared
+with are built by them. Their results, logs and figures stay out of the repository.
+
+The scripts were first committed exactly as they ran between 2026-11-17 and 2026-12-01. Each
+`source.json` of the stage-2 sample records the sha256 of `make_sample.py`
+(`26b1b60ec3cd2f5ead30f867bbb670e2155c8861e13f279fce995633af9ced06`), so that file must not
+be edited; a changed selection or reconstruction belongs in a new study folder.
+
+## The chain that builds the stage-2 inputs
+
+All commands run from the repository root on BRUX. The paths of the datasets are those of
+`src/spanet_reco/stage1/layout.py`.
+
+| Step | Script | Environment | Reads | Writes |
+| --- | --- | --- | --- | --- |
+| 1 | `stage1-background-survival-20261117/extract.py` | `spanet-reco` (uproot) | C2 training files of TTCB, TT2Q, TTBB | `stage1-background-survival-20261117/<sample>/part-*.npz` |
+| 2 | `stage2-sample-20261130/make_sample.py` | torch | step 1, the stage-1 handover files, a stage-1 checkpoint | `stage2-sample-20261130/<source>/part-*.npz`, `source.json` |
+| 3 | `stage2-sample-20261130/summarize.py` | `spanet-reco` | step 2 | `<source>/labels.npz`, `summary.json` |
+| 4 | `python -m spanet_reco.stage2.convert` | `spanet-reco` | steps 2 and 3 | the stage-2 HDF5 files and `manifest.json` |
+| 5 | `stage2-baseline-20261130/features.py`, then `baseline.py` | `ttbar` (xgboost) | steps 2 and 3 | `features-*.npz`, `baseline.json`, `scores-*.npz` |
+| 6 | `stage2-network-20261130/compare.py` | torch | step 4, the run folders copied back from Oscar | `runs/comparison.json` |
+
+```
+# 1. Stage-1 inputs and truth of every selected event. TTCB: the validation half.
+#    TT2Q: odd event numbers of every 9th file. TTBB: every 3rd file.
+cd outputs/stage1-background-survival-20261117
+PYTHONPATH=../../src micromamba run -n spanet-reco python extract.py TTCB TTCB
+PYTHONPATH=../../src micromamba run -n spanet-reco python extract.py TT2Q TT2Q --every 9
+PYTHONPATH=../../src micromamba run -n spanet-reco python extract.py TTBB TTBB --every 3
+cd ../..
+
+# 2. Events that pass the stage-1 selection, with stage 1's free and constrained assignment.
+#    The checkpoint is fake TTCB version 2, seed 101, batch 29,000.
+TORCH=/isilon/export/home/jhuan166/Vcb/environments/grand-network-c3-20261108/bin/python
+PYTHONPATH=src $TORCH outputs/stage2-sample-20261130/make_sample.py \
+    outputs/stage1-oscar-20261117/runs/v2-seed-101/batch-00029000 \
+    fake-v2-train fake-holdout TTCB TT2Q TTBB
+
+# 3. Kind of every event, expected events, masses and truth flags.
+micromamba run -n spanet-reco python outputs/stage2-sample-20261130/summarize.py
+
+# 4. The stage-2 training files.
+PYTHONPATH=src micromamba run -n spanet-reco python -m spanet_reco.stage2.convert \
+    outputs/stage2-sample-20261130 OUT
+
+# 5. Boosted-tree baseline: the 47 reconstructed quantities, then the trees.
+cd outputs/stage2-baseline-20261130
+micromamba run -n ttbar python features.py
+micromamba run -n ttbar python baseline.py
+cd ../..
+
+# 6. The network runs against the trees, per seed and for the average of D over the seeds.
+PYTHONPATH=src $TORCH outputs/stage2-network-20261130/compare.py outputs/stage2-network-20261130/runs
+```
+
+`baseline-reference.json`, which the stage-2 dataset folder carries and `combine` and
+`compare.py` print beside the network's numbers, is a cut of `baseline.json`: the entries
+`at_target_kept` and `at_fake_holdout_kept` of its last step (`4 + b scores`) and its
+`reference` entry, unchanged.
+
+## Luminosity label
+
+The expected events are sums of `finalWeight` and correspond to 109.82 fb-1. The scripts were
+written when the label was 124 fb-1. `summarize.py` therefore writes the keys
+`expected_at_124fb` and `expected_selected_at_124fb` to `summary.json`; the key names are kept
+so that the existing files stay readable. See `docs/stage2/PLAN.md`.

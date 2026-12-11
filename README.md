@@ -26,9 +26,10 @@ are still those of a light jet, so they are not written to the training files.
 
 Six stage-1 runs (fake TTCB version 1 and version 2, three seeds each) and six
 stage-2 runs (three seeds, two folds each) have been trained. Run folders and
-checkpoints are under `outputs/`, which Git ignores. So are the scripts that
-made the stage-2 sample and the boosted-tree baseline; they are not in the
-repository yet.
+checkpoints are under `outputs/`, which Git ignores. The scripts that made the
+stage-2 sample, the boosted-tree baseline and the comparison of the two live
+there too and are tracked by name; [outputs/README.md](outputs/README.md) gives
+the order in which they run.
 
 **The Grand Network is retired.** The joint model of C0 to C6, which
 reconstructed and classified events in one network, is no longer pursued. Its
