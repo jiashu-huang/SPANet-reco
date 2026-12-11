@@ -26,6 +26,7 @@ SAMPLING_POLICY = "stage2-class-balanced-passes-v1"
 INPUTS = ("jets", "mask", "score_valid", "roles", "event", "overflow_score_valid", "stage1")
 LABELS = ("class", "kind", "weight", "expected", "fold", "validation", "file_index", "fully_matched",
           "w_pair_correct", "top_is_w_charm")
+OPTIONAL_LABELS = ("charm_jet",)  # in the files made from a sample that has them (convert.py)
 
 
 def derived_seed(*parts) -> int:
@@ -56,6 +57,7 @@ class LoadedSource:
             if file.attrs["source"] != name or int(file.attrs["n_events"]) != self.rows:
                 raise ValueError(f"Source name or size disagrees with the manifest: {path}")
             self.labels = {key: file[f"labels/{key}"][...] for key in LABELS}
+            self.labels.update({key: file[f"labels/{key}"][...] for key in OPTIONAL_LABELS if key in file["labels"]})
             self.inputs = {key: torch.from_numpy(file[f"inputs/{key}"][...]) for key in INPUTS} if inputs else None
         if any(len(v) != self.rows for v in self.labels.values()):
             raise ValueError(f"Inconsistent column length: {path}")
@@ -110,10 +112,9 @@ class Stage2Data:
         return assemble(*(columns[key][index].to(device) for key in INPUTS))
 
     def labels_for_exam(self) -> dict:
-        return {
-            name: {key: s.labels[key] for key in ("kind", "expected", "weight", "fully_matched", "w_pair_correct", "top_is_w_charm")}
-            for name, s in self.sources.items()
-        }
+        keys = ("kind", "expected", "weight", "fully_matched", "w_pair_correct", "top_is_w_charm")
+        keys += tuple(key for key in OPTIONAL_LABELS if all(key in s.labels for s in self.sources.values()))
+        return {name: {key: s.labels[key] for key in keys} for name, s in self.sources.items()}
 
 
 class BalancedSampler:

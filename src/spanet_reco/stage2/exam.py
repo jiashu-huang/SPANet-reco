@@ -10,6 +10,11 @@ working points are the cuts on D that keep given shares of the real target TTCB 
 top-scoring jet is the W's b jet). TT2Q with 3 or more b-hadron jets is listed but left out of
 the background sum, and other real TTCB counts as background.
 
+"Fake TTCB" in the two fake sets means the fully matched fake TTCB (kind 0), whatever else the
+files hold, so the fake working points do not move when fake events with a missing jet are
+added. Those events (kinds 6 and 7) and the split of the real target by whether the W's charm
+quark has a jet are listed when the files hold them.
+
 numpy only.
 """
 
@@ -35,13 +40,22 @@ def groups(data: dict) -> dict:
     """Named sets of events: (source, rows, weight used for shares and yields).
 
     `data[source]` holds kind, expected, weight, fully_matched, w_pair_correct and
-    top_is_w_charm, one entry per event.
+    top_is_w_charm, one entry per event, and charm_jet if the files have it.
     """
-    t, q = data["TTCB"], data["TT2Q"]
-    everything = lambda source: np.ones(len(data[source]["kind"]), bool)  # noqa: E731
+    t, q, held, train = data["TTCB"], data["TT2Q"], data["fake-holdout"], data["fake-v2-train"]
+    extra = {}
+    for kind, name in ((6, "a top's b jet missing"), (7, "the W's charm jet missing")):
+        if (held["kind"] == kind).any():
+            extra[f"fake TTCB, held out, {name}"] = ("fake-holdout", held["kind"] == kind, "weight")
+        if (train["kind"] == kind).any():
+            extra[f"fake TTCB, training files, {name}"] = ("fake-v2-train", train["kind"] == kind, "weight")
+    if "charm_jet" in t:
+        target = t["kind"] == 1
+        extra["real target TTCB, a jet missing, the W's charm quark has a jet"] = ("TTCB", target & ~t["fully_matched"] & t["charm_jet"], "expected")
+        extra["real target TTCB, the W's charm quark has no jet"] = ("TTCB", target & ~t["charm_jet"], "expected")
     return {
-        FAKE: ("fake-holdout", everything("fake-holdout"), "weight"),
-        "fake TTCB, training files": ("fake-v2-train", everything("fake-v2-train"), "weight"),
+        FAKE: ("fake-holdout", held["kind"] == 0, "weight"),
+        "fake TTCB, training files": ("fake-v2-train", train["kind"] == 0, "weight"),
         TARGET: ("TTCB", t["kind"] == 1, "expected"),
         "real target TTCB, all four jets matched": ("TTCB", (t["kind"] == 1) & t["fully_matched"], "expected"),
         "real target TTCB, a jet missing": ("TTCB", (t["kind"] == 1) & ~t["fully_matched"], "expected"),
@@ -50,6 +64,7 @@ def groups(data: dict) -> dict:
         "TTBB": ("TTBB", data["TTBB"]["kind"] == 5, "expected"),
         "left out: TT2Q, 3 or more b-hadron jets": ("TT2Q", q["kind"] == 4, "expected"),
         "part of TT2Q: top-scoring jet is the W's charm jet": ("TT2Q", (q["kind"] == 3) & q["top_is_w_charm"], "expected"),
+        **extra,
     }
 
 

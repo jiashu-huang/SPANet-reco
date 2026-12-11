@@ -18,7 +18,7 @@ import h5py
 import numpy as np
 
 SOURCES = ("fake-v2-train", "fake-holdout", "TTCB", "TT2Q", "TTBB")
-TRAINS = {"fake-v2-train": {0: 0}, "TT2Q": {3: 1}, "TTBB": {5: 2}}  # source -> kind -> class
+SIGNALS = {"matched": (0,), "w-pair": (0, 6), "all": (0, 6, 7)}  # kinds of fake TTCB that train the TTCB output
 XXT = np.float32(0.9739)
 
 
@@ -44,6 +44,9 @@ def main() -> int:
     args = parser.parse_args()
     manifest = json.loads((args.data / "manifest.json").read_text())
     stats = manifest["stage1_standardisation"]
+    signal = manifest.get("signal", "matched")  # files written before 2026-12-11 have no entry
+    check(list(SIGNALS[signal]) == manifest.get("signal_kinds", [0]), "signal kinds")
+    trains = {"fake-v2-train": {kind: 0 for kind in SIGNALS[signal]}, "TT2Q": {3: 1}, "TTBB": {5: 2}}  # source -> kind -> class
     report = {"sources": {}, "checks": []}
     raw, classes = {}, {}
     for source in SOURCES:
@@ -55,7 +58,8 @@ def main() -> int:
         with h5py.File(path, "r") as file:
             check(bool(file.attrs["complete"]) and int(file.attrs["n_events"]) == n == record["n_events"], f"{source}: row count")
             names = sorted(f"{g}/{k}" for g in file for k in file[g])
-            check(names == sorted([
+            optional = ["labels/charm_jet"] if "charm_jet" in labels else []
+            check(names == sorted(optional + [
                 "inputs/jets", "inputs/mask", "inputs/score_valid", "inputs/roles", "inputs/event",
                 "inputs/overflow_score_valid", "inputs/stage1", "labels/class", "labels/kind", "labels/weight",
                 "labels/expected", "labels/fold", "labels/validation", "labels/file_index", "labels/fully_matched",
@@ -63,10 +67,11 @@ def main() -> int:
             h = {name: file[name][...] for name in names}
         # Labels: copied columns, then the class, fold and validation flag derived here.
         for stored, key in (("kind", "kind"), ("weight", "train_weight"), ("expected", "expected"), ("file_index", "file_index"),
-                            ("fully_matched", "stage1_set"), ("w_pair_correct", "w_pair_correct"), ("top_is_w_charm", "top_is_w_charm")):
+                            ("fully_matched", "stage1_set"), ("w_pair_correct", "w_pair_correct"), ("top_is_w_charm", "top_is_w_charm"),
+                            *((name.split("/")[1],) * 2 for name in optional)):
             check(np.array_equal(h[f"labels/{stored}"], labels[key]), f"{source}: labels/{stored}")
         wanted = np.full(n, -1)
-        for kind, index in TRAINS.get(source, {}).items():
+        for kind, index in trains.get(source, {}).items():
             wanted[labels["kind"] == kind] = index
         check(np.array_equal(h["labels/class"], wanted), f"{source}: class")
         files = np.unique(labels["file_index"])
@@ -158,6 +163,7 @@ def main() -> int:
         total = mine["TT2Q, at most 2 b-hadron jets"] + mine["TTBB"]
         check(abs(shares["TT2Q"] - mine["TT2Q, at most 2 b-hadron jets"] / total) < 1e-12, "background shares")
         report["checks"].append("expected yields and the background shares in D equal the boosted-tree baseline's")
+    report["signal"] = signal
     report["passed"] = True
     if args.output:
         args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")

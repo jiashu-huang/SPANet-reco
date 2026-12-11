@@ -122,6 +122,56 @@ a jet missing.
 seed. The baseline to compare with (`baseline-reference.json`), at target kept 5 / 10 / 20 /
 25%: 3.96 / 7.47 / 21.64 / 33.38 background events per target event.
 
+## Addition on 2026-12-11: fake TTCB with a jet missing
+
+The training signal above is fully matched fake TTCB: all four quarks have a jet and both top
+b jets carry a b hadron. The real target is not like that in more than half of its events:
+
+| Real target TTCB | Events | Expected at 109.82 fb-1 | Share |
+| --- | --- | --- | --- |
+| All four jets matched | 104,995 | 437 | 42.9% |
+| A jet missing, the W's charm quark has a jet | 85,191 | 359 | 35.2% |
+| The W's charm quark has no jet | 53,173 | 223 | 21.9% |
+
+At the cut that keeps 10% of the target, the six runs of 2026-12-01 (average of D over the
+seeds) keep 21.8% of the fully matched target and 1.2% of the rest. In the second row the
+charm jet is in the event and stage 1's charm candidate is the W's charm jet in 71.8% of the
+events (90.5% in the first row). In the third row no candidate can be right.
+
+Fake events for the second and third row are made from the pool events that version 2 leaves
+out (`outputs/fake-ttcb-missing-jet-20261211/produce_missing.py`): same source files, even
+event numbers and W flavour; the jet of the W's down-type quark is among the ten retained
+jets; the event is not fully matched. The draw is version 2's own code, so the fake jet is
+again strictly top-scoring and above XXT, and the event carries its chance. Run in version 2's
+mode with version 2's seed, the script reproduces version 2's events, drawn scores, chances
+and scaled inputs exactly (60 files, 34,608 events).
+
+| Fake TTCB | Kind | Training files | Held-out files | Share of the training weight |
+| --- | --- | --- | --- | --- |
+| Fully matched (version 2) | 0 | 5,030,565 | 265,674 | 43.3% |
+| The W pair has its jets, a top's b jet is missing or carries no b hadron | 6 | 2,988,170 | 157,515 | 35.2% |
+| The W's charm jet is missing | 7 | 2,183,966 | 114,641 | 21.5% |
+
+Of the 9,192,594 pool events with a charm W daughter that are not fully matched, 3,731,602
+have no retained jet for the W's down-type quark and cannot be faked, and 16,700 have zero
+chance. The weight shares of the three kinds agree with the real target's (43.3 / 35.2 / 21.5%
+against 42.9 / 35.2 / 21.9%), and stage 1 finds the W pair in 71.0% of kind 6, against 71.8%
+in the real target's second row. The weight is `|finalWeight| x FakeTTCB_Chance` for every
+kind, so a training class that holds several kinds has them in these proportions.
+
+The new events join the two fake files (`outputs/stage2-sample-20261211`); the events of
+2026-11-30 keep their rows, folds and labels. `convert --signal` says which kinds train the
+TTCB output: `matched` (kind 0, the plan above), `w-pair` (kinds 0 and 6) or `all`. The files
+of `stage2-handover-20261211-v1` are written with `w-pair`: the charm candidate of kind 7
+cannot be the W's charm jet, and the sample exists to collect charm jets. Kind 7 is scored and
+listed, like the other kinds that train nothing. The stage-1 values are standardised again
+with the new TTCB class; nothing else changes for the events of 2026-11-30.
+
+The exam keeps its working points: "fake TTCB" in the two fake rows still means kind 0. It
+lists kinds 6 and 7 and splits the real target by the three rows of the first table.
+`outputs/stage2-network-20261211/fixed_background.py` compares trainings at the same expected
+background instead of the same share of the target.
+
 ## Slurm
 
 One L40S GPU per run, settings as in stage 1: partition `l40s-gcondo`, QOS

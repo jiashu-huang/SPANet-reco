@@ -124,6 +124,55 @@ def test_converter_fixes_class_fold_and_inputs(stage2_folder):
     assert np.abs(balanced).max() < 1e-5  # the three classes together have mean zero
 
 
+def test_signal_option_chooses_the_fake_kinds_that_train_and_the_exam_lists_them(tmp_path, monkeypatch):
+    sample = tmp_path / "sample"
+    for seed, source in enumerate(SOURCES):
+        _, labels = synthetic_source(sample, source, seed)
+        if source.startswith("fake"):  # a third fully matched, a third without a top b jet, a third without the charm jet
+            labels["kind"] = (np.array([0, 6, 7])[np.arange(SIZES[source]) % 3]).astype(np.int8)
+        labels["charm_jet"] = np.arange(SIZES[source]) % 3 != 2
+        np.savez(sample / source / "labels.npz", **labels)
+    for signal, kinds in (("matched", (0,)), ("w-pair", (0, 6)), ("all", (0, 6, 7))):
+        out = tmp_path / signal
+        monkeypatch.setattr("sys.argv", ["convert", str(sample), str(out), "--signal", signal])
+        assert convert.main() == 0
+        manifest = json.loads((out / "manifest.json").read_text())
+        assert manifest["signal"] == signal and manifest["signal_kinds"] == list(kinds)
+        with h5py.File(out / "fake-v2-train.h5", "r") as file:
+            trained, kind = file["labels/class"][...] == 0, file["labels/kind"][...]
+            assert np.array_equal(file["labels/charm_jet"][...], np.arange(SIZES["fake-v2-train"]) % 3 != 2)
+        assert np.array_equal(trained, np.isin(kind, kinds))
+        with h5py.File(out / "fake-holdout.h5", "r") as file:
+            assert (file["labels/class"][...] == -1).all()  # the hold-out trains nothing, whatever its kinds
+    # The exam: the fake working points are those of the fully matched fake events alone.
+    data = {}
+    for source in SOURCES:
+        with h5py.File(tmp_path / "w-pair" / f"{source}.h5", "r") as file:
+            data[source] = {key: file[f"labels/{key}"][...] for key in ("kind", "expected", "weight", "fully_matched", "w_pair_correct", "top_is_w_charm", "charm_jet")}
+    rng = np.random.default_rng(5)
+    score = {source: rng.normal(size=SIZES[source]).astype(np.float32) for source in SOURCES}
+    held = data["fake-holdout"]
+    score["fake-holdout"][held["kind"] != 0] += 100.0  # must not move the fake working points
+    result = exam.table(data, score)
+    row = result["at_fake_holdout_kept"]["50"]
+    matched = held["kind"] == 0
+    assert row["threshold"] == exam.threshold_at(score["fake-holdout"][matched], held["weight"][matched], 0.5)
+    assert row[exam.FAKE]["raw_events_kept"] < matched.sum() and row["fake TTCB, held out, a top's b jet missing"]["share_kept"] == 1.0
+    assert row["fake TTCB, held out, the W's charm jet missing"]["raw_events_kept"] == (held["kind"] == 7).sum()
+    t = data["TTCB"]
+    target = result["expected_before_any_cut"]
+    parts = ("real target TTCB, all four jets matched", "real target TTCB, a jet missing")
+    assert target[exam.TARGET] == pytest.approx(sum(target[name] for name in parts))
+    assert target["real target TTCB, the W's charm quark has no jet"] == pytest.approx(t["expected"][(t["kind"] == 1) & ~t["charm_jet"]].sum())
+    # A sample without these kinds refuses the option instead of training on nothing new.
+    plain = tmp_path / "plain"
+    for seed, source in enumerate(SOURCES):
+        synthetic_source(plain, source, seed)
+    monkeypatch.setattr("sys.argv", ["convert", str(plain), str(tmp_path / "refused"), "--signal", "w-pair"])
+    with pytest.raises(SystemExit, match="no event of kind 6"):
+        convert.main()
+
+
 def test_inputs_carry_the_role_flags_and_nothing_on_padding(stage2_folder):
     torch = pytest.importorskip("torch")
     pytest.importorskip("spanet")

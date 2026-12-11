@@ -33,10 +33,23 @@ KINDS = {
     3: "TT2Q, at most 2 b-hadron jets",
     4: "TT2Q, 3 or more b-hadron jets",
     5: "TTBB",
+    # Fake TTCB that is not fully matched (outputs/fake-ttcb-missing-jet-20261211). Kind 0 is
+    # the fully matched fake TTCB of version 2.
+    6: "fake TTCB, a top's b jet missing",  # the W pair has its jets
+    7: "fake TTCB, the W's charm jet missing",
 }
-# (source, kind) -> class it trains. Everything else is scored and never trained on: real
-# TTCB, the fake hold-out, and TT2Q with 3 or more b-hadron jets (an overlap with TTBB).
-TRAIN_CLASS = {("fake-v2-train", 0): 0, ("TT2Q", 3): 1, ("TTBB", 5): 2}
+# Which kinds of fake TTCB train the TTCB output. "matched" is the plan of 2026-11-30.
+SIGNALS = {"matched": (0,), "w-pair": (0, 6), "all": (0, 6, 7)}
+
+
+def train_class(signal: str = "matched") -> dict:
+    """(source, kind) -> class it trains. Everything else is scored and never trained on: real
+    TTCB, the fake hold-out, TT2Q with 3 or more b-hadron jets (an overlap with TTBB), and the
+    kinds of fake TTCB that `signal` leaves out."""
+    return {**{("fake-v2-train", kind): 0 for kind in SIGNALS[signal]}, ("TT2Q", 3): 1, ("TTBB", 5): 2}
+
+
+TRAIN_CLASS = train_class()
 
 ROLES = ("w_b", "w_charm_candidate", "had_top_b", "lep_top_b")
 JET_CHANNELS = (*SHOWN_JET, "UParTB_valid", *(f"is_{role}" for role in ROLES))

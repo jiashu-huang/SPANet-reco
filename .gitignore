@@ -26,6 +26,16 @@ __pycache__/
 !/outputs/stage2-network-20261130/
 /outputs/stage2-network-20261130/*
 !/outputs/stage2-network-20261130/compare.py
+!/outputs/fake-ttcb-missing-jet-20261211/
+/outputs/fake-ttcb-missing-jet-20261211/*
+!/outputs/fake-ttcb-missing-jet-20261211/produce_missing.py
+!/outputs/stage2-sample-20261211/
+/outputs/stage2-sample-20261211/*
+!/outputs/stage2-sample-20261211/add_missing.py
+!/outputs/stage2-sample-20261211/summarize.py
+!/outputs/stage2-network-20261211/
+/outputs/stage2-network-20261211/*
+!/outputs/stage2-network-20261211/fixed_background.py
 /checkpoints/
 /runs/
 /wandb/

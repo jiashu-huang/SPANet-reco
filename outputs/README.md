@@ -65,6 +65,35 @@ PYTHONPATH=src $TORCH outputs/stage2-network-20261130/compare.py outputs/stage2-
 `at_target_kept` and `at_fake_holdout_kept` of its last step (`4 + b scores`) and its
 `reference` entry, unchanged.
 
+## Fake TTCB with a jet missing (2026-12-11)
+
+Four more scripts are tracked. They add fake TTCB events that are not fully matched to the
+stage-2 sample; `docs/stage2/PLAN.md` says why.
+
+| Step | Script | Environment | Reads | Writes |
+| --- | --- | --- | --- | --- |
+| A | `fake-ttcb-missing-jet-20261211/produce_missing.py` | `spanet-reco` | C2 training files of TT2Q, the b-score template | `fake-ttcb-missing-jet-20261211/{train,holdout}/part-*.npz`, `produce.json` |
+| B | `stage2-sample-20261211/add_missing.py` | torch | step A, the sample of 2026-11-30, the same stage-1 checkpoint | `stage2-sample-20261211/<source>/part-*.npz` (links to the old parts, new parts from 100), `source.json` |
+| C | `stage2-sample-20261211/summarize.py` | `spanet-reco` | step B | `<source>/labels.npz`, `summary.json` |
+| D | `python -m spanet_reco.stage2.convert --signal w-pair` | `spanet-reco` | steps B and C | the stage-2 HDF5 files and `manifest.json` |
+| E | `stage2-network-20261211/fixed_background.py` | torch | step D, run folders | a table of trainings at the same expected background |
+
+```
+PYTHONPATH=src micromamba run -n spanet-reco python \
+    outputs/fake-ttcb-missing-jet-20261211/produce_missing.py outputs/fake-ttcb-missing-jet-20261211
+PYTHONPATH=src $TORCH outputs/stage2-sample-20261211/add_missing.py \
+    outputs/stage1-oscar-20261117/runs/v2-seed-101/batch-00029000
+micromamba run -n spanet-reco python outputs/stage2-sample-20261211/summarize.py
+PYTHONPATH=src micromamba run -n spanet-reco python -m spanet_reco.stage2.convert \
+    outputs/stage2-sample-20261211 OUT --signal w-pair
+micromamba run -n spanet-reco python scripts/check_stage2_readback.py outputs/stage2-sample-20261211 OUT
+```
+
+`produce_missing.py` imports the draw from the version-2 production script and the template
+sampler, which live in the Grand Network C6 worktree
+(`outputs/fake-ttcb-production-v2-20261114`, `outputs/wcb-btag-template-20261112`) and are not
+in the repository. `produce_missing.py --mode matched --seed 20261114` reproduces version 2.
+
 ## Luminosity label
 
 The expected events are sums of `finalWeight` and correspond to 109.82 fb-1. The scripts were

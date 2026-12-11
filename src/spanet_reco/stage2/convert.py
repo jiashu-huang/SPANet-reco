@@ -1,6 +1,6 @@
 """Write the stage-2 training files from the stage-2 sample (BRUX).
 
-    python -m spanet_reco.stage2.convert SAMPLE OUT
+    python -m spanet_reco.stage2.convert SAMPLE OUT [--signal matched|w-pair|all]
 
 SAMPLE is outputs/stage2-sample-20261130 (make_sample.py and summarize.py): per source the
 parts part-*.npz with the stage-1 inputs and stage 1's answer, and labels.npz. OUT receives
@@ -8,7 +8,13 @@ one HDF5 file per source and manifest.json. Rows keep the order of labels.npz.
 
 Every event that passes stage 1 is written, also the kinds that are never trained on, because
 all of them are scored. The class, the fold and the validation flag of every event are fixed
-here (layout.TRAIN_CLASS, layout.split), not at training time.
+here (layout.train_class, layout.split), not at training time.
+
+--signal says which kinds of fake TTCB train the TTCB output (layout.SIGNALS): `matched`, the
+default, is fully matched fake TTCB only; `w-pair` adds the fake events in which a top's b jet
+is missing; `all` also adds those in which the W's charm jet is missing. The last two need a
+sample that holds these kinds (outputs/stage2-sample-20261211). If the sample's labels carry
+`charm_jet` (the W's charm quark has a retained jet), it is written as a label for the exam.
 """
 
 from __future__ import annotations
@@ -28,14 +34,17 @@ from .layout import (
     KINDS,
     MAX_JETS,
     ROLES,
+    SIGNALS,
     SOURCES,
     SPLIT_RULE,
     STAGE1_VALUES,
     STANDARDISED,
-    TRAIN_CLASS,
     split,
     stage1_values,
+    train_class,
 )
+
+OPTIONAL_LABELS = ("charm_jet",)  # written only if the sample's labels hold them
 
 CHUNK = 32768
 
@@ -58,7 +67,7 @@ def parts_of(sample: Path, source: str) -> list[Path]:
     return paths
 
 
-def first_pass(sample: Path, source: str) -> dict:
+def first_pass(sample: Path, source: str, trains: dict) -> dict:
     """Labels of one source and the eight stage-1 values before standardising."""
     labels = dict(np.load(sample / source / "labels.npz"))
     n = len(labels["kind"])
@@ -85,7 +94,7 @@ def first_pass(sample: Path, source: str) -> dict:
         raise ValueError(f"{source}: a stage-1 value is not finite")
     fold, validation = split(labels["file_index"])
     classes = np.full(n, -1, np.int8)
-    for (name, kind), index in TRAIN_CLASS.items():
+    for (name, kind), index in trains.items():
         if name == source:
             classes[labels["kind"] == kind] = index
     return {"labels": labels, "values": values, "fold": fold, "validation": validation, "class": classes, "n": n}
@@ -164,6 +173,7 @@ def write_source(sample: Path, out: Path, source: str, record: dict, stats: dict
             ("labels/fully_matched", labels["stage1_set"].astype(bool)),
             ("labels/w_pair_correct", labels["w_pair_correct"].astype(bool)),
             ("labels/top_is_w_charm", labels["top_is_w_charm"].astype(bool)),
+            *((f"labels/{key}", labels[key].astype(bool)) for key in OPTIONAL_LABELS if key in labels),
         ):
             file.create_dataset(name, data=array, chunks=(min(CHUNK, n), *array.shape[1:]), compression="gzip", compression_opts=4, shuffle=True)
         file.attrs["complete"] = True
@@ -191,12 +201,17 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("sample", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--signal", choices=tuple(SIGNALS), default="matched", help="kinds of fake TTCB that train the TTCB output")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     if any(args.out.glob("*.h5")) or (args.out / "manifest.json").exists():
         raise SystemExit(f"{args.out} already holds stage-2 files")
     started = time.time()
-    first = {source: first_pass(args.sample, source) for source in SOURCES}
+    trains = train_class(args.signal)
+    first = {source: first_pass(args.sample, source, trains) for source in SOURCES}
+    for source, kind in trains:
+        if not (first[source]["labels"]["kind"] == kind).any():
+            raise SystemExit(f"--signal {args.signal}: the sample has no event of kind {kind} ({KINDS[kind]}) in {source}")
     stats = standardisation(first)
     print(f"first pass, {time.time() - started:.0f} s; standardisation: {json.dumps(stats)}", flush=True)
     records = {}
@@ -210,6 +225,8 @@ def main() -> int:
     manifest = {
         "format": FORMAT,
         "classes": list(CLASSES),
+        "signal": args.signal,
+        "signal_kinds": list(SIGNALS[args.signal]),
         "sources": records,
         "stage1_standardisation": stats,
         "stage1_values": list(STAGE1_VALUES),
