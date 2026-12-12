@@ -77,7 +77,7 @@ def main() -> int:
         labels = data.labels_for_exam()
         t = labels["TTCB"]
         if "charm_jet" not in t:
-            other = Stage2Data(args.charm_labels, hash_files=False, inputs=False, sources=("TTCB",)).sources["TTCB"].labels
+            other = Stage2Data(args.charm_labels, hash_files=False, inputs=False).sources["TTCB"].labels
             if not (np.array_equal(other["kind"], t["kind"]) and np.array_equal(other["expected"], t["expected"])):
                 raise ValueError("--charm-labels holds other real TTCB events")
             t = {**t, "charm_jet": other["charm_jet"]}
