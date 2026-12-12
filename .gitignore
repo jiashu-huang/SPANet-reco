@@ -39,6 +39,7 @@ __pycache__/
 !/outputs/stage2-network-20261211/submit_long.sh
 !/outputs/stage2-network-20261211/submit_wpair.sh
 !/outputs/stage2-network-20261211/submit_both.sh
+!/outputs/stage2-network-20261211/submit_both_retry.sh
 /checkpoints/
 /runs/
 /wandb/

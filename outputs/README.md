@@ -99,6 +99,9 @@ and folds of 2026-12-01 and chains of 1-hour jobs.
 | `submit_wpair.sh` | `stage2-handover-20261211-v1` | `w-pair` | 30,000 | `stage2-network-20261211/runs-w-pair` |
 | `submit_both.sh` | `stage2-handover-20261211-v1` | `w-pair` | 150,000 | `stage2-network-20261211/runs-w-pair-long` |
 
+Four of the six runs of `submit_both.sh` stopped within a minute on a GPU hardware error of
+one node before any batch; `submit_both_retry.sh` submitted them again without that node.
+
 `stage2-network-20261130/compare.py RUNS --data FILES` and `fixed_background.py` then read
 the run folders copied back.
 
