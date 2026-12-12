@@ -36,6 +36,9 @@ __pycache__/
 !/outputs/stage2-network-20261211/
 /outputs/stage2-network-20261211/*
 !/outputs/stage2-network-20261211/fixed_background.py
+!/outputs/stage2-network-20261211/submit_long.sh
+!/outputs/stage2-network-20261211/submit_wpair.sh
+!/outputs/stage2-network-20261211/submit_both.sh
 /checkpoints/
 /runs/
 /wandb/

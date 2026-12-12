@@ -89,6 +89,19 @@ PYTHONPATH=src micromamba run -n spanet-reco python -m spanet_reco.stage2.conver
 micromamba run -n spanet-reco python scripts/check_stage2_readback.py outputs/stage2-sample-20261211 OUT
 ```
 
+The trainings of 2026-12-11 ran on Oscar and were submitted with three scripts kept in
+`stage2-network-20261211/`, each piped to a login node with `bash -s`. All use the six seeds
+and folds of 2026-12-01 and chains of 1-hour jobs.
+
+| Script | Training files | Signal | Batches | Run folders on BRUX |
+| --- | --- | --- | --- | --- |
+| `submit_long.sh` | `stage2-handover-20261130-v1` | fully matched | 150,000 | `stage2-network-20261211/runs-long` |
+| `submit_wpair.sh` | `stage2-handover-20261211-v1` | `w-pair` | 30,000 | `stage2-network-20261211/runs-w-pair` |
+| `submit_both.sh` | `stage2-handover-20261211-v1` | `w-pair` | 150,000 | `stage2-network-20261211/runs-w-pair-long` |
+
+`stage2-network-20261130/compare.py RUNS --data FILES` and `fixed_background.py` then read
+the run folders copied back.
+
 `produce_missing.py` imports the draw from the version-2 production script and the template
 sampler, which live in the Grand Network C6 worktree
 (`outputs/fake-ttcb-production-v2-20261114`, `outputs/wcb-btag-template-20261112`) and are not
